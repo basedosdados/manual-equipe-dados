@@ -124,18 +124,14 @@ em [Pipeline orientado a eventos](../../../pipelines/explicacao/pipeline-orienta
 |---|---|---|
 | Flow único (dataset não migrado) | 1 pod, do começo ao fim | No mesmo pod |
 | Estágios com tabelas derivadas (`br_ms_sim`) | 2 pods: `check_update` e `extract_and_load` | No pod do `extract_and_load` (`promote_primary_and_derived_tables`) |
-| `table-approve` | Runner do GitHub Actions, fora do cluster, + 1 pod por tabela | Pod do deployment `transfer_files_to_prod_flow`, no pool de prod |
+| `table-approve` | Runner do GitHub Actions, fora do cluster, + 1 pod de `build_and_promote` por tabela | No pod do `build_and_promote`, no pool de prod |
 
 ## Trade-offs e alternativas consideradas
 
-- **Pods separados por etapa:** cada etapa recebe só os recursos de que precisa, e uma falha na
-  promoção pode ser repetida sem baixar o dado de novo. O custo é o tempo de subir um pod a cada
-  etapa e mais runs para acompanhar na interface.
-- **`build_and_promote` sempre no pool de prod:** só esse pool tem credencial para escrever em
-  prod, e um deployment único evita ter 3 deployments por dataset. O efeito colateral é que um
-  teste em dev ocupa o pool de prod e roda o dbt de dev com as credenciais do pool de prod.
-- **Credencial como fronteira, e não o código:** mesmo que um dataset tente escrever em prod a
-  partir do pool de dev, a service account não deixa.
+A decisão de dividir os flows em estágios, as alternativas e as consequências estão no
+[ADR-0001 de pipelines](../../../pipelines/adr/0001-dividir-flows-em-estagios.md). Um efeito aparece
+nos diagramas acima: um teste em dev ocupa o pool de prod e roda o dbt de dev com as credenciais
+desse pool.
 
 ## Ver também
 

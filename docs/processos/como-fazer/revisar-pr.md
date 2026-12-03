@@ -79,9 +79,17 @@ Confira contra [como estruturar um flow de dataset](../../pipelines/como-fazer/e
 - [ ] Nenhum `select distinct`, `drop_duplicates` ou filtro remove linhas da fonte sem uma regra
   documentada. Descarte de linha repetida segue as condições de
   [Como tratar linhas repetidas da fonte](../../governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas.md).
-- [ ] Cada partição (ou cluster) tem pelo menos 1 GB. Se não tiver, a tabela não deve ser
-  particionada. O tamanho de cada partição está em `INFORMATION_SCHEMA.PARTITIONS` (coluna
-  `total_logical_bytes`).
+- [ ] As partições têm, em média, pelo menos 10 GB, como recomenda a
+  [documentação do BigQuery](https://cloud.google.com/bigquery/docs/partitioned-tables).
+  Abaixo disso a tabela não deve ser particionada: muitas partições pequenas aumentam os
+  metadados da tabela e deixam as consultas mais lentas. Nesse caso, use só o `cluster_by`, que
+  compensa a partir de 64 MB
+  ([clusterização no BigQuery](https://cloud.google.com/bigquery/docs/clustered-tables)). O tamanho
+  de cada partição está em `INFORMATION_SCHEMA.PARTITIONS` (coluna `total_logical_bytes`).
+  Exceção: um modelo incremental com `insert_overwrite` pode ter partições menores, desde que a
+  tabela inteira passe de 10 GB. Nele, a partição segue a unidade que cada carga regrava (por
+  exemplo, o ano), e é ela que permite substituir só o período novo sem reconstruir a tabela.
+  O motivo fica registrado no README do conjunto.
 - [ ] O `range` de `partition_by` cobre os próximos anos. Um `end` no passado faz as linhas novas
   irem para `__UNPARTITIONED__`, e as consultas filtradas por ano passam a ler a tabela inteira.
 - [ ] Em modelo incremental:
@@ -92,7 +100,8 @@ Confira contra [como estruturar um flow de dataset](../../pipelines/como-fazer/e
     - o PR diz se a mudança precisa de `--full-refresh` para o histórico ficar consistente, e
       quanto ele custa.
 - [ ] O modelo não traz `pre_hook` que apaga as regras de acesso: a service account do dbt tem
-  acesso total à tabela, e as regras são recriadas pelo registro de metadados depois do dbt.
+  acesso total à tabela, e as regras são recriadas pelo registro de metadados depois do dbt
+  ([ADR-0002 de pipelines](../../pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md)).
 
 ### 6. Revisar os testes dbt
 
