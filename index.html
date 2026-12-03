@@ -740,6 +740,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#adr-0001-dividir-os-flows-de-dataset-em-estagios-encadeados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-0001 — Dividir os flows de dataset em estágios encadeados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-0002-nao-apagar-as-regras-de-acesso-no-pre_hook-dos-modelos-dbt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-0002 — Não apagar as regras de acesso no pre_hook dos modelos dbt
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3086,6 +3108,8 @@
       
         
       
+        
+      
     
     
     
@@ -3268,6 +3292,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pipelines/como-fazer/rodar-flow-localmente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rodar um flow localmente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3284,8 +3336,6 @@
   
     
     
-      
-        
       
         
       
@@ -3389,34 +3439,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="pipelines/como-fazer/rodar-flow-localmente/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Rodar um flow localmente
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -3436,6 +3458,10 @@
       
         
           
+        
+      
+        
+      
         
       
     
@@ -3469,6 +3495,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
@@ -3482,6 +3513,76 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pipelines/adr/0001-dividir-flows-em-estagios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001 — Flows em estágios
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--aceito"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002 — Sem DROP de regras de acesso no pre_hook
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--aceito"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -5127,6 +5228,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#adr-0001-dividir-os-flows-de-dataset-em-estagios-encadeados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-0001 — Dividir os flows de dataset em estágios encadeados
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adr-0002-nao-apagar-as-regras-de-acesso-no-pre_hook-dos-modelos-dbt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ADR-0002 — Não apagar as regras de acesso no pre_hook dos modelos dbt
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -5486,7 +5609,7 @@
 <h3 id="arquitetura-do-prefect-3-no-gke"><a href="infraestrutura/prefect/explicacao/arquitetura-prefect-3/">Arquitetura do Prefect 3 no GKE</a><a class="headerlink" href="#arquitetura-do-prefect-3-no-gke" title="Permanent link">&para;</a></h3>
 <p><code>explicação</code> · Explica como o stack do Prefect 3 está montado e o que mudou em relação ao Prefect 0.15.9 (linha 1.x), dando contexto a quem opera ou evolui a infraestrutura. Descreve o stack antigo — Server + Hasura + Apollo Gateway + Towel + UI conversando por GraphQL, com 3 agents Kubernetes e 1 Vertex AI — e o compara ao novo: API REST em FastAPI, um único <code>prefect-server</code> (UI e API no mesmo processo), workers com work pools no lugar dos agents, job template configurado no pool em vez de YAML no GCS, chart Helm oficial e schema de banco próprio e incompatível com o do Prefect 0. A simplificação central é o colapso de cinco componentes em um só e a troca do roteamento por labels pela camada de work pools intermediada por workers. Registra a ressalva de que o Prefect 3 self-hosted não expõe API keys nativas — a autenticação externa é feita por token Django validado pelo nginx — e a estratégia de migração por <strong>namespace <code>prefect3</code> paralelo</strong> ao antigo, com cutover só após estabilização. O racional completo da decisão está na ADR-0004.</p>
 <h3 id="workers-do-prefect-3-substitutos-dos-agents"><a href="infraestrutura/prefect/explicacao/workers/">Workers do Prefect 3 (substitutos dos Agents)</a><a class="headerlink" href="#workers-do-prefect-3-substitutos-dos-agents" title="Permanent link">&para;</a></h3>
-<p><code>explicação</code> · Explica o conceito de <strong>work pools</strong> e <strong>workers</strong>, que no Prefect 3 substituem os agents do Prefect 1.x. Onde antes o agent sabia diretamente onde executar os flows (via labels), agora existe uma camada intermediária: o <strong>work pool</strong> descreve a infraestrutura de execução (template do job Kubernetes, recursos, namespace) e o <strong>worker</strong> é o processo que faz polling no pool e materializa cada flow run como um Job no cluster — na cadeia Server → Work Pool → Worker → Flow Run. Traz o comparativo entre os agents antigos e os work pools novos e documenta a decisão de <strong>consolidar os 3 agents Kubernetes em 2 workers</strong>: um de produção (<code>basedosdados</code>) e um de dev (<code>basedosdados-dev</code>), ambos Kubernetes, com Vertex AI fora de uso no momento. Para os flows, a mudança prática é referenciar o <code>work_pool_name</code> no deploy em vez dos antigos labels do agent. Leitura de fundo para entender por que a configuração de deploy e de recursos passou a girar em torno de pools, com ponteiros para as páginas de configurar workers, ajustar recursos e a ADR-0004.</p>
+<p><code>explicação</code> · Explica o conceito de <strong>work pools</strong> e <strong>workers</strong>, que no Prefect 3 substituem os agents do Prefect 1.x. Onde antes o agent sabia diretamente onde executar os flows (via labels), agora existe uma camada intermediária: o <strong>work pool</strong> descreve a infraestrutura de execução (template do job Kubernetes, recursos, namespace) e o <strong>worker</strong> é o processo que faz polling no pool e materializa cada flow run como um Job no cluster — na cadeia Server → Work Pool → Worker → Flow Run. Traz o comparativo entre os agents antigos e os work pools novos e aponta para a ADR-0004, onde está a decisão de <strong>consolidar os 3 agents Kubernetes em 2 workers</strong> (um de produção, <code>basedosdados</code>, e um de dev, <code>basedosdados-dev</code>). O passo a passo de configuração fica na página de configurar workers. Para os flows, a mudança prática é referenciar o <code>work_pool_name</code> no deploy em vez dos antigos labels do agent. Leitura de fundo para entender por que a configuração de deploy e de recursos passou a girar em torno de pools, com ponteiros para as páginas de configurar workers, ajustar recursos e a ADR-0004.</p>
 <h3 id="como-instalar-o-servidor-prefect-3-no-gke"><a href="infraestrutura/prefect/como-fazer/instalar-servidor-prefect-3/">Como instalar o servidor Prefect 3 no GKE</a><a class="headerlink" href="#como-instalar-o-servidor-prefect-3-no-gke" title="Permanent link">&para;</a></h3>
 <p><code>como-fazer</code> · Passo a passo para subir o <code>prefect-server</code> no namespace <code>prefect3</code>: criar o banco no Cloud SQL via Terraform (com senha gerada e guardada no GCP Secret Manager, sem Vault), recuperar a senha, montar o <strong>sealed secret</strong> da connection string (fazendo URL-encode da senha para não quebrar o parser de URL do Python), aplicar os manifests do namespace (namespace, ExternalName service para o <code>cloud-sql-proxy</code>, issuer do cert-manager e ingress NGINX em <code>prefect3.basedosdados.org</code>) e instalar o chart Helm oficial <code>prefecthq/prefect-server</code>. Detalha as decisões de configuração no <code>values.yaml</code> — <code>fullnameOverride</code> fixo, PostgreSQL e Redis desabilitados (usa Cloud SQL externo), ingress e secret geridos por fora, e a URL pública da API para o UI. Inclui verificação via <code>kubectl get pods/logs/ingress</code> e port-forward, além de problemas comuns: <code>-target</code> do Terraform exigindo o prefixo <code>module.cloudsql</code>, permissão negada no Secret Manager (com fallback extraindo a senha do state), o erro <code>Invalid IPv6 URL</code> causado por <code>[</code>/<code>]</code> na senha e a annotation de ingress deprecada. Requer Terraform, <code>kubectl</code>, <code>helm</code>, <code>kubeseal</code> e <code>gcloud</code> autenticados e o repositório <code>bd/iac</code>.</p>
 <h3 id="como-configurar-os-workers-do-prefect-3"><a href="infraestrutura/prefect/como-fazer/configurar-workers/">Como configurar os workers do Prefect 3</a><a class="headerlink" href="#como-configurar-os-workers-do-prefect-3" title="Permanent link">&para;</a></h3>
@@ -5521,7 +5644,11 @@
 <h3 id="testes-dbt-obrigatorios"><a href="pipelines/referencia/testes-dbt-obrigatorios/">Testes dbt obrigatórios</a><a class="headerlink" href="#testes-dbt-obrigatorios" title="Permanent link">&para;</a></h3>
 <p><code>referência</code> · O conjunto mínimo de testes dbt que toda tabela publicada deve ter no <code>schema.yml</code>, cada um ligado ao princípio de tratamento que protege: <code>unique_combination_of_columns</code> com a chave que representa a linha, só com colunas identificadoras e nunca com coluna de valor (com as exceções de tabela sem chave única e de duplicatas da fonte, via <code>custom_unique_combinations_of_columns</code>), <code>not_null_proportion_multiple_columns</code> com <code>at_least: 0.99</code> (abaixo de <code>0.90</code> só em casos excepcionais, documentados) e só colunas vazias por natureza no <code>ignore_values</code>, com o motivo no README, <code>relationships</code>/<code>custom_relationships</code> contra os diretórios e <code>custom_dictionary_coverage</code>. Traz como recomendados, não obrigatórios, <code>custom_row_count_variation</code> e <code>is_row_count_increasing</code>. Vale para PRs novos. Define as regras comuns (o que é tabela grande — particionada ou acima de 5 GB — e onde medir, placeholders de partição nessas tabelas, severidade <code>error</code>, sem repetir checagem na mesma coluna, limiares padrão e justificativa para valores mais tolerantes), lista os placeholders, as checagens fora do dbt (<code>check_rows_written</code> e a cobertura temporal no painel do Metabase) e os princípios ainda sem teste automático. Traz um <code>schema.yml</code> de exemplo.</p>
 <h3 id="adrs-pipelines"><a href="pipelines/adr/">ADRs — Pipelines</a><a class="headerlink" href="#adrs-pipelines" title="Permanent link">&para;</a></h3>
-<p><code>índice</code> · Índice dos ADRs sobre decisões que afetam pipelines, em especial <strong>deprecações</strong> — quando descontinuamos uma pipeline, por quê, o que a substitui e quem é impactado. Como os demais índices de ADR, cada registro é numerado sequencialmente e segue o template do repositório. Estabelece regras próprias para deprecações: título no formato <code>Deprecar pipeline &lt;nome&gt;</code>, contexto indicando substituto e downstream impactado, e a exigência <strong>obrigatória</strong> de linkar o PR de deprecação no repositório <code>basedosdados/pipelines</code> (no front-matter <code>pr:</code> e no corpo) — sem PR vinculado, a ADR não é aceita. Ainda não há nenhuma ADR de pipelines registrada; a página traz o índice vazio à espera da primeira.</p>
+<p><code>índice</code> · Índice dos ADRs sobre decisões que afetam as pipelines: a arquitetura dos flows, convenções dos modelos dbt e <strong>deprecações</strong> — quando descontinuamos uma pipeline, por quê, o que a substitui e quem é impactado. Numeração sequencial dentro do domínio, template padrão, e a exigência de que toda ADR de deprecação linke o PR correspondente em <code>basedosdados/pipelines</code> (campo <code>pr:</code>). Registra a divisão dos flows em estágios (0001) e a decisão de não apagar as regras de acesso no <code>pre_hook</code> dos modelos dbt (0002).</p>
+<h3 id="adr-0001-dividir-os-flows-de-dataset-em-estagios-encadeados"><a href="pipelines/adr/0001-dividir-flows-em-estagios/">ADR-0001 — Dividir os flows de dataset em estágios encadeados</a><a class="headerlink" href="#adr-0001-dividir-os-flows-de-dataset-em-estagios-encadeados" title="Permanent link">&para;</a></h3>
+<p><code>adr</code> · Decisão (aceita, 2026-10-05, PR #1932) de trocar o flow monolítico de cada dataset por estágios encadeados — <code>check_update</code> → <code>extract_and_load</code> → <code>build_and_promote</code> —, cada um num deployment e num pod próprios. Motivada por quatro problemas registrados na issue #1867: pods de 4 GB subindo só para checar dado novo, a mesma alocação para cargas diferentes, cota de BigQuery de dev compartilhada e reruns custosos. Fixa o encadeamento por <code>run_deployment()</code> no código, o <code>build_and_promote</code> único e sempre no pool de prod, a promoção derivada do pool e as duas variantes de check. Alternativas descartadas: Automação do Prefect 3 (prototipada e abandonada), dois flows para dev e prod, o dataset declarar a promoção (<code>ExtractAndLoad.targets</code>) e uma variante única.</p>
+<h3 id="adr-0002-nao-apagar-as-regras-de-acesso-no-pre_hook-dos-modelos-dbt"><a href="pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook/">ADR-0002 — Não apagar as regras de acesso no pre_hook dos modelos dbt</a><a class="headerlink" href="#adr-0002-nao-apagar-as-regras-de-acesso-no-pre_hook-dos-modelos-dbt" title="Permanent link">&para;</a></h3>
+<p><code>adr</code> · Decisão (aceita, 2026-11-17, na revisão do PR #2298) de parar de incluir o <code>pre_hook</code> com <code>DROP ALL ROW ACCESS POLICIES</code> nos modelos dbt; modelos existentes perdem o <code>pre_hook</code> quando forem alterados. Baseada num teste em <code>basedosdados-dev</code>: o BigQuery só bloqueia DML de quem não tem acesso total à tabela, e a service account do dbt está no grupo da regra com filtro <code>TRUE</code>; o <code>CREATE OR REPLACE</code> dos modelos <code>table</code> apaga as regras de qualquer forma. A consequência negativa assumida é depender de a service account continuar nesse grupo.</p>
 <h2 id="observabilidade">Observabilidade<a class="headerlink" href="#observabilidade" title="Permanent link">&para;</a></h2>
 <h3 id="observabilidade_1"><a href="observabilidade/">Observabilidade</a><a class="headerlink" href="#observabilidade_1" title="Permanent link">&para;</a></h3>
 <p><code>índice</code> · Mapa do domínio de observabilidade: painéis, métricas e logs que dão visibilidade sobre o estado da plataforma de dados. Organiza o conteúdo por intenção — <strong>entender como funciona</strong> (o dashboard Central da Equipe Dados e o cálculo do status de atualização) e <strong>consultar uma métrica específica</strong> (o catálogo de métricas e a auditoria de consultas no BigQuery) — e registra o painel principal em uso, o <strong>Central da Equipe Dados</strong> no Metabase (panorama geral, atualização, custos, qualidade de metadados). Ponto de partida para achar a explicação ou a referência de métrica que você procura.</p>

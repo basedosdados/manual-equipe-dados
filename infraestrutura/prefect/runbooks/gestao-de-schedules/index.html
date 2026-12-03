@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#gestao-de-schedules-operacao-e-monitoramento" class="md-skip">
+        <a href="#runbook-schedule-de-flow-nao-desativa-ou-nao-sincroniza" class="md-skip">
           Pular para conteúdo
         </a>
       
@@ -1687,10 +1687,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#visao-geral" class="md-nav__link">
+  <a href="#sintoma" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Visão geral
+        Sintoma
       
     </span>
   </a>
@@ -1698,10 +1698,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#fluxo-de-deploy" class="md-nav__link">
+  <a href="#impacto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fluxo de deploy
+        Impacto
       
     </span>
   </a>
@@ -1709,22 +1709,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#endpoints" class="md-nav__link">
+  <a href="#diagnostico" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Endpoints
+        Diagnóstico
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Endpoints">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resolucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolução
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resolução">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#post-admin-toolssync-deployments" class="md-nav__link">
+  <a href="#caso-a-o-webhook-retorna-401" class="md-nav__link">
     <span class="md-ellipsis">
       
-        POST /admin-tools/sync-deployments/
+        Caso A: o webhook retorna 401
       
     </span>
   </a>
@@ -1732,10 +1743,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#post-admin-toolsflow-failed" class="md-nav__link">
+  <a href="#caso-b-o-flow-falhou-mas-nao-foi-desativado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        POST /admin-tools/flow-failed/
+        Caso B: o flow falhou, mas não foi desativado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caso-c-o-sync-do-ci-retorna-401" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caso C: o sync do CI retorna 401
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caso-d-o-banco-e-o-prefect-3-divergem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caso D: o banco e o Prefect 3 divergem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caso-e-flows-que-devem-ficar-pausados-voltaram-a-rodar-depois-de-um-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caso E: flows que devem ficar pausados voltaram a rodar depois de um deploy
       
     </span>
   </a>
@@ -1748,160 +1792,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#automacao-prefect-3" class="md-nav__link">
+  <a href="#apos-a-resolucao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Automação Prefect 3
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#django-admin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Django Admin
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Django Admin">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#campos-do-modelo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Campos do modelo
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ativar-um-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ativar um flow
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#desativar-um-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Desativar um flow
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#monitoramento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Monitoramento
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Monitoramento">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#grafana-logs-da-automacao" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Grafana — Logs da automação
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#verificar-sincronizacao-banco-prefect-3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verificar sincronização banco ↔ Prefect 3
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#operacoes-comuns" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Operações comuns
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Operações comuns">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#forcar-desativacao-de-flows-com-falhas-acumuladas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Forçar desativação de flows com falhas acumuladas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pausar-lista-manual-de-flows-problematicos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pausar lista manual de flows problemáticos
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#referencia-rapida" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Referência rápida
+        Após a resolução
       
     </span>
   </a>
@@ -2614,6 +2508,8 @@
       
         
       
+        
+      
     
     
     
@@ -2796,6 +2692,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../pipelines/como-fazer/rodar-flow-localmente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rodar um flow localmente
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2812,8 +2736,6 @@
   
     
     
-      
-        
       
         
       
@@ -2917,34 +2839,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../pipelines/como-fazer/rodar-flow-localmente/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Rodar um flow localmente
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2964,6 +2858,10 @@
       
         
           
+        
+      
+        
+      
         
       
     
@@ -2997,6 +2895,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link " for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
@@ -3010,6 +2913,76 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../pipelines/adr/0001-dividir-flows-em-estagios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0001 — Flows em estágios
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--aceito"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0002 — Sem DROP de regras de acesso no pre_hook
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--aceito"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
               
             
           </ul>
@@ -4235,10 +4208,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#visao-geral" class="md-nav__link">
+  <a href="#sintoma" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Visão geral
+        Sintoma
       
     </span>
   </a>
@@ -4246,10 +4219,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#fluxo-de-deploy" class="md-nav__link">
+  <a href="#impacto" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Fluxo de deploy
+        Impacto
       
     </span>
   </a>
@@ -4257,22 +4230,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#endpoints" class="md-nav__link">
+  <a href="#diagnostico" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Endpoints
+        Diagnóstico
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Endpoints">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resolucao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resolução
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Resolução">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#post-admin-toolssync-deployments" class="md-nav__link">
+  <a href="#caso-a-o-webhook-retorna-401" class="md-nav__link">
     <span class="md-ellipsis">
       
-        POST /admin-tools/sync-deployments/
+        Caso A: o webhook retorna 401
       
     </span>
   </a>
@@ -4280,10 +4264,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#post-admin-toolsflow-failed" class="md-nav__link">
+  <a href="#caso-b-o-flow-falhou-mas-nao-foi-desativado" class="md-nav__link">
     <span class="md-ellipsis">
       
-        POST /admin-tools/flow-failed/
+        Caso B: o flow falhou, mas não foi desativado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caso-c-o-sync-do-ci-retorna-401" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caso C: o sync do CI retorna 401
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caso-d-o-banco-e-o-prefect-3-divergem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caso D: o banco e o Prefect 3 divergem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#caso-e-flows-que-devem-ficar-pausados-voltaram-a-rodar-depois-de-um-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Caso E: flows que devem ficar pausados voltaram a rodar depois de um deploy
       
     </span>
   </a>
@@ -4296,160 +4313,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#automacao-prefect-3" class="md-nav__link">
+  <a href="#apos-a-resolucao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Automação Prefect 3
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#django-admin" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Django Admin
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Django Admin">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#campos-do-modelo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Campos do modelo
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#ativar-um-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Ativar um flow
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#desativar-um-flow" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Desativar um flow
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#monitoramento" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Monitoramento
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Monitoramento">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#grafana-logs-da-automacao" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Grafana — Logs da automação
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#verificar-sincronizacao-banco-prefect-3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Verificar sincronização banco ↔ Prefect 3
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#operacoes-comuns" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Operações comuns
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Operações comuns">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#forcar-desativacao-de-flows-com-falhas-acumuladas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Forçar desativação de flows com falhas acumuladas
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#pausar-lista-manual-de-flows-problematicos" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Pausar lista manual de flows problemáticos
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#troubleshooting" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Troubleshooting
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#referencia-rapida" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Referência rápida
+        Após a resolução
       
     </span>
   </a>
@@ -4492,369 +4359,123 @@
   
 
 
-<h1 id="gestao-de-schedules-operacao-e-monitoramento">Gestão de Schedules — Operação e Monitoramento<a class="headerlink" href="#gestao-de-schedules-operacao-e-monitoramento" title="Permanent link">&para;</a></h1>
-<p>Sistema automático que monitora falhas de flows no Prefect 3 e desativa schedules de flows com problemas recorrentes.</p>
-<hr />
-<h2 id="visao-geral">Visão geral<a class="headerlink" href="#visao-geral" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>PR merged
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   └─ CI deploys flows com paused=True
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>         └─ CI chama POST /admin-tools/sync-deployments/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>               └─ Backend ativa/pausa cada flow conforme o banco
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Flow falha no Prefect 3
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   └─ Automação &quot;flow-failed-prod-webhook&quot; dispara
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>         └─ Chama POST /admin-tools/flow-failed/
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>               └─ Backend avalia se deve desativar
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                     └─ Se sim: pausa no Prefect 3 + atualiza banco
+<h1 id="runbook-schedule-de-flow-nao-desativa-ou-nao-sincroniza">Runbook — Schedule de flow não desativa ou não sincroniza<a class="headerlink" href="#runbook-schedule-de-flow-nao-desativa-ou-nao-sincroniza" title="Permanent link">&para;</a></h1>
+<h2 id="sintoma">Sintoma<a class="headerlink" href="#sintoma" title="Permanent link">&para;</a></h2>
+<p>Um destes, observado no Prefect 3, no Django Admin ou nos logs do backend no Grafana:</p>
+<ul>
+<li>um flow falhou duas vezes seguidas (ou falhou no <code>run_dbt</code>) e continua com o schedule ativo;</li>
+<li>o webhook <code>flow-failed</code> ou o sync do CI retorna <code>401</code>;</li>
+<li>um flow aparece ativo no Django Admin e pausado no Prefect 3, ou o contrário;</li>
+<li>o log <code>Sync complete</code> não aparece depois de um deploy.</li>
+</ul>
+<p>Como o sistema funciona (condições de desativação, endpoints, automação, campos do Django Admin):
+<a href="../../referencia/gestao-de-schedules/">referência de gestão de schedules</a>.</p>
+<h2 id="impacto">Impacto<a class="headerlink" href="#impacto" title="Permanent link">&para;</a></h2>
+<p>Um flow quebrado que não é desativado continua rodando e falhando a cada execução agendada, gastando
+pods e cota. Um flow que fica pausado por divergência deixa a tabela desatualizada sem alerta.</p>
+<h2 id="diagnostico">Diagnóstico<a class="headerlink" href="#diagnostico" title="Permanent link">&para;</a></h2>
+<ol>
+<li>No Grafana, procure <code>webhook received</code> no horário da falha (consulta "Webhook recebido e
+   ações" da referência). Sem registro, a automação não disparou ou o webhook falhou.</li>
+<li>Procure <code>Unauthorized</code> com <code>flow-failed</code> (consulta "Erros de autenticação"). Se aparecer, a
+   chave do bloco está errada.</li>
+<li>Depois de um deploy, procure <code>Sync complete</code>. Sem registro, veja o log da action
+   <code>cd-prefect3.yaml</code> no GitHub: o passo de sync falha em silêncio (<code>|| echo</code>).</li>
+<li>
+<p>Para achar divergências entre o banco e o Prefect 3, rode no shell do pod do backend:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisabledFlowSchedule</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools._prefect3_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prefect3Client</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Prefect3Client</span><span class="p">()</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">for</span> <span class="n">dep</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">iter_deployments</span><span class="p">():</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>        <span class="n">record</span> <span class="o">=</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">deployment_id</span><span class="o">=</span><span class="n">dep</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">])</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>        <span class="n">prefect_paused</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;paused&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>        <span class="n">db_active</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">is_schedule_active</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>        <span class="k">if</span> <span class="n">prefect_paused</span> <span class="o">==</span> <span class="n">db_active</span><span class="p">:</span>  <span class="c1"># estado invertido = divergência</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;DIVERGÊNCIA: </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">flow_name</span><span class="si">}</span><span class="s1"> | DB active=</span><span class="si">{</span><span class="n">db_active</span><span class="si">}</span><span class="s1"> | Prefect paused=</span><span class="si">{</span><span class="n">prefect_paused</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="k">except</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;SEM REGISTRO: </span><span class="si">{</span><span class="n">dep</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
 </code></pre></div>
-<p>O banco de dados é sempre a fonte de verdade. O Prefect 3 é ajustado para refletir o que está no banco.</p>
-<hr />
-<h2 id="fluxo-de-deploy">Fluxo de deploy<a class="headerlink" href="#fluxo-de-deploy" title="Permanent link">&para;</a></h2>
-<p>Quando um PR é mergeado no repositório <code>pipelines</code> e o CD (<code>cd-prefect3.yaml</code>) roda:</p>
+</li>
+</ol>
+<h2 id="resolucao">Resolução<a class="headerlink" href="#resolucao" title="Permanent link">&para;</a></h2>
+<h3 id="caso-a-o-webhook-retorna-401">Caso A: o webhook retorna 401<a class="headerlink" href="#caso-a-o-webhook-retorna-401" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Confira a <code>PREFECT3_API_KEY</code> no sealed secret do backend.</li>
+<li>Confira o header de autenticação do bloco <code>flow-failed-prod</code> no Prefect 3. As duas chaves precisam
+   ser iguais.</li>
+</ol>
+<h3 id="caso-b-o-flow-falhou-mas-nao-foi-desativado">Caso B: o flow falhou, mas não foi desativado<a class="headerlink" href="#caso-b-o-flow-falhou-mas-nao-foi-desativado" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Se o diagnóstico mostrou que a automação não disparou ou o webhook deu erro, corrija a causa
+   (Caso A, se for autenticação).</li>
+<li>
+<p>Se a automação ficou fora do ar por um período, force a desativação dos flows com falhas
+   acumuladas, no shell do pod do backend:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisabledFlowSchedule</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">_is_consecutive_failure</span><span class="p">,</span> <span class="n">_is_dbt_failure</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools._prefect3_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prefect3Client</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Prefect3Client</span><span class="p">()</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">is_schedule_active</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>    <span class="n">runs</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_recent_completed_runs</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">deployment_id</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">should_disable</span> <span class="o">=</span> <span class="n">_is_consecutive_failure</span><span class="p">(</span><span class="n">runs</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">reactivated_at</span><span class="p">)</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">should_disable</span> <span class="ow">and</span> <span class="n">runs</span><span class="p">:</span>
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>        <span class="n">task_runs</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_failed_task_runs</span><span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;id&#39;</span><span class="p">])</span>
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>        <span class="n">should_disable</span> <span class="o">=</span> <span class="n">_is_dbt_failure</span><span class="p">(</span><span class="n">task_runs</span><span class="p">,</span> <span class="n">runs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;start_time&#39;</span><span class="p">],</span> <span class="n">record</span><span class="o">.</span><span class="n">reactivated_at</span><span class="p">)</span>
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="k">if</span> <span class="n">should_disable</span><span class="p">:</span>
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>        <span class="n">client</span><span class="o">.</span><span class="n">set_paused</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">deployment_id</span><span class="p">,</span> <span class="n">paused</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>        <span class="n">record</span><span class="o">.</span><span class="n">is_schedule_active</span> <span class="o">=</span> <span class="kc">False</span>
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>        <span class="n">record</span><span class="o">.</span><span class="n">reactivated_at</span> <span class="o">=</span> <span class="kc">None</span>
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>        <span class="n">record</span><span class="o">.</span><span class="n">disabled_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">tz</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>        <span class="n">record</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;is_schedule_active&#39;</span><span class="p">,</span> <span class="s1">&#39;reactivated_at&#39;</span><span class="p">,</span> <span class="s1">&#39;disabled_at&#39;</span><span class="p">])</span>
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Desativado: </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">flow_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+</code></pre></div>
+</li>
+</ol>
+<h3 id="caso-c-o-sync-do-ci-retorna-401">Caso C: o sync do CI retorna 401<a class="headerlink" href="#caso-c-o-sync-do-ci-retorna-401" title="Permanent link">&para;</a></h3>
+<ol>
+<li>O secret <code>PREFECT3_AUTH_TOKEN</code> do repositório <code>pipelines</code> está diferente da <code>PREFECT3_API_KEY</code>
+   do pod.</li>
+<li>Sele de novo o secret no IAC com a chave correta.</li>
+</ol>
+<h3 id="caso-d-o-banco-e-o-prefect-3-divergem">Caso D: o banco e o Prefect 3 divergem<a class="headerlink" href="#caso-d-o-banco-e-o-prefect-3-divergem" title="Permanent link">&para;</a></h3>
 <ol>
 <li>
-<p><strong>Deploy dos flows</strong> — <code>deploy_flows.py</code> faz deploy de todos os flows com <code>paused=True</code>. Isso garante que flows novos nunca entrem ativos por padrão.</p>
+<p>Rode o sync à mão:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://backend.basedosdados.org/admin-tools/sync-deployments/<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$PREFECT3_AUTH_TOKEN</span><span class="s2">&quot;</span>
+</code></pre></div>
 </li>
 <li>
-<p><strong>Sync com o backend</strong> — o CI chama o endpoint de sync:
-   <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span>https://backend.basedosdados.org/admin-tools/sync-deployments/<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$PREFECT3_AUTH_TOKEN</span><span class="s2">&quot;</span>
-</code></pre></div></p>
+<p>O sync aplica o estado do banco no Prefect 3. Se o banco estiver errado, corrija o flow no
+   Django Admin antes (marque ou desmarque <code>is_schedule_active</code> e, ao reativar, preencha
+   <code>reactivated_at</code>).</p>
+</li>
+</ol>
+<h3 id="caso-e-flows-que-devem-ficar-pausados-voltaram-a-rodar-depois-de-um-deploy">Caso E: flows que devem ficar pausados voltaram a rodar depois de um deploy<a class="headerlink" href="#caso-e-flows-que-devem-ficar-pausados-voltaram-a-rodar-depois-de-um-deploy" title="Permanent link">&para;</a></h3>
+<ol>
+<li>
+<p>Rode o script que mantém a lista <code>SHOULD_BE_PAUSED</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nv">PREFECT_API_KEY</span><span class="o">=</span>&lt;chave-compartilhada&gt;<span class="w"> </span>python<span class="w"> </span>pipelines/tmp/prefect_pause_flows.py
+</code></pre></div>
 </li>
 <li>
-<p><strong>O sync aplica o estado do banco no Prefect 3:</strong></p>
+<p>Sincronize o banco para refletir as pausas aplicadas à mão (Caso D).</p>
 </li>
-<li>Flow já conhecido + ativo no banco → despausa no Prefect 3</li>
-<li>Flow já conhecido + pausado no banco → mantém pausado</li>
-<li>Flow novo (não existe no banco) → cria registro pausado, permanece pausado</li>
 </ol>
-<blockquote>
-<p>O sync <strong>nunca altera</strong> <code>is_schedule_active</code> no banco — só lê. Ele corrige o Prefect 3 para refletir o banco.</p>
-</blockquote>
-<p><strong>Verificar no log do backend após deploy:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Sync complete: {&#39;created&#39;: 0, &#39;updated&#39;: 0, &#39;activated&#39;: 141, &#39;paused&#39;: 53, &#39;errors&#39;: 0}
-</code></pre></div></p>
-<hr />
-<h2 id="endpoints">Endpoints<a class="headerlink" href="#endpoints" title="Permanent link">&para;</a></h2>
-<h3 id="post-admin-toolssync-deployments"><code>POST /admin-tools/sync-deployments/</code><a class="headerlink" href="#post-admin-toolssync-deployments" title="Permanent link">&para;</a></h3>
-<p>Sincroniza o Prefect 3 com o estado do banco. Chamado pelo CI após cada deploy.</p>
-<p><strong>Autenticação:</strong> <code>Authorization: Bearer &lt;PREFECT3_API_KEY&gt;</code></p>
-<p><strong>Resposta:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="nt">&quot;created&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;updated&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;activated&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;paused&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">53</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
-</code></pre></div></p>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Significado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>created</code></td>
-<td>Flows novos registrados no banco (ficam pausados)</td>
-</tr>
-<tr>
-<td><code>updated</code></td>
-<td>Flows com <code>deployment_id</code> atualizado (re-deploy)</td>
-</tr>
-<tr>
-<td><code>activated</code></td>
-<td>Flows que estavam pausados no Prefect 3 mas ativos no banco — despaused</td>
-</tr>
-<tr>
-<td><code>paused</code></td>
-<td>Flows pausados no banco, confirmados pausados no Prefect 3</td>
-</tr>
-<tr>
-<td><code>errors</code></td>
-<td>Falhas ao processar um deployment específico</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="post-admin-toolsflow-failed"><code>POST /admin-tools/flow-failed/</code><a class="headerlink" href="#post-admin-toolsflow-failed" title="Permanent link">&para;</a></h3>
-<p>Recebe notificações de falha da automação do Prefect 3. Decide se o flow deve ser desativado.</p>
-<p><strong>Autenticação:</strong> <code>Authorization: Bearer &lt;PREFECT3_API_KEY&gt;</code></p>
-<p><strong>Payload (enviado pela automação):</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="p">{</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="nt">&quot;deployment_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{{ flow_run.deployment_id }}&quot;</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">&quot;flow_run_id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{{ flow_run.id }}&quot;</span><span class="p">,</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">&quot;flow_run_name&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;{{ flow_run.name }}&quot;</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
-</code></pre></div></p>
-<p><strong>Lógica de desativação (condições OR):</strong></p>
-<table>
-<thead>
-<tr>
-<th>Condição</th>
-<th>Critério</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Falha no dbt</td>
-<td>Task <code>run_dbt</code> falhou com erro não ignorável após <code>reactivated_at</code></td>
-</tr>
-<tr>
-<td>Falhas consecutivas</td>
-<td>Últimos 2 runs terminais falharam e o mais recente é após <code>reactivated_at</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Respostas possíveis:</strong></p>
-<table>
-<thead>
-<tr>
-<th><code>action</code></th>
-<th>Significado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>disabled</code></td>
-<td>Flow desativado — pausado no Prefect 3 e banco atualizado</td>
-</tr>
-<tr>
-<td><code>no_action</code></td>
-<td>Condições não atingidas — flow permanece ativo</td>
-</tr>
-<tr>
-<td><code>already_paused</code></td>
-<td>Flow já estava inativo no banco</td>
-</tr>
-<tr>
-<td><code>ignored_unknown</code></td>
-<td><code>deployment_id</code> não encontrado no banco</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="automacao-prefect-3">Automação Prefect 3<a class="headerlink" href="#automacao-prefect-3" title="Permanent link">&para;</a></h2>
-<p>A automação <code>flow-failed-prod-webhook</code> dispara em todo evento <code>prefect.flow-run.Failed</code> e chama o endpoint <code>/admin-tools/flow-failed/</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Recurso</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Automação</td>
-<td><code>flow-failed-prod-webhook</code> (id: <code>a6b04de5</code>)</td>
-</tr>
-<tr>
-<td>Bloco</td>
-<td><code>flow-failed-prod</code> (id: <code>2488ee16</code>)</td>
-</tr>
-<tr>
-<td>Trigger</td>
-<td><code>prefect.flow-run.Failed</code></td>
-</tr>
-<tr>
-<td>Autenticação</td>
-<td>Bearer token da <code>PREFECT3_API_KEY</code> no header do bloco</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Staging:</strong> a automação <code>flow-failed-staging-webhook</code> existe mas está <strong>desativada</strong> — habilitar apenas para testes.</p>
-</blockquote>
-<hr />
-<h2 id="django-admin">Django Admin<a class="headerlink" href="#django-admin" title="Permanent link">&para;</a></h2>
-<p>Acesse <code>https://backend.basedosdados.org/admin/admin_data_tools/disabledflowschedule/</code> para visualizar e gerenciar os flows.</p>
-<h3 id="campos-do-modelo">Campos do modelo<a class="headerlink" href="#campos-do-modelo" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Descrição</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>flow_name</code></td>
-<td>Nome do deployment no Prefect 3</td>
-</tr>
-<tr>
-<td><code>deployment_id</code></td>
-<td>UUID do deployment no Prefect 3</td>
-</tr>
-<tr>
-<td><code>is_schedule_active</code></td>
-<td><code>True</code> = ativo, <code>False</code> = pausado</td>
-</tr>
-<tr>
-<td><code>disabled_at</code></td>
-<td>Quando foi desativado (atualizado automaticamente pelo webhook)</td>
-</tr>
-<tr>
-<td><code>reactivated_at</code></td>
-<td>Quando foi reativado por um admin — falhas antes dessa data são ignoradas</td>
-</tr>
-</tbody>
-</table>
-<h3 id="ativar-um-flow">Ativar um flow<a class="headerlink" href="#ativar-um-flow" title="Permanent link">&para;</a></h3>
-<ol>
-<li>Abra o flow no Django Admin</li>
-<li>Marque <code>is_schedule_active = True</code></li>
-<li>Preencha <code>reactivated_at</code> com a data/hora atual — isso zera o histórico de falhas anteriores</li>
-<li>Salve — o admin chama <code>set_paused(False)</code> no Prefect 3 automaticamente</li>
-</ol>
-<h3 id="desativar-um-flow">Desativar um flow<a class="headerlink" href="#desativar-um-flow" title="Permanent link">&para;</a></h3>
-<ol>
-<li>Abra o flow no Django Admin</li>
-<li>Desmarque <code>is_schedule_active</code></li>
-<li>Salve — o admin chama <code>set_paused(True)</code> no Prefect 3 automaticamente</li>
-</ol>
-<blockquote>
-<p><code>reactivated_at</code> é crítico: sem ele, uma falha anterior ao fix do flow pode reativar a desativação imediatamente após a reativação.</p>
-</blockquote>
-<hr />
-<h2 id="monitoramento">Monitoramento<a class="headerlink" href="#monitoramento" title="Permanent link">&para;</a></h2>
-<h3 id="grafana-logs-da-automacao">Grafana — Logs da automação<a class="headerlink" href="#grafana-logs-da-automacao" title="Permanent link">&para;</a></h3>
-<p><strong>Webhook recebido e ações:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>{app=&quot;$environment&quot;} |~ &quot;webhook received|Disabled.*after failure|Unknown deployment|already_paused&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
-</code></pre></div></p>
-<p><strong>Erros de autenticação no webhook (indica chave errada no bloco):</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>{app=&quot;$environment&quot;} |= &quot;Unauthorized&quot; |= &quot;flow-failed&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
-</code></pre></div></p>
-<p><strong>Sync do CI após deploy:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>{app=&quot;$environment&quot;} |= &quot;Sync complete&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
-</code></pre></div></p>
-<h3 id="verificar-sincronizacao-banco-prefect-3">Verificar sincronização banco ↔ Prefect 3<a class="headerlink" href="#verificar-sincronizacao-banco-prefect-3" title="Permanent link">&para;</a></h3>
-<p>Rodar no shell do pod para detectar divergências:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisabledFlowSchedule</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools._prefect3_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prefect3Client</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Prefect3Client</span><span class="p">()</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="k">for</span> <span class="n">dep</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">iter_deployments</span><span class="p">():</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>        <span class="n">record</span> <span class="o">=</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">deployment_id</span><span class="o">=</span><span class="n">dep</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">])</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>        <span class="n">prefect_paused</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;paused&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>        <span class="n">db_active</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">is_schedule_active</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>        <span class="k">if</span> <span class="n">prefect_paused</span> <span class="o">==</span> <span class="n">db_active</span><span class="p">:</span>  <span class="c1"># estado invertido = divergência</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;DIVERGÊNCIA: </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">flow_name</span><span class="si">}</span><span class="s1"> | DB active=</span><span class="si">{</span><span class="n">db_active</span><span class="si">}</span><span class="s1"> | Prefect paused=</span><span class="si">{</span><span class="n">prefect_paused</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>    <span class="k">except</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;SEM REGISTRO: </span><span class="si">{</span><span class="n">dep</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-</code></pre></div>
-<hr />
-<h2 id="operacoes-comuns">Operações comuns<a class="headerlink" href="#operacoes-comuns" title="Permanent link">&para;</a></h2>
-<h3 id="forcar-desativacao-de-flows-com-falhas-acumuladas">Forçar desativação de flows com falhas acumuladas<a class="headerlink" href="#forcar-desativacao-de-flows-com-falhas-acumuladas" title="Permanent link">&para;</a></h3>
-<p>Útil após um período em que a automação estava fora (ex: chave errada):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisabledFlowSchedule</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">_is_consecutive_failure</span><span class="p">,</span> <span class="n">_is_dbt_failure</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools._prefect3_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prefect3Client</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Prefect3Client</span><span class="p">()</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">is_schedule_active</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>    <span class="n">runs</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_recent_completed_runs</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">deployment_id</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="n">should_disable</span> <span class="o">=</span> <span class="n">_is_consecutive_failure</span><span class="p">(</span><span class="n">runs</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">reactivated_at</span><span class="p">)</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">should_disable</span> <span class="ow">and</span> <span class="n">runs</span><span class="p">:</span>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>        <span class="n">task_runs</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">get_failed_task_runs</span><span class="p">(</span><span class="n">runs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;id&#39;</span><span class="p">])</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>        <span class="n">should_disable</span> <span class="o">=</span> <span class="n">_is_dbt_failure</span><span class="p">(</span><span class="n">task_runs</span><span class="p">,</span> <span class="n">runs</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">&#39;start_time&#39;</span><span class="p">],</span> <span class="n">record</span><span class="o">.</span><span class="n">reactivated_at</span><span class="p">)</span>
-<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>    <span class="k">if</span> <span class="n">should_disable</span><span class="p">:</span>
-<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>        <span class="n">client</span><span class="o">.</span><span class="n">set_paused</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">deployment_id</span><span class="p">,</span> <span class="n">paused</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>        <span class="n">record</span><span class="o">.</span><span class="n">is_schedule_active</span> <span class="o">=</span> <span class="kc">False</span>
-<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>        <span class="n">record</span><span class="o">.</span><span class="n">reactivated_at</span> <span class="o">=</span> <span class="kc">None</span>
-<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>        <span class="n">record</span><span class="o">.</span><span class="n">disabled_at</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">tz</span><span class="o">=</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span>
-<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>        <span class="n">record</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">update_fields</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;is_schedule_active&#39;</span><span class="p">,</span> <span class="s1">&#39;reactivated_at&#39;</span><span class="p">,</span> <span class="s1">&#39;disabled_at&#39;</span><span class="p">])</span>
-<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;Desativado: </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">flow_name</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-</code></pre></div>
-<h3 id="pausar-lista-manual-de-flows-problematicos">Pausar lista manual de flows problemáticos<a class="headerlink" href="#pausar-lista-manual-de-flows-problematicos" title="Permanent link">&para;</a></h3>
-<p>Script em <code>pipelines/tmp/prefect_pause_flows.py</code> — mantém a lista <code>SHOULD_BE_PAUSED</code> com flows que devem ser pausados independente da automação. Rodar após deploys que resetem o estado:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">PREFECT_API_KEY</span><span class="o">=</span>&lt;chave-compartilhada&gt;<span class="w"> </span>python<span class="w"> </span>pipelines/tmp/prefect_pause_flows.py
-</code></pre></div>
-<blockquote>
-<p>Após rodar o script, sincronizar o banco para refletir as pausas aplicadas manualmente.</p>
-</blockquote>
-<hr />
-<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Sintoma</th>
-<th>Causa provável</th>
-<th>Ação</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Webhook retorna 401</td>
-<td><code>PREFECT3_API_KEY</code> no pod ou no bloco do Prefect 3 está errada</td>
-<td>Verificar sealed secret + header do bloco <code>flow-failed-prod</code></td>
-</tr>
-<tr>
-<td>Flow falhou mas não foi desativado</td>
-<td>Automação não disparou ou webhook retornou erro</td>
-<td>Checar logs do Grafana — buscar <code>webhook received</code> no horário da falha</td>
-</tr>
-<tr>
-<td>Sync do CI retorna 401</td>
-<td><code>PREFECT3_AUTH_TOKEN</code> no GitHub ≠ <code>PREFECT3_API_KEY</code> no pod</td>
-<td>Re-selar o secret no IAC com a chave correta</td>
-</tr>
-<tr>
-<td>Flow ativo no banco mas pausado no Prefect</td>
-<td>Divergência pós-deploy ou intervenção manual</td>
-<td>Rodar sync via curl ou pelo Django shell</td>
-</tr>
-<tr>
-<td><code>Sync complete</code> não aparece nos logs após deploy</td>
-<td>Step do CI falhou silenciosamente (<code>\|\| echo</code>)</td>
-<td>Verificar log da action no GitHub</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="referencia-rapida">Referência rápida<a class="headerlink" href="#referencia-rapida" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Recurso</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Endpoint sync</td>
-<td><code>POST https://backend.basedosdados.org/admin-tools/sync-deployments/</code></td>
-</tr>
-<tr>
-<td>Endpoint webhook</td>
-<td><code>POST https://backend.basedosdados.org/admin-tools/flow-failed/</code></td>
-</tr>
-<tr>
-<td>Chave compartilhada</td>
-<td>Token de <code>api_user@basedosdados.org</code> — Prefect 3 UI → Settings → API Tokens</td>
-</tr>
-<tr>
-<td>GitHub secret</td>
-<td><code>PREFECT3_AUTH_TOKEN</code> no repositório <code>pipelines</code></td>
-</tr>
-<tr>
-<td>Django Admin</td>
-<td><code>https://backend.basedosdados.org/admin/admin_data_tools/disabledflowschedule/</code></td>
-</tr>
-<tr>
-<td>Automação prod</td>
-<td><code>flow-failed-prod-webhook</code> (id: <code>a6b04de5</code>)</td>
-</tr>
-<tr>
-<td>Bloco prod</td>
-<td><code>flow-failed-prod</code> (id: <code>2488ee16</code>)</td>
-</tr>
-<tr>
-<td>Automação staging</td>
-<td><code>flow-failed-staging-webhook</code> (id: <code>71ee3136</code>) — desativada</td>
-</tr>
-</tbody>
-</table>
+<h2 id="apos-a-resolucao">Após a resolução<a class="headerlink" href="#apos-a-resolucao" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Confira no Grafana se o próximo <code>webhook received</code> ou <code>Sync complete</code> aparece sem erro.</li>
+<li>Se a causa foi uma chave trocada, avise quem gerencia os secrets do IAC.</li>
+<li>Se a divergência se repetir, abra uma issue no repositório do backend.</li>
+</ul>
 <h2 id="ver-tambem">Ver também<a class="headerlink" href="#ver-tambem" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../referencia/gestao-de-schedules/">Referência — Gestão de Schedules</a></li>
+<li><a href="../../referencia/gestao-de-schedules/">Referência — Gestão de Schedules</a> — como o sistema
+  funciona, endpoints e campos.</li>
 <li><a href="../../como-fazer/flow-failed-webhook/">Como configurar a automação Flow Failed Webhook</a></li>
 </ul>
 

@@ -229,6 +229,14 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://basedosdados.github.io/manual-equipe-dados/pipelines/adr/0001-dividir-flows-em-estagios/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://basedosdados.github.io/manual-equipe-dados/pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/pipelines/como-fazer/abrir-issue/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
