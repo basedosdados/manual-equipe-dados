@@ -2,6 +2,20 @@
 
 Fonte oficial de documentação da equipe dados da Base dos Dados. Centraliza processos, infraestrutura, padrões de pipeline, observabilidade e governança que antes estavam fragmentados em wikis, Google Docs e Coda.
 
+## Comece aqui
+
+Se você acabou de chegar na equipe dados, ou vai contribuir pela primeira vez, siga esta trilha na ordem.
+
+**Tutoriais**
+
+1. [Setup do repositório de pipelines](tratamento/tutoriais/setup-pipelines.md): o que é o `basedosdados/pipelines` e como deixar o ambiente local pronto.
+2. [Manual de estilo](tratamento/tutoriais/manual-de-estilo.md): as convenções de nome, tipo e padronização que toda tabela da BD segue.
+
+**Leituras antes do primeiro PR**
+
+- [Fluxo de dados e infraestrutura](tratamento/explicacao/fluxo-de-dados-e-infraestrutura.md): por onde o dado passa da fonte até `basedosdados`, e o que roda em cada passo.
+- [Princípios de tratamento de dados](tratamento/explicacao/principios-de-tratamento.md): o que podemos e o que não podemos mudar no dado da fonte.
+
 ## Como esta documentação é organizada
 
 Seguimos o framework [Diátaxis](https://diataxis.fr): cada página atende a **um modo** de leitura específico. Em vez de escolher um modo no topo, você escolhe primeiro o **domínio** (custos, observabilidade, pipelines…) e dentro dele encontra:
@@ -21,12 +35,6 @@ Resumo de cada página publicada, agrupado por domínio na ordem do menu. O rót
 ### [Glossário](glossario.md)
 
 `referência` · Dicionário dos termos transversais que aparecem repetidamente em toda a documentação, mantido em ordem alfabética com definições curtas que linkam para a referência ou explicação completa quando existe. Consolida o vocabulário compartilhado da equipe: **BD Pro** (assinatura paga com Row Access Policies `bdpro_filter`), **Datalake House** (a arquitetura híbrida lake+warehouse da BD), **Manual de estilo**, **Pipeline** vs. **Pipeline semi-automatizada** (automatizada no Prefect vs. dependente de execução humana), **Tabela de arquitetura** (a planilha revisada antes do `table-approve`) e as **zonas de dev e prod** na GCP. As entradas de zona detalham a topologia real de projetos e buckets: `basedosdados-dev` guarda as duas camadas no mesmo projeto, enquanto em prod `basedosdados-staging` (externas, não exposto) e `basedosdados` (materializadas pelo dbt, consultado pelos usuários) vivem separados. Use esta página sempre que topar com um termo ambíguo — é a fonte única para desambiguar conceitos antes de mergulhar numa página específica.
-
-## Onboarding
-
-### [Onboarding](index.md)
-
-`índice` · Ponto de entrada para novos membros da equipe dados e colaboradores. Diferente do resto do manual, esta seção é **orientada a aprendizado**: em vez de assumir que o leitor sabe o que procura, oferece trilhas guiadas que se percorrem do zero. Reúne três tutoriais que formam a rampa de entrada da equipe: **Setup do repositório de pipelines** (o que é o `basedosdados/pipelines` e como deixar o ambiente local pronto para desenvolver), **Fluxo de dados e infraestrutura** (os componentes de infra — GCS, BigQuery, Prefect, dbt, backend — e como o dado se move entre dev e prod, com diagramas para pipelines automatizadas e para códigos semi-automatizados) e **Manual de estilo** (a porta de entrada para as convenções de nomeação, tipagem e padronização da BD, leitura obrigatória antes de criar tabela ou preencher metadados). Também aponta os **princípios de tratamento de dados** como leitura obrigatória antes do primeiro PR. É o primeiro lugar que uma pessoa recém-chegada deve abrir. As três trilhas linkadas aqui ainda não estão no menu lateral, mas são o material canônico de ambientação.
 
 ## Processos
 
