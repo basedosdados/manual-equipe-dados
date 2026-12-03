@@ -109,22 +109,10 @@ pedido via LAI.
 
 ### Quando algo parece errado
 
-Um problema no dado é algo na tabela que parece errado: um valor impossível (texto `nan`, data no
-futuro), um valor vazio onde deveria haver um, ou linhas a mais ou a menos. Antes de corrigir,
-descubra de onde ele vem:
-
-1. **Vem do nosso tratamento:** corrija onde ele nasce (extração, limpeza), e não com um filtro ou
-   `case` no modelo. Exemplo: o texto `nan` criado por um `astype(str)` se corrige no Python, e não só
-   no `.sql`.
-2. **Vem da fonte e a documentação dela explica:** siga a documentação e registre no README do
-   conjunto.
-3. **Vem da fonte, é raro e a documentação não explica:** mantenha o dado como está, registre no
-   README e [abra um pedido via LAI](../como-fazer/como-abrir-pedido-lai.md) ao órgão. O pedido e a
-   resposta também ficam no README. Exemplo: 172 das 22.968.008 linhas de
-   `br_bcb_sicor.recurso_publico_complemento_operacao` têm `id_municipio` nulo na fonte.
-
-"Raro" depende do contexto; como referência, menos de 0,1% das linhas. Se não for raro, leve para a
-equipe antes de decidir. Para linhas repetidas, veja [cópias exatas da fonte](#copias-exatas-da-fonte).
+Corrija o problema onde ele nasce. Se ele vem do nosso tratamento, a correção é no código que o criou,
+e não num filtro ou `case` no modelo. Se ele vem da fonte, o dado fica como a fonte publicou, e a
+ocorrência fica registrada no README do conjunto. Os passos estão em
+[Como lidar com um dado que parece errado](../como-fazer/como-lidar-com-dado-que-parece-errado.md).
 
 ### Registrar decisões e exceções
 
@@ -144,7 +132,8 @@ A decisão não fica só no PR: depois de fechado, ninguém a procura lá.
 
 - [Princípios de tratamento de dados](../explicacao/principios-de-tratamento.md) — o porquê destas
   práticas.
-- [Como tratar linhas repetidas da fonte](../como-fazer/como-tratar-linhas-repetidas.md),
+- [Como lidar com um dado que parece errado](../como-fazer/como-lidar-com-dado-que-parece-errado.md),
+  [Como tratar linhas repetidas da fonte](../como-fazer/como-tratar-linhas-repetidas.md),
   [Como tratar um código sem rótulo no dicionário](../como-fazer/como-tratar-codigo-sem-rotulo.md) e
   [Como abrir e acompanhar um pedido via LAI](../como-fazer/como-abrir-pedido-lai.md) — os passos.
 - [Testes dbt obrigatórios](../../../pipelines/referencia/testes-dbt-obrigatorios.md) — os testes que
