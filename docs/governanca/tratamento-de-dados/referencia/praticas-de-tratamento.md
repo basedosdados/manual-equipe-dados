@@ -51,7 +51,9 @@ As regras de formato vêm do [Manual de estilo](https://basedosdados.org/docs/st
 - **Formato.** Mantenha o formato da fonte. Passar de `wide` para `long` é exceção, só quando simplifica
   muito o uso. Exemplo: uma coluna para cada ano vira as colunas `ano` e `valor`.
 - **Chaves.** Adicione a chave principal da entidade (`id_municipio` numa tabela que só tem
-  `id_municipio_tse`). Retire a que se obtém de outra (`regiao`, quando há `sigla_uf`).
+  `id_municipio_tse`). Retire uma chave quando ela pode ser obtida a partir de outra da mesma tabela,
+  pelo diretório: `regiao` sai quando a tabela tem `sigla_uf`, porque o diretório de UFs diz a região
+  de cada UF.
 - **Nomes de entidade.** Remova a coluna de nome quando a entidade tem diretório (`municipio`, quando há
   `id_municipio`): o nome vem do diretório.
 - **Nomes e ordem das colunas.** Minúsculas, sem acentos, com os prefixos permitidos; chaves à esquerda,
