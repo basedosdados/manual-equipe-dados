@@ -1,8 +1,8 @@
 ---
 tipo: como-fazer
-titulo: Como lidar com um dado que parece errado
+titulo: Como tratar uma inconsistência no dado
 ---
-# Como lidar com um dado que parece errado
+# Como tratar uma inconsistência no dado
 
 Passos para quando algo na tabela não corresponde ao que deveria estar lá: um teste falha, um
 usuário relata um valor estranho ou a revisão encontra uma inconsistência. Pode ser um valor

@@ -226,7 +226,7 @@ Resumo de cada página publicada, agrupado por domínio na ordem do menu. O rót
 
 `referência` · O que fazer ao tratar uma base, na ordem do trabalho: **ler a fonte** (códigos como texto), **padronizar valores** (tabela com a regra de cada formato e unidade), **montar a tabela** (formato da fonte, chaves, nomes, partição), **conferir linhas e período** (`check_rows_written`, sem percentual de tolerância, e a regra das **cópias exatas da fonte**), **preencher o dicionário**, o que fazer **quando algo parece errado** (corrigir a causa, documentar ou pedir esclarecimento via LAI) e **registrar decisões e exceções** no README, com o custo no PR. Descumprir uma prática é possível, mas pede muita atenção e reflexão.
 
-### [Como lidar com um dado que parece errado](governanca/tratamento-de-dados/como-fazer/como-lidar-com-dado-que-parece-errado.md)
+### [Como tratar uma inconsistência no dado](governanca/tratamento-de-dados/como-fazer/como-tratar-inconsistencia-no-dado.md)
 
 `como-fazer` · Passos para quando algo na tabela parece errado (um teste falha, um usuário relata um valor estranho, a revisão encontra um problema): conferir a fonte, o Prefect e o BigQuery, comparar com o arquivo original e agir conforme a origem. Corrigir no código quando o problema vem do nosso tratamento ou no diretório da BD; seguir a documentação da fonte quando ela explica; manter o dado, registrar e pedir via LAI quando é raro e sem explicação; não publicar antes de buscar outras referências ou falar com a fonte quando não é raro; reprocessar quando a fonte corrigiu dados antigos.
 

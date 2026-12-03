@@ -112,7 +112,7 @@ pedido via LAI.
 Corrija o problema onde ele nasce. Se ele vem do nosso tratamento, a correção é no código que o criou,
 e não num filtro ou `case` no modelo. Se ele vem da fonte, o dado fica como a fonte publicou, e a
 ocorrência fica registrada no README do conjunto. Os passos estão em
-[Como lidar com um dado que parece errado](../como-fazer/como-lidar-com-dado-que-parece-errado.md).
+[Como tratar uma inconsistência no dado](../como-fazer/como-tratar-inconsistencia-no-dado.md).
 
 ### Registrar decisões e exceções
 
@@ -132,7 +132,7 @@ A decisão não fica só no PR: depois de fechado, ninguém a procura lá.
 
 - [Princípios de tratamento de dados](../explicacao/principios-de-tratamento.md) — o porquê destas
   práticas.
-- [Como lidar com um dado que parece errado](../como-fazer/como-lidar-com-dado-que-parece-errado.md),
+- [Como tratar uma inconsistência no dado](../como-fazer/como-tratar-inconsistencia-no-dado.md),
   [Como tratar linhas repetidas da fonte](../como-fazer/como-tratar-linhas-repetidas.md),
   [Como tratar um código sem rótulo no dicionário](../como-fazer/como-tratar-codigo-sem-rotulo.md) e
   [Como abrir e acompanhar um pedido via LAI](../como-fazer/como-abrir-pedido-lai.md) — os passos.
