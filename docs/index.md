@@ -66,7 +66,7 @@ Resumo de cada página publicada, agrupado por domínio na ordem do menu. O rót
 
 ### [Prefect](infraestrutura/prefect/index.md)
 
-`índice` · Mapa do sub-domínio de orquestração de pipelines via Prefect 3, rodando em Kubernetes (GKE). Organiza toda a documentação do stack pelos modos Diátaxis: **explicação** (arquitetura do Prefect 3 no GKE e o conceito de workers), **como-fazer** (instalar o servidor, configurar os workers, fazer deploy de flow, ajustar recursos de pod e registrar metadados no backend), **referência** (recursos dos pods e service accounts) e a **decisão** (ADR-0004 sobre a migração do Prefect 0 para o 3). É a porta de entrada de quem opera ou evolui a orquestração — comece por aqui para achar a página certa do stack.
+`índice` · Mapa do sub-domínio de orquestração de pipelines via Prefect 3, rodando em Kubernetes (GKE), organizado pelos modos Diátaxis: **explicação** (arquitetura do Prefect 3 no GKE, workers, pools e pods de uma execução e a VM proxy com IP brasileiro), **como-fazer** (instalar o servidor, configurar os workers, fazer deploy de flow, ajustar recursos de pod, registrar metadados no backend e configurar a automação Flow Failed Webhook), **referência** (recursos dos pods, gestão de schedules e service accounts), **runbook** (schedule de flow que não desativa ou não sincroniza) e **decisões** (ADR-0004, sobre a migração do Prefect 0 para o 3, e ADR-0005, sobre a VM proxy). É a porta de entrada de quem opera ou evolui a orquestração.
 
 ### [Arquitetura do Prefect 3 no GKE](infraestrutura/prefect/explicacao/arquitetura-prefect-3.md)
 
