@@ -12,7 +12,7 @@ revisado.
 ## Explicação
 
 - [Princípios de tratamento de dados](explicacao/principios-de-tratamento.md) — o princípio geral (o dado o mais próximo possível da fonte), os quatro tipos de modificação permitidos e os compromissos com o dado publicado. Leitura obrigatória antes do primeiro PR.
-- [Fluxo de dados e infraestrutura](explicacao/fluxo-de-dados-e-infraestrutura.md) — componentes da infra (GCS, BigQuery, Prefect, dbt, backend) e como o dado flui entre dev e prod, com diagramas para pipelines e para códigos semi-automatizados.
+- [Caminho do dado até prod](explicacao/caminho-do-dado-ate-prod.md) — componentes da infra (GCS, BigQuery, Prefect, dbt, backend) e como o dado flui entre dev e prod, com diagramas para pipelines e para códigos semi-automatizados.
 - [Manual de estilo](explicacao/manual-de-estilo.md) — o que é, o que cobre e qual seu papel na infraestrutura da BD.
 - [Pipeline orientado a eventos](explicacao/pipeline-orientado-a-eventos.md) — por que um flow de dataset é dividido em estágios encadeados e como eles se conectam.
 - [Table-approve](explicacao/table-approve.md) — como as tabelas alteradas em um PR são materializadas em prod.

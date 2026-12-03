@@ -1,11 +1,11 @@
 ---
 tipo: explicacao
-titulo: Fluxo de dados e infraestrutura
+titulo: Caminho do dado até prod
 ---
 
-# Fluxo de dados e infraestrutura
+# Caminho do dado até prod
 
-Guia de onboarding sobre como o dado se move da fonte original até a publicação no projeto `basedosdados`, e sobre o que a infraestrutura faz em cada passo.
+Como o dado se move da fonte original até a publicação no projeto `basedosdados`, e sobre o que a infraestrutura faz em cada passo.
 
 > Retrato da infraestrutura em novembro de 2026, já no Prefect 3. A [página de infraestrutura no site da BD](https://basedosdados.org/docs/colab_infrastructure#sistema-de-ingestão-de-dados) descreve a arquitetura antiga.
 

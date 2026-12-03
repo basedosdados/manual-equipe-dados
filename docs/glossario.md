@@ -18,7 +18,7 @@ Termos usados de forma recorrente em toda a documentação da equipe dados.
 
 ## D
 
-**Datalake House** — arquitetura híbrida que combina um *data lake* (arquivos brutos/tratados em object storage) com um *data warehouse* (engine SQL com modelos materializados), unidos por tabelas externas. Na BD: os buckets GCS (`basedosdados-dev`, `basedosdados-staging`) são o lake; os projetos BigQuery (`basedosdados-dev`, `basedosdados-staging`, `basedosdados`) são o warehouse; tabelas `<dataset>_staging` são externas e leem direto do GCS, enquanto `<dataset>` são materializadas pelo dbt. Ver [Fluxo de dados e infraestrutura](tratamento/explicacao/fluxo-de-dados-e-infraestrutura.md).
+**Datalake House** — arquitetura híbrida que combina um *data lake* (arquivos brutos/tratados em object storage) com um *data warehouse* (engine SQL com modelos materializados), unidos por tabelas externas. Na BD: os buckets GCS (`basedosdados-dev`, `basedosdados-staging`) são o lake; os projetos BigQuery (`basedosdados-dev`, `basedosdados-staging`, `basedosdados`) são o warehouse; tabelas `<dataset>_staging` são externas e leem direto do GCS, enquanto `<dataset>` são materializadas pelo dbt. Ver [Caminho do dado até prod](tratamento/explicacao/caminho-do-dado-ate-prod.md).
 
 ## E
 
@@ -69,7 +69,7 @@ Termos usados de forma recorrente em toda a documentação da equipe dados.
 - **GCS** — bucket `basedosdados-dev`.
 - **BigQuery** — projeto `basedosdados-dev`, que contém **as duas camadas no mesmo projeto**: `<dataset>_staging` (tabelas externas sobre o bucket `basedosdados-dev`) e `<dataset>` (modelos materializados pelo dbt com `target=dev`).
 
-Usada pela equipe para validar dados e modelos antes da promoção para prod. Ver [Fluxo de dados e infraestrutura](tratamento/explicacao/fluxo-de-dados-e-infraestrutura.md).
+Usada pela equipe para validar dados e modelos antes da promoção para prod. Ver [Caminho do dado até prod](tratamento/explicacao/caminho-do-dado-ate-prod.md).
 
 **Zona de prod** — ambiente de produção na GCP, dividido em **dois projetos BigQuery distintos**:
 

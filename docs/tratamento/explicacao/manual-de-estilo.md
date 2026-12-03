@@ -32,5 +32,5 @@ Em oturas palavras,  as convenções do manual de estilo garantem a usabilidade 
 
 - [Manual de estilo (site público da BD)](https://basedosdados.org/docs/style_data) — fonte canônica.
 - [Glossário — Manual de estilo](../../glossario.md#m)
-- [Fluxo de dados e infraestrutura](fluxo-de-dados-e-infraestrutura.md) — onde o manual se aplica em cada etapa.
+- [Caminho do dado até prod](caminho-do-dado-ate-prod.md) — onde o manual se aplica em cada etapa.
 - [Como subir metadados de um conjunto e suas tabelas](../como-fazer/subir-metadados.md)

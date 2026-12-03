@@ -13,7 +13,7 @@ Se você acabou de chegar na equipe dados, ou vai contribuir pela primeira vez, 
 
 **Leituras antes do primeiro PR**
 
-- [Fluxo de dados e infraestrutura](tratamento/explicacao/fluxo-de-dados-e-infraestrutura.md): por onde o dado passa da fonte até `basedosdados`, e o que roda em cada passo.
+- [Caminho do dado até prod](tratamento/explicacao/caminho-do-dado-ate-prod.md): por onde o dado passa da fonte até `basedosdados`, e o que roda em cada passo.
 - [Princípios de tratamento de dados](tratamento/explicacao/principios-de-tratamento.md): o que podemos e o que não podemos mudar no dado da fonte.
 
 ## Como esta documentação é organizada

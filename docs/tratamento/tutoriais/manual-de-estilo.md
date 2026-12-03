@@ -42,5 +42,5 @@ A versão completa, com exemplos, está no site público: <https://basedosdados.
 
 - [Manual de estilo (site público)](https://basedosdados.org/docs/style_data) — fonte canônica.
 - [Manual de estilo — papel na infraestrutura](../explicacao/manual-de-estilo.md) — explicação interna.
-- [Fluxo de dados e infraestrutura](../explicacao/fluxo-de-dados-e-infraestrutura.md) — onde o manual se aplica em cada etapa do pipeline.
+- [Caminho do dado até prod](../explicacao/caminho-do-dado-ate-prod.md) — onde o manual se aplica em cada etapa do pipeline.
 - [Glossário — Manual de estilo](../../glossario.md#m)

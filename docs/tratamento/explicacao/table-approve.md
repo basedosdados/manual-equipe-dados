@@ -108,4 +108,4 @@ valores sem erro; Parquet é lido por nome.
 ## Ver também
 
 - [Abrir um PR](../../governanca/como-fazer/abrir-pr.md)
-- [Fluxo de dados e infraestrutura](fluxo-de-dados-e-infraestrutura.md)
+- [Caminho do dado até prod](caminho-do-dado-ate-prod.md)

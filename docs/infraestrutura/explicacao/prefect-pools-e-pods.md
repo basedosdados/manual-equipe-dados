@@ -6,7 +6,7 @@ titulo: Pools e pods de uma execução
 
 ## Contexto
 
-O [fluxo de dados](../../tratamento/explicacao/fluxo-de-dados-e-infraestrutura.md) mostra por onde o
+O [caminho do dado até prod](../../tratamento/explicacao/caminho-do-dado-ate-prod.md) mostra por onde o
 dado passa. Esta página mostra o que a infraestrutura cria para isso acontecer: em que pool cada
 etapa roda, quantos pods sobem, com que recursos e com que credencial. É a visão para quem
 precisa entender por que uma run ficou presa, por que um pod estourou memória ou por que um teste
@@ -135,7 +135,7 @@ desse pool.
 
 ## Ver também
 
-- [Fluxo de dados e infraestrutura](../../tratamento/explicacao/fluxo-de-dados-e-infraestrutura.md) — por onde o dado passa
+- [Caminho do dado até prod](../../tratamento/explicacao/caminho-do-dado-ate-prod.md) — por onde o dado passa
 - [Pipeline orientado a eventos](../../tratamento/explicacao/pipeline-orientado-a-eventos.md) — por que o flow foi dividido em etapas
 - [Recursos dos pods](../referencia/prefect-recursos-pods.md) — limites de CPU e memória e como mudá-los
 - [Service accounts](../referencia/prefect-service-accounts.md) — credenciais de cada pool
