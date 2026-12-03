@@ -4429,8 +4429,8 @@
 <tr>
 <td>Pipeline semi-automatizada</td>
 <td>Merge de PR com a label <code>table-approve</code></td>
-<td>Deployment <code>transfer_files_to_prod_flow</code>, pool de prod</td>
-<td>Só <code>dbt run</code>; o teste roda no CI, em dev (<a href="https://github.com/basedosdados/pipelines/issues/2325">#2325</a>)</td>
+<td>Deployment <code>build_and_promote</code>, pool de prod</td>
+<td><code>dbt run/test</code></td>
 <td>PR semi-automatizado</td>
 </tr>
 </tbody>
@@ -4477,17 +4477,20 @@
 <li>Quando a staging de dev está completa e final, a revisão aplica a label <code>table-approve</code>, e o PR é mergeado.</li>
 </ol>
 <p>O passo a passo completo do colaborador está no <a href="https://github.com/basedosdados/pipelines/blob/main/CONTRIBUTING.md">CONTRIBUTING.md do <code>pipelines</code></a> e em <a href="../../pipelines/como-fazer/abrir-pr/">Abrir um PR</a>.</p>
-<p>A label sozinha não dispara nada: a Action <a href="https://github.com/basedosdados/pipelines/blob/main/.github/workflows/table-approve.yaml"><code>table-approve.yaml</code></a> roda em todo push na <code>main</code> e, se o PR mergeado tiver a label, chama o script <code>prefect_run_dbt.py</code>. Para cada modelo <code>.sql</code> alterado no PR, o script dispara no Prefect 3 o flow <code>transfer_files_to_prod_flow</code>, o mesmo que o <code>build_and_promote</code> usa:</p>
+<p>A label sozinha não dispara nada: a Action <a href="https://github.com/basedosdados/pipelines/blob/main/.github/workflows/table-approve.yaml"><code>table-approve.yaml</code></a> roda em todo push na <code>main</code> e, se o PR mergeado tiver a label, chama o script <code>prefect_run_dbt.py</code>. Para cada modelo <code>.sql</code> alterado no PR, o script dispara no Prefect 3 o deployment <code>build_and_promote</code>, o mesmo das pipelines em estágios. Ele testa a tabela em dev e só então promove:</p>
 <pre class="mermaid"><code>flowchart LR
     PR[PR com a label&lt;br/&gt;table-approve] --&gt;|merge na main| ACT[Action&lt;br/&gt;table-approve.yaml]
-    ACT --&gt;|prefect_run_dbt.py| TF[transfer_files_to_prod_flow&lt;br/&gt;pool de prod]
-    TF --&gt;|backup e cópia| GPRD[(bucket&lt;br/&gt;basedosdados)]
+    ACT --&gt;|prefect_run_dbt.py| BP[build_and_promote&lt;br/&gt;pool de prod]
+    BP -- dbt run/test --&gt; BQD[basedosdados-dev&lt;br/&gt;.dataset]
+    BP --&gt;|transfer_files_to_prod_flow:&lt;br/&gt;backup e cópia| GPRD[(bucket&lt;br/&gt;basedosdados)]
     GPRD -. lê .-&gt; BQPS[basedosdados-staging&lt;br/&gt;.dataset_staging]
-    BQPS -- dbt run --&gt; BQP[basedosdados&lt;br/&gt;.dataset]
-    TF --&gt;|registra| API[(Backend)]
+    BQPS -- dbt run/test --&gt; BQP[basedosdados&lt;br/&gt;.dataset]
+    BP --&gt;|registra| API[(Backend)]
+    classDef dev fill:#f6e9cc,stroke:#b7791f,color:#2b2108
     classDef prod fill:#dce7f6,stroke:#2b5fa8,color:#0f1d33
+    class BQD dev
     class GPRD,BQPS,BQP prod</code></pre>
-<p>Os detalhes e os riscos (troca da staging antes da materialização, esquema da tabela externa) estão em <a href="../../pipelines/explicacao/table-approve/">Table-approve</a>.</p>
+<p>Os detalhes e os riscos (troca da staging antes da materialização em prod, staging de dev vazia, esquema da tabela externa) estão em <a href="../../pipelines/explicacao/table-approve/">Table-approve</a>.</p>
 <h2 id="como-testo-sem-afetar-prod">Como testo sem afetar prod?<a class="headerlink" href="#como-testo-sem-afetar-prod" title="Permanent link">&para;</a></h2>
 <p><strong>Pipeline em estágios ou flow único.</strong> Rode o deployment de dev (<code>dev-&lt;flow&gt;</code>), que fica no pool <code>basedosdados-dev</code> e não tem schedule. Os pods desse pool só têm credencial de dev e não conseguem escrever em prod. Na pipeline em estágios, a cadeia ainda passa pelo <code>build_and_promote</code> do pool de prod, mas com <code>promote_to_prod=False</code>:</p>
 <pre class="mermaid"><code>flowchart LR
@@ -4574,9 +4577,9 @@
 <td>Depende da etapa: veja o log</td>
 </tr>
 <tr>
-<td>Action <code>table-approve</code> + run do <code>transfer_files_to_prod_flow</code></td>
-<td>A promoção do PR funcionou?</td>
-<td>Staging de prod já trocada, se falhou no dbt</td>
+<td>Action <code>table-approve</code> + run do <code>build_and_promote</code></td>
+<td>O teste em dev passou? A promoção do PR funcionou?</td>
+<td>Em dev; em prod, staging já trocada se falhou depois da cópia</td>
 </tr>
 </tbody>
 </table>

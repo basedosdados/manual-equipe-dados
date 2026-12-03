@@ -4167,42 +4167,47 @@ O label tem que ser aplicado só com a staging de dev completa e final.</p>
     A[Merge na main] --&gt; C{PR tem o label&lt;br/&gt;table-approve?}
     C -- não --&gt; X[Etapas puladas&lt;br/&gt;job verde]
     C -- sim --&gt; D[Seleciona os modelos .sql&lt;br/&gt;alterados no PR]
-    D --&gt; F[Substitui a staging de prod&lt;br/&gt;pela de dev, com backup]
+    D --&gt; B[build_and_promote&lt;br/&gt;uma tabela por vez]
+    B --&gt; E[dbt run/test em dev]
+    E -- falha --&gt; Y[Job falha&lt;br/&gt;prod não é tocada]
+    E --&gt; F[Backup da staging de prod,&lt;br/&gt;apaga e copia a de dev]
     F --&gt; G[Recria a tabela externa&lt;br/&gt;em basedosdados-staging]
-    G --&gt; H[dbt run --target prod&lt;br/&gt;uma tabela por vez]
-    H -- falha --&gt; Y[Job falha&lt;br/&gt;tabelas seguintes não rodam]</code></pre>
-<p>As etapas estão em <code>.github/workflows/scripts/prefect_run_dbt.py</code> (trechos
-reduzidos abaixo).</p>
+    G --&gt; H[dbt run/test em prod&lt;br/&gt;e registro no backend]
+    H -- falha --&gt; Z[Job falha&lt;br/&gt;tabelas seguintes não rodam]</code></pre>
+<p>O script <code>.github/workflows/scripts/prefect_run_dbt.py</code> dispara, para cada
+tabela, o deployment <code>build_and_promote</code>, o mesmo que as pipelines em estágios
+usam (<a href="https://github.com/basedosdados/pipelines/pull/2327">#2327</a>). Ele espera
+cada flow run terminar antes de passar à próxima tabela e imprime a URL do run
+no log da Action.</p>
 <p><strong>1. Seleção.</strong> Só entram arquivos <code>models/&lt;dataset&gt;/&lt;modelo&gt;.sql</code>; subpastas,
-testes e macros ficam de fora.</p>
+testes e macros ficam de fora. Um prefixo <code>&lt;dataset&gt;__</code> no nome do arquivo é
+removido para chegar ao <code>table_id</code>.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">if</span> <span class="n">file</span><span class="o">.</span><span class="n">suffix</span> <span class="o">==</span> <span class="s2">&quot;.sql&quot;</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">3</span> <span class="ow">and</span> <span class="n">file</span><span class="o">.</span><span class="n">parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;models&quot;</span>
 </code></pre></div>
-<p><strong>2. Substituição da staging.</strong> A staging de prod vai para
-<code>basedosdados-backup</code> e é trocada pela de dev. Se a de dev estiver vazia, nada
-muda.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">source_ref</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># staging de dev vazia</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">return</span> <span class="kc">True</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">ref</span><span class="o">.</span><span class="n">copy_table</span><span class="p">(</span><span class="n">source_bucket_name</span><span class="o">=</span><span class="n">destination_bucket_name</span><span class="p">,</span>  <span class="c1"># prod -&gt; backup</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>               <span class="n">destination_bucket_name</span><span class="o">=</span><span class="n">backup_bucket_name</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">ref</span><span class="o">.</span><span class="n">copy_table</span><span class="p">(</span><span class="n">source_bucket_name</span><span class="o">=</span><span class="n">source_bucket_name</span><span class="p">,</span>  <span class="c1"># dev -&gt; prod</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>               <span class="n">destination_bucket_name</span><span class="o">=</span><span class="n">destination_bucket_name</span><span class="p">)</span>
-</code></pre></div>
-<p><strong>3. Tabela externa.</strong> <code>basedosdados-staging.&lt;dataset&gt;_staging.&lt;tabela&gt;</code> é
-recriada com o esquema do primeiro arquivo da staging de dev.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">if</span> <span class="n">blob_name</span><span class="o">.</span><span class="n">endswith</span><span class="p">((</span><span class="s2">&quot;.csv&quot;</span><span class="p">,</span> <span class="s2">&quot;.parquet&quot;</span><span class="p">)):</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="k">break</span>  <span class="c1"># usa só o primeiro arquivo</span>
-</code></pre></div>
-<p><strong>4. Materialização.</strong> Um flow do Prefect por tabela executa
-<code>dbt run --target prod</code> e exporta o CSV de download. Uma falha encerra o job.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">run_deployment</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">DBT_MODEL_DEPLOYMENT</span><span class="p">,</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>               <span class="n">parameters</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;dbt_command&quot;</span><span class="p">:</span> <span class="s2">&quot;run&quot;</span><span class="p">,</span> <span class="s2">&quot;target&quot;</span><span class="p">:</span> <span class="s2">&quot;prod&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">})</span>
-</code></pre></div>
-<p>As etapas 2 e 3 rodam para todas as tabelas antes da 4. Se a materialização
-falhar, a staging de prod de todo o PR já foi trocada.</p>
+<p><strong>2. Teste em dev.</strong> O <code>build_and_promote</code> roda <code>dbt run/test --target dev</code>.
+Se falhar, a tabela não é promovida e prod não muda.</p>
+<p><strong>3. Substituição da staging.</strong> O <code>transfer_files_to_prod_flow</code> (subflow do
+<code>build_and_promote</code>) chama <code>copy_staging_to_prod</code> sem <code>folders</code>, ou seja, uma
+promoção completa: copia a staging de prod para <code>basedosdados-backup</code>, <strong>apaga</strong>
+a staging de prod e copia a de dev inteira, com cópia server-side.</p>
+<p><strong>4. Tabela externa.</strong> <code>basedosdados-staging.&lt;dataset&gt;_staging.&lt;tabela&gt;</code> é
+recriada com o esquema de <strong>um</strong> arquivo de amostra da staging copiada.</p>
+<p><strong>5. Materialização e registro.</strong> <code>dbt run/test --target prod</code> e, em seguida,
+o registro da materialização no backend (cobertura e última atualização).</p>
+<p>Cada tabela passa pelas etapas 2 a 5 antes da próxima começar. Se uma falhar,
+as tabelas anteriores do PR já foram promovidas e as seguintes não rodam.</p>
+<div class="admonition warning">
+<p class="admonition-title">Staging de dev vazia</p>
+<p>Com a staging de dev vazia, o backup e a limpeza da staging de prod
+acontecem antes da cópia, e o flow só falha depois (não há arquivo de
+amostra). A staging de prod fica vazia até ser restaurada do backup. Antes
+de aplicar o label, confira que a staging de dev de cada tabela do PR
+existe e está completa.</p>
+</div>
 <h3 id="alteracoes-de-esquema">Alterações de esquema<a class="headerlink" href="#alteracoes-de-esquema" title="Permanent link">&para;</a></h3>
 <p>A tabela final é recriada a cada execução, então colunas novas ou removidas não
-exigem passo extra. O risco está na tabela externa, cujo esquema vem do
-primeiro arquivo: coluna ausente nele gera <code>Unrecognized name</code> no <code>dbt run</code>.
+exigem passo extra. O risco está na tabela externa, cujo esquema vem de um
+único arquivo: coluna ausente nele gera <code>Unrecognized name</code> no <code>dbt run</code>.
 CSV é lido por posição, e ordem de colunas diferente entre arquivos troca
 valores sem erro; Parquet é lido por nome.</p>
 <h2 id="trade-offs-e-alternativas-consideradas">Trade-offs e alternativas consideradas<a class="headerlink" href="#trade-offs-e-alternativas-consideradas" title="Permanent link">&para;</a></h2>
@@ -4212,8 +4217,14 @@ valores sem erro; Parquet é lido por nome.</p>
   (<a href="../../../infraestrutura/adr/0002-pipeline-integrada-com-ambiente-dev/">ADR-0002</a>),
   e a staging de prod serve de backup
   (<a href="../../../infraestrutura/adr/0003-manter-staging-no-processo-de-dados/">ADR-0003</a>).</li>
-<li><strong>O que fica de fora:</strong> testes dbt, metadados no backend e ordem de
-  dependência entre modelos novos do mesmo PR. </li>
+<li><strong>Mesmo deployment das pipelines:</strong> desde o
+  <a href="https://github.com/basedosdados/pipelines/pull/2327">#2327</a>, o
+  <code>table-approve</code> usa o <code>build_and_promote</code>, então testa em dev antes de
+  promover e roda os testes também em prod. Uma tabela com teste falhando não
+  é mais promovida.</li>
+<li><strong>O que fica de fora:</strong> ordem de dependência entre modelos novos do mesmo
+  PR, e promoção parcial (o <code>table-approve</code> sempre copia a staging inteira,
+  apagando em prod arquivos que só existem lá).</li>
 </ul>
 <h2 id="ver-tambem">Ver também<a class="headerlink" href="#ver-tambem" title="Permanent link">&para;</a></h2>
 <ul>
