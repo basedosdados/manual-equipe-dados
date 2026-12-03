@@ -22,7 +22,7 @@ muita atenção e reflexão: a exceção precisa de um motivo forte e é
 
 As regras de formato vêm do [Manual de estilo](https://basedosdados.org/docs/style_data).
 
-## Schema / Parâmetros
+## As práticas
 
 ### Ler a fonte
 
