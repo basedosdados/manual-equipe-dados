@@ -16,7 +16,7 @@
         <link rel="prev" href="../../explicacao/principios-de-tratamento/">
       
       
-        <link rel="next" href="../../como-fazer/como-tratar-codigo-sem-rotulo/">
+        <link rel="next" href="../../como-fazer/como-tratar-inconsistencia-no-dado/">
       
       
         
@@ -3640,6 +3640,8 @@
       
         
       
+        
+      
     
     
     
@@ -3808,15 +3810,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#schema-parametros" class="md-nav__link">
+  <a href="#as-praticas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Schema / Parâmetros
+        As práticas
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Schema / Parâmetros">
+    <nav class="md-nav" aria-label="As práticas">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3933,6 +3935,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../como-fazer/como-tratar-inconsistencia-no-dado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inconsistência no dado
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -4305,15 +4335,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#schema-parametros" class="md-nav__link">
+  <a href="#as-praticas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Schema / Parâmetros
+        As práticas
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Schema / Parâmetros">
+    <nav class="md-nav" aria-label="As práticas">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4485,7 +4515,7 @@
 muita atenção e reflexão: a exceção precisa de um motivo forte e é
 <a href="#registrar-decisoes-e-excecoes">registrada</a>.</p>
 <p>As regras de formato vêm do <a href="https://basedosdados.org/docs/style_data">Manual de estilo</a>.</p>
-<h2 id="schema-parametros">Schema / Parâmetros<a class="headerlink" href="#schema-parametros" title="Permanent link">&para;</a></h2>
+<h2 id="as-praticas">As práticas<a class="headerlink" href="#as-praticas" title="Permanent link">&para;</a></h2>
 <h3 id="ler-a-fonte">Ler a fonte<a class="headerlink" href="#ler-a-fonte" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Leia códigos como texto</strong> (<code>dtype=str</code>). Não se faz conta com um código, e a leitura como número
@@ -4560,11 +4590,22 @@ muita atenção e reflexão: a exceção precisa de um motivo forte e é
 <li><strong>Formato.</strong> Mantenha o formato da fonte. Passar de <code>wide</code> para <code>long</code> é exceção, só quando simplifica
   muito o uso. Exemplo: uma coluna para cada ano vira as colunas <code>ano</code> e <code>valor</code>.</li>
 <li><strong>Chaves.</strong> Adicione a chave principal da entidade (<code>id_municipio</code> numa tabela que só tem
-  <code>id_municipio_tse</code>). Retire a que se obtém de outra (<code>regiao</code>, quando há <code>sigla_uf</code>).</li>
+  <code>id_municipio_tse</code>). Retire uma chave quando ela pode ser obtida a partir de outra da mesma tabela,
+  pelo diretório: <code>regiao</code> sai quando a tabela tem <code>sigla_uf</code>, porque o diretório de UFs diz a região
+  de cada UF.</li>
 <li><strong>Nomes de entidade.</strong> Remova a coluna de nome quando a entidade tem diretório (<code>municipio</code>, quando há
   <code>id_municipio</code>): o nome vem do diretório.</li>
-<li><strong>Nomes e ordem das colunas.</strong> Minúsculas, sem acentos, com os prefixos permitidos; chaves à esquerda,
-  valores quantitativos à direita.</li>
+<li><strong>Nomes e ordem das colunas.</strong> A mesma informação tem o mesmo nome e fica no mesmo lugar em todas
+  as tabelas, para que quem conhece uma tabela se encontre nas outras. As regras estão nas seções
+  "Nomeação de variáveis" e "Ordenamento de variáveis" do
+  <a href="https://basedosdados.org/docs/style_data">Manual de estilo</a>. Em resumo:<ul>
+<li>nomes em minúsculas, sem acentos, com as palavras ligadas por <code>_</code> e com os prefixos da lista do
+  manual (<code>nome_</code>, <code>data_</code>, <code>quantidade_</code>, <code>tipo_</code>, entre outros);</li>
+<li>chaves à esquerda, da mais abrangente para a menos abrangente, colunas qualitativas no meio e
+  valores quantitativos no fim. Exemplo: <code>ano</code>, <code>sigla_uf</code>, <code>id_municipio</code>, <code>id_escola</code>, <code>rede</code>,
+  <code>nota_ideb</code>.</li>
+</ul>
+</li>
 <li><strong>Partição.</strong> Só particione quando o tamanho das partições compensa: o mínimo está no
   <a href="../../../../processos/como-fazer/revisar-pr/#5-revisar-o-modelo-dbt">roteiro de revisão</a>. As colunas de
   partição (<code>ano</code>, <code>sigla_uf</code>) saem do arquivo e viram partição, sem perda de informação.</li>
@@ -4603,28 +4644,16 @@ código entra com um rótulo padrão da BD e um pedido via LAI. O texto do rótu
 <strong>Sem fonte:</strong> o código 16 de <code>tipo_unidade</code> entra no dicionário do CNES com o rótulo padrão e um
 pedido via LAI.</p>
 <h3 id="quando-algo-parece-errado">Quando algo parece errado<a class="headerlink" href="#quando-algo-parece-errado" title="Permanent link">&para;</a></h3>
-<p>Um problema no dado é algo na tabela que parece errado: um valor impossível (texto <code>nan</code>, data no
-futuro), um valor vazio onde deveria haver um, ou linhas a mais ou a menos. Antes de corrigir,
-descubra de onde ele vem:</p>
-<ol>
-<li><strong>Vem do nosso tratamento:</strong> corrija onde ele nasce (extração, limpeza), e não com um filtro ou
-   <code>case</code> no modelo. Exemplo: o texto <code>nan</code> criado por um <code>astype(str)</code> se corrige no Python, e não só
-   no <code>.sql</code>.</li>
-<li><strong>Vem da fonte e a documentação dela explica:</strong> siga a documentação e registre no README do
-   conjunto.</li>
-<li><strong>Vem da fonte, é raro e a documentação não explica:</strong> mantenha o dado como está, registre no
-   README e <a href="../../como-fazer/como-abrir-pedido-lai/">abra um pedido via LAI</a> ao órgão. O pedido e a
-   resposta também ficam no README. Exemplo: 172 das 22.968.008 linhas de
-   <code>br_bcb_sicor.recurso_publico_complemento_operacao</code> têm <code>id_municipio</code> nulo na fonte.</li>
-</ol>
-<p>"Raro" depende do contexto; como referência, menos de 0,1% das linhas. Se não for raro, leve para a
-equipe antes de decidir. Para linhas repetidas, veja <a href="#copias-exatas-da-fonte">cópias exatas da fonte</a>.</p>
+<p>Corrija o problema onde ele nasce. Se ele vem do nosso tratamento, a correção é no código que o criou,
+e não num filtro ou <code>case</code> no modelo. Se ele vem da fonte, o dado fica como a fonte publicou, e a
+ocorrência fica registrada no README do conjunto. Os passos estão em
+<a href="../../como-fazer/como-tratar-inconsistencia-no-dado/">Como tratar uma inconsistência no dado</a>.</p>
 <h3 id="registrar-decisoes-e-excecoes">Registrar decisões e exceções<a class="headerlink" href="#registrar-decisoes-e-excecoes" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>No README do conjunto</strong> (<code>pipelines/datasets/&lt;conjunto&gt;/</code> ou, por enquanto, <code>models/&lt;conjunto&gt;/</code>, se o
   conjunto não tem pipeline), para cada transformação nova, no <code>.sql</code> ou em Python:<ul>
 <li>o que foi feito e por quê;</li>
-<li>em qual dos <a href="../../explicacao/principios-de-tratamento/#as-unicas-modificacoes-que-fazemos">quatro tipos de modificação</a>
+<li>em qual dos <a href="../../explicacao/principios-de-tratamento/#os-quatro-tipos-de-modificacao">quatro tipos de modificação</a>
   cabe, ou por que é uma exceção;</li>
 <li>as alternativas descartadas, com o motivo;</li>
 <li>a partir de quando vale, se não vale para a série inteira.</li>
@@ -4638,7 +4667,8 @@ equipe antes de decidir. Para linhas repetidas, veja <a href="#copias-exatas-da-
 <ul>
 <li><a href="../../explicacao/principios-de-tratamento/">Princípios de tratamento de dados</a> — o porquê destas
   práticas.</li>
-<li><a href="../../como-fazer/como-tratar-linhas-repetidas/">Como tratar linhas repetidas da fonte</a>,
+<li><a href="../../como-fazer/como-tratar-inconsistencia-no-dado/">Como tratar uma inconsistência no dado</a>,
+  <a href="../../como-fazer/como-tratar-linhas-repetidas/">Como tratar linhas repetidas da fonte</a>,
   <a href="../../como-fazer/como-tratar-codigo-sem-rotulo/">Como tratar um código sem rótulo no dicionário</a> e
   <a href="../../como-fazer/como-abrir-pedido-lai/">Como abrir e acompanhar um pedido via LAI</a> — os passos.</li>
 <li><a href="../../../../pipelines/referencia/testes-dbt-obrigatorios/">Testes dbt obrigatórios</a> — os testes que

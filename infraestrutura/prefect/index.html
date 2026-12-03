@@ -3640,6 +3640,8 @@
       
         
       
+        
+      
     
     
     
@@ -3734,6 +3736,34 @@
     
   
     Práticas de tratamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../governanca/tratamento-de-dados/como-fazer/como-tratar-inconsistencia-no-dado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inconsistência no dado
   
 
     
@@ -4092,10 +4122,54 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#o-que-tem-aqui" class="md-nav__link">
+  <a href="#explicacao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        O que tem aqui
+        Explicação
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#como-fazer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como fazer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#referencia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Referência
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#runbooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Runbooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisões
       
     </span>
   </a>
@@ -4128,18 +4202,37 @@
 
 
 <h1 id="prefect">Prefect<a class="headerlink" href="#prefect" title="Permanent link">&para;</a></h1>
-<p>Documentação da orquestração de pipelines via Prefect 3, rodando em Kubernetes (GKE). Cobre configuração de workers, schedules, integração com o repositório <code>pipelines</code> e atualização de cobertura temporal via metadata.</p>
-<h2 id="o-que-tem-aqui">O que tem aqui<a class="headerlink" href="#o-que-tem-aqui" title="Permanent link">&para;</a></h2>
+<p>Orquestração das pipelines com o Prefect 3, rodando no GKE: como o servidor e os workers estão montados, como um flow chega ao cluster e como os schedules são ativados e desativados.</p>
+<h2 id="explicacao">Explicação<a class="headerlink" href="#explicacao" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong><a href="explicacao/workers/">Explicação</a></strong> — como os workers Prefect 3 funcionam no GKE (work pools, job variables, recursos por pod)</li>
+<li><a href="explicacao/arquitetura-prefect-3/">Arquitetura do Prefect 3 no GKE</a> — como o stack está montado e o que mudou em relação ao Prefect 0.15</li>
+<li><a href="explicacao/workers/">Workers do Prefect 3</a> — work pools e workers, que substituíram os agents</li>
 <li><a href="explicacao/pools-e-pods/">Pools e pods de uma execução</a> — em que pool cada etapa roda, quantos pods sobem, com que recursos e credenciais</li>
-<li><a href="explicacao/vm-proxy-ip-brasileiro/">VM proxy com IP brasileiro</a> — como o Squid resolve bloqueio geográfico de fontes</li>
-<li><strong><a href="referencia/recursos-pods/">Referência</a></strong> — CPU/memória por tipo de flow</li>
-<li><a href="referencia/gestao-de-schedules/">Gestão de Schedules</a> — sistema de desativação automática de flows com falhas</li>
-<li><a href="referencia/service-accounts/">Service accounts</a> — SAs do GCP usadas pelos workers</li>
-<li><strong><a href="como-fazer/flow-failed-webhook/">Como fazer</a></strong> — configurar a automação Flow Failed Webhook</li>
-<li><a href="como-fazer/registrar-metadados/">Como registrar metadados no backend</a> — <code>register_*</code> para atualizar cobertura temporal</li>
-<li><strong><a href="runbooks/gestao-de-schedules/">Runbooks</a></strong> — operação e troubleshooting da gestão de schedules</li>
+<li><a href="explicacao/vm-proxy-ip-brasileiro/">VM proxy com IP brasileiro</a> — como o Squid contorna o bloqueio geográfico de algumas fontes</li>
+</ul>
+<h2 id="como-fazer">Como fazer<a class="headerlink" href="#como-fazer" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="como-fazer/instalar-servidor-prefect-3/">Instalar o servidor Prefect 3 no GKE</a> — Cloud SQL, namespace <code>prefect3</code>, sealed secret e chart Helm oficial</li>
+<li><a href="como-fazer/configurar-workers/">Configurar os workers</a> — workers <code>basedosdados</code> e <code>basedosdados-dev</code>, RBAC, credenciais e work pools</li>
+<li><a href="como-fazer/fazer-deploy-de-flow/">Fazer deploy de um flow</a> — autenticação, CI/CD do repositório <code>pipelines</code>, deploy manual e disparo de runs pela API</li>
+<li><a href="como-fazer/ajustar-recursos-de-pod/">Ajustar recursos de pod</a> — aumentar CPU e memória e diagnosticar <code>OOMKilled</code></li>
+<li><a href="como-fazer/registrar-metadados/">Registrar metadados no backend</a> — do <code>Dataset</code> à cobertura temporal e às atualizações, com as funções <code>register_*</code></li>
+<li><a href="como-fazer/flow-failed-webhook/">Configurar a automação Flow Failed Webhook</a> — a automação que avisa o backend quando um flow falha</li>
+</ul>
+<h2 id="referencia">Referência<a class="headerlink" href="#referencia" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="referencia/recursos-pods/">Recursos dos pods</a> — limites de CPU e memória do pool e por flow</li>
+<li><a href="referencia/gestao-de-schedules/">Gestão de Schedules</a> — como funciona a desativação automática de flows com falhas: condições, endpoints e campos</li>
+<li><a href="referencia/service-accounts/">Service accounts</a> — contas de serviço da GCP usadas pelos workers e para que serve cada uma</li>
+</ul>
+<h2 id="runbooks">Runbooks<a class="headerlink" href="#runbooks" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="runbooks/gestao-de-schedules/">Schedule de flow não desativa ou não sincroniza</a> — diagnóstico e resolução quando a desativação automática ou o sync falham</li>
+</ul>
+<h2 id="decisoes">Decisões<a class="headerlink" href="#decisoes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="../adr/0004-migracao-prefect-0-para-3/">ADR-0004 — Migração do Prefect 0 para o Prefect 3</a></li>
+<li><a href="../adr/0005-vm-proxy-ip-brasileiro/">ADR-0005 — VM proxy com IP brasileiro</a></li>
 </ul>
 
 

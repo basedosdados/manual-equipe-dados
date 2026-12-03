@@ -3640,6 +3640,8 @@
       
         
       
+        
+      
     
     
     
@@ -3792,10 +3794,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#as-unicas-modificacoes-que-fazemos" class="md-nav__link">
+  <a href="#os-quatro-tipos-de-modificacao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        As únicas modificações que fazemos
+        Os quatro tipos de modificação
       
     </span>
   </a>
@@ -3864,6 +3866,34 @@
     
   
     Práticas de tratamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../como-fazer/como-tratar-inconsistencia-no-dado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inconsistência no dado
   
 
     
@@ -4256,10 +4286,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#as-unicas-modificacoes-que-fazemos" class="md-nav__link">
+  <a href="#os-quatro-tipos-de-modificacao" class="md-nav__link">
     <span class="md-ellipsis">
       
-        As únicas modificações que fazemos
+        Os quatro tipos de modificação
       
     </span>
   </a>
@@ -4345,8 +4375,8 @@ dizem como aplicar cada princípio.</p>
 <p><strong>Os dados dentro da BD devem ser o mais próximo possível da fonte original.</strong> O nosso objetivo é
 simplificar o acesso, não incluir tratamentos: quem usa o dado entende melhor o contexto e sabe que
 informação quer tirar dele.</p>
-<h3 id="as-unicas-modificacoes-que-fazemos">As únicas modificações que fazemos<a class="headerlink" href="#as-unicas-modificacoes-que-fazemos" title="Permanent link">&para;</a></h3>
-<p>Toda modificação no dado da fonte cabe em um destes quatro tipos. Como aplicar cada um está nas
+<h3 id="os-quatro-tipos-de-modificacao">Os quatro tipos de modificação<a class="headerlink" href="#os-quatro-tipos-de-modificacao" title="Permanent link">&para;</a></h3>
+<p>Por padrão, só modificamos o dado da fonte de quatro formas. Como aplicar cada uma está nas
 <a href="../../referencia/praticas-de-tratamento/">práticas de tratamento</a>.</p>
 <ol>
 <li><strong>Padronização para cruzar bases.</strong> Colunas como <code>id_municipio</code>, <code>cnae</code> e <code>cep</code> seguem o mesmo
@@ -4359,9 +4389,9 @@ informação quer tirar dele.</p>
 <li><strong>Nomes de coluna e estrutura da tabela.</strong> Nomes e organização consistentes permitem que quem conhece
    uma tabela entenda as outras. O formato da tabela continua, sempre que possível, o da fonte.</li>
 </ol>
-<p>Uma transformação que não cabe em nenhum dos quatro tipos (por exemplo, limpar caracteres de texto
-livre ou anular um valor malformado) só entra no dado publicado como <strong>exceção documentada</strong>, decidida
-com muita atenção e reflexão.</p>
+<p>Uma modificação fora desses quatro tipos (por exemplo, limpar caracteres de texto livre ou anular
+um valor malformado) é uma <strong>exceção</strong>: só entra no dado publicado se for decidida com muita atenção
+e reflexão, e documentada.</p>
 <h3 id="compromissos-com-o-dado-publicado">Compromissos com o dado publicado<a class="headerlink" href="#compromissos-com-o-dado-publicado" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4373,24 +4403,24 @@ com muita atenção e reflexão.</p>
 </thead>
 <tbody>
 <tr>
-<td>Fidelidade à fonte</td>
-<td>Nada muda em silêncio: toda transformação que muda um valor publicado é documentada.</td>
-<td>A fonte publica o CEP sem o zero à esquerda, nós completamos, e quem usa o dado consegue saber disso</td>
+<td>Nenhuma mudança em silêncio</td>
+<td>Toda transformação que muda um valor publicado pela fonte é documentada.</td>
+<td>A fonte publica o CEP <code>1310100</code>, sem o zero à esquerda. A tabela traz <code>01310100</code>, e o README do conjunto explica que o zero foi completado</td>
 </tr>
 <tr>
 <td>Nenhuma linha da fonte se perde</td>
 <td>Toda linha da fonte chega à tabela publicada, inclusive as repetidas. Descartar linha é exceção, decidida com muita atenção e documentada. As únicas já previstas são as <a href="../../referencia/praticas-de-tratamento/#copias-exatas-da-fonte">cópias exatas da fonte</a> e as repetições que o órgão confirmou serem erro.</td>
-<td>Um <code>select distinct</code> que apaga linhas repetidas da fonte quebra este compromisso</td>
+<td>A fonte publica 1.000 linhas, e 3 delas aparecem duas vezes. A tabela tem as 1.000 linhas, e o guia de uso avisa das repetidas</td>
 </tr>
 <tr>
 <td>Cobertura temporal igual à da fonte original</td>
-<td>A tabela cobre o mesmo período que a fonte original, sem buracos no meio da série. Se a própria fonte não publicou um período, isso fica documentado. Exceção: quando o formato do dado muda muito, o que exigiria muito tratamento, e os dados mais antigos não são tão relevantes para o interesse público.</td>
-<td><code>br_ms_sih.aihs_reduzidas</code>: a fonte tem dados desde 2008, a tabela só desde 2009.<br><code>br_ans_beneficiario.informacao_consolidada</code>: maio de 2026 está na fonte, mas faltou na tabela (issue <a href="https://github.com/basedosdados/pipelines/issues/2352">#2352</a>)</td>
+<td>A tabela cobre todo o período que a fonte publica, do primeiro ao último ano ou mês, sem buracos no meio. Se a própria fonte não publicou algum período, isso fica documentado.<br>Exceção: os anos mais antigos podem ficar de fora quando a fonte os publica num formato muito diferente do atual, que daria muito trabalho para tratar, e eles têm pouca importância para o interesse público. O corte fica documentado.</td>
+<td>A fonte publica de janeiro de 2010 a março de 2026, mas não publicou maio de 2015. A tabela vai de janeiro de 2010 a março de 2026, e a descrição avisa que maio de 2015 não existe na fonte</td>
 </tr>
 <tr>
 <td>Histórico consistente</td>
 <td>Uma mudança de tratamento vale para a série inteira. Quando não dá para reprocessar, a documentação diz a partir de quando ela vale.</td>
-<td>Um modelo incremental que aplica uma limpeza nova só nas partições futuras quebra este compromisso</td>
+<td>Uma limpeza nova nos nomes de municípios é aplicada em todos os anos da tabela. Se reprocessar os anos antigos for caro demais, o README diz que ela vale a partir de 2024</td>
 </tr>
 </tbody>
 </table>
@@ -4399,10 +4429,12 @@ com muita atenção e reflexão.</p>
 <li><strong>Tratar o dado para o usuário.</strong> Seria possível entregar tabelas "limpas": sem duplicatas, com
   texto corrigido, com valores suspeitos anulados. Descartamos porque cada limpeza é uma
   interpretação, e quem usa o dado conhece melhor o contexto para fazê-la. Uma limpeza nossa também
-  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado. As
-  <a href="../../referencia/praticas-de-tratamento/#copias-exatas-da-fonte">cópias exatas da fonte</a> são
-  exceção porque não há interpretação: as linhas não podem ser registros diferentes, ou o próprio
-  órgão confirmou o erro.</li>
+  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado. A exceção são
+  as <a href="../../referencia/praticas-de-tratamento/#copias-exatas-da-fonte">cópias exatas da fonte</a>:
+  linhas repetidas, iguais em todas as colunas, que só podem ser o mesmo registro publicado duas
+  vezes. Por exemplo, o resultado de uma escola num ano, que só existe uma vez. Também entram as
+  repetições que o próprio órgão confirmou serem erro. Tirar essas linhas não exige decidir nada
+  sobre o dado e não apaga nenhuma informação.</li>
 <li><strong>Copiar a fonte sem nenhuma mudança.</strong> Também descartado: sem padronizar chaves, tipos e unidades,
   duas tabelas que descrevem o mesmo município no mesmo ano não se cruzam. As quatro categorias de
   modificação são o mínimo para o datalake funcionar como um conjunto.</li>

@@ -984,6 +984,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#como-tratar-uma-inconsistencia-no-dado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como tratar uma inconsistência no dado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#como-tratar-um-codigo-sem-rotulo-no-dicionario" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4438,6 +4449,8 @@
       
         
       
+        
+      
     
     
     
@@ -4532,6 +4545,34 @@
     
   
     Práticas de tratamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="governanca/tratamento-de-dados/como-fazer/como-tratar-inconsistencia-no-dado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inconsistência no dado
   
 
     
@@ -5554,6 +5595,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#como-tratar-uma-inconsistencia-no-dado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como tratar uma inconsistência no dado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#como-tratar-um-codigo-sem-rotulo-no-dicionario" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5709,7 +5761,7 @@
 <h3 id="bigquery"><a href="infraestrutura/bigquery/">BigQuery</a><a class="headerlink" href="#bigquery" title="Permanent link">&para;</a></h3>
 <p><code>índice</code> · Página (em construção) dos projetos da Base dos Dados no BigQuery: <code>basedosdados</code> (produção), <code>basedosdados-dev</code>, <code>basedosdados-staging</code> e os buckets relacionados. Além do conteúdo previsto sobre os projetos, registra que, para além do acesso direto via BigQuery, o projeto <code>basedosdados</code> é exposto por pacotes clientes em <strong>Python e R</strong> que encapsulam autenticação, consultas SQL e download de tabelas para análise local, com links para as referências oficiais de API de cada linguagem. Consulte para localizar os pontos de acesso programático à BD enquanto a documentação detalhada dos projetos não é preenchida.</p>
 <h3 id="prefect"><a href="infraestrutura/prefect/">Prefect</a><a class="headerlink" href="#prefect" title="Permanent link">&para;</a></h3>
-<p><code>índice</code> · Mapa do sub-domínio de orquestração de pipelines via Prefect 3, rodando em Kubernetes (GKE). Organiza toda a documentação do stack pelos modos Diátaxis: <strong>explicação</strong> (arquitetura do Prefect 3 no GKE e o conceito de workers), <strong>como-fazer</strong> (instalar o servidor, configurar os workers, fazer deploy de flow, ajustar recursos de pod e registrar metadados no backend), <strong>referência</strong> (recursos dos pods e service accounts) e a <strong>decisão</strong> (ADR-0004 sobre a migração do Prefect 0 para o 3). É a porta de entrada de quem opera ou evolui a orquestração — comece por aqui para achar a página certa do stack.</p>
+<p><code>índice</code> · Mapa do sub-domínio de orquestração de pipelines via Prefect 3, rodando em Kubernetes (GKE), organizado pelos modos Diátaxis: <strong>explicação</strong> (arquitetura do Prefect 3 no GKE, workers, pools e pods de uma execução e a VM proxy com IP brasileiro), <strong>como-fazer</strong> (instalar o servidor, configurar os workers, fazer deploy de flow, ajustar recursos de pod, registrar metadados no backend e configurar a automação Flow Failed Webhook), <strong>referência</strong> (recursos dos pods, gestão de schedules e service accounts), <strong>runbook</strong> (schedule de flow que não desativa ou não sincroniza) e <strong>decisões</strong> (ADR-0004, sobre a migração do Prefect 0 para o 3, e ADR-0005, sobre a VM proxy). É a porta de entrada de quem opera ou evolui a orquestração.</p>
 <h3 id="arquitetura-do-prefect-3-no-gke"><a href="infraestrutura/prefect/explicacao/arquitetura-prefect-3/">Arquitetura do Prefect 3 no GKE</a><a class="headerlink" href="#arquitetura-do-prefect-3-no-gke" title="Permanent link">&para;</a></h3>
 <p><code>explicação</code> · Explica como o stack do Prefect 3 está montado e o que mudou em relação ao Prefect 0.15.9 (linha 1.x), dando contexto a quem opera ou evolui a infraestrutura. Descreve o stack antigo — Server + Hasura + Apollo Gateway + Towel + UI conversando por GraphQL, com 3 agents Kubernetes e 1 Vertex AI — e o compara ao novo: API REST em FastAPI, um único <code>prefect-server</code> (UI e API no mesmo processo), workers com work pools no lugar dos agents, job template configurado no pool em vez de YAML no GCS, chart Helm oficial e schema de banco próprio e incompatível com o do Prefect 0. A simplificação central é o colapso de cinco componentes em um só e a troca do roteamento por labels pela camada de work pools intermediada por workers. Registra a ressalva de que o Prefect 3 self-hosted não expõe API keys nativas — a autenticação externa é feita por token Django validado pelo nginx — e a estratégia de migração por <strong>namespace <code>prefect3</code> paralelo</strong> ao antigo, com cutover só após estabilização. O racional completo da decisão está na ADR-0004.</p>
 <h3 id="workers-do-prefect-3-substitutos-dos-agents"><a href="infraestrutura/prefect/explicacao/workers/">Workers do Prefect 3 (substitutos dos Agents)</a><a class="headerlink" href="#workers-do-prefect-3-substitutos-dos-agents" title="Permanent link">&para;</a></h3>
@@ -5786,9 +5838,11 @@
 <h3 id="tratamento-de-dados"><a href="governanca/tratamento-de-dados/">Tratamento de dados</a><a class="headerlink" href="#tratamento-de-dados" title="Permanent link">&para;</a></h3>
 <p><code>índice</code> · Mapa do sub-domínio de tratamento de dados: o que a BD faz e o que não faz com o dado da fonte, e como a equipe garante isso no pipeline, no dbt e na revisão de PR. Aponta para a explicação dos <strong>princípios de tratamento</strong>, para a referência das <strong>práticas de tratamento</strong> e para os passos de <strong>código sem rótulo no dicionário</strong>, <strong>linhas repetidas da fonte</strong> e <strong>pedido via LAI</strong>.</p>
 <h3 id="principios-de-tratamento-de-dados"><a href="governanca/tratamento-de-dados/explicacao/principios-de-tratamento/">Princípios de tratamento de dados</a><a class="headerlink" href="#principios-de-tratamento-de-dados" title="Permanent link">&para;</a></h3>
-<p><code>explicação</code> · Define o princípio geral da BD: os dados devem ser o mais próximo possível da fonte original, porque quem usa o dado entende melhor o contexto e sabe que informação quer tirar dele. Lista os <strong>quatro tipos de modificação</strong> permitidos (padronização para cruzar bases, correção de tipo e formato, padronização de unidades, nomes de coluna e estrutura da tabela), detalhados no Manual de estilo — o que fica fora deles só entra como exceção documentada no README do conjunto —, e os <strong>compromissos com o dado publicado</strong>: fidelidade à fonte com toda transformação documentada no README do conjunto, nenhuma linha da fonte perdida (duplicatas da fonte incluídas, salvo cópias exatas que não podem ser registros diferentes ou repetições que o órgão confirmou serem erro), cobertura temporal igual à da fonte original, sem buracos no meio da série, e histórico consistente. Fecha com os trade-offs entre facilidade de uso e proximidade da fonte, e entre consistência do histórico e custo de reprocessar.</p>
+<p><code>explicação</code> · Define o princípio geral da BD: os dados devem ser o mais próximo possível da fonte original, porque quem usa o dado entende melhor o contexto e sabe que informação quer tirar dele. Lista os <strong>quatro tipos de modificação</strong> permitidos (padronização para cruzar bases, correção de tipo e formato, padronização de unidades, nomes de coluna e estrutura da tabela), detalhados no Manual de estilo — o que fica fora deles só entra como exceção documentada no README do conjunto —, e os <strong>compromissos com o dado publicado</strong>: nenhuma mudança em silêncio (toda transformação documentada), nenhuma linha da fonte perdida (duplicatas da fonte incluídas, salvo cópias exatas que não podem ser registros diferentes ou repetições que o órgão confirmou serem erro), cobertura temporal igual à da fonte original, sem buracos no meio da série, e histórico consistente. Fecha com os trade-offs entre facilidade de uso e proximidade da fonte, e entre consistência do histórico e custo de reprocessar.</p>
 <h3 id="praticas-de-tratamento"><a href="governanca/tratamento-de-dados/referencia/praticas-de-tratamento/">Práticas de tratamento</a><a class="headerlink" href="#praticas-de-tratamento" title="Permanent link">&para;</a></h3>
 <p><code>referência</code> · O que fazer ao tratar uma base, na ordem do trabalho: <strong>ler a fonte</strong> (códigos como texto), <strong>padronizar valores</strong> (tabela com a regra de cada formato e unidade), <strong>montar a tabela</strong> (formato da fonte, chaves, nomes, partição), <strong>conferir linhas e período</strong> (<code>check_rows_written</code>, sem percentual de tolerância, e a regra das <strong>cópias exatas da fonte</strong>), <strong>preencher o dicionário</strong>, o que fazer <strong>quando algo parece errado</strong> (corrigir a causa, documentar ou pedir esclarecimento via LAI) e <strong>registrar decisões e exceções</strong> no README, com o custo no PR. Descumprir uma prática é possível, mas pede muita atenção e reflexão.</p>
+<h3 id="como-tratar-uma-inconsistencia-no-dado"><a href="governanca/tratamento-de-dados/como-fazer/como-tratar-inconsistencia-no-dado/">Como tratar uma inconsistência no dado</a><a class="headerlink" href="#como-tratar-uma-inconsistencia-no-dado" title="Permanent link">&para;</a></h3>
+<p><code>como-fazer</code> · Passos para quando algo na tabela parece errado (um teste falha, um usuário relata um valor estranho, a revisão encontra um problema): conferir a fonte, o Prefect e o BigQuery, comparar com o arquivo original e agir conforme a origem. Corrigir no código quando o problema vem do nosso tratamento ou no diretório da BD; seguir a documentação da fonte quando ela explica; manter o dado, registrar e pedir via LAI quando é raro e sem explicação; não publicar antes de buscar outras referências ou falar com a fonte quando não é raro; reprocessar quando a fonte corrigiu dados antigos.</p>
 <h3 id="como-tratar-um-codigo-sem-rotulo-no-dicionario"><a href="governanca/tratamento-de-dados/como-fazer/como-tratar-codigo-sem-rotulo/">Como tratar um código sem rótulo no dicionário</a><a class="headerlink" href="#como-tratar-um-codigo-sem-rotulo-no-dicionario" title="Permanent link">&para;</a></h3>
 <p><code>como-fazer</code> · Passos para quando o <code>custom_dictionary_coverage</code> acusa um código que está nos dados mas não tem rótulo no <code>dicionario</code>: confirmar que o código vem da fonte (e não de zeros à esquerda perdidos, tipo da coluna ou encoding), procurar o significado nos documentos oficiais e, se não houver, incluir o código com o rótulo "Código <chave>: sem significado nas fontes oficiais (nota da BD)" e abrir um pedido via LAI no Fala.BR, acompanhado por uma issue com o rótulo <code>pedido-lai</code> no repositório <code>pipelines</code>. Registra no README do conjunto, na seção de mudanças do dicionário, a fonte ou o protocolo do pedido, e troca o rótulo quando a resposta chega. O teste fica sempre em <code>error</code>: o código não vai para o <code>ignore_values</code> e o teste não vira <code>warn</code>.</p>
 <h3 id="como-tratar-linhas-repetidas-da-fonte"><a href="governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas/">Como tratar linhas repetidas da fonte</a><a class="headerlink" href="#como-tratar-linhas-repetidas-da-fonte" title="Permanent link">&para;</a></h3>
