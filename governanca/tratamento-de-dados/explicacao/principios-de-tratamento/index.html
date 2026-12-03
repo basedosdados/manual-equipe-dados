@@ -3636,6 +3636,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3888,6 +3892,62 @@
     
   
     Código sem rótulo no dicionário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../como-fazer/como-tratar-linhas-repetidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linhas repetidas da fonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../como-fazer/como-abrir-pedido-lai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pedido via LAI
   
 
     
@@ -4278,101 +4338,59 @@ série. Essas decisões mudam o que o usuário recebe. Um <code>select distinct<
 apaga linhas da fonte sem que nada no site ou na documentação avise quem usa a tabela.</p>
 <p>Esta página define o que a BD faz e o que não faz com o dado da fonte. Ela complementa o
 <a href="https://basedosdados.org/docs/style_data">Manual de estilo</a>, que define o formato (nomes, tipos,
-valores), e serve de base para a revisão de PR.</p>
+valores), e serve de base para as <a href="../../referencia/praticas-de-tratamento/">práticas de tratamento</a>, que
+dizem como aplicar cada princípio.</p>
 <h2 id="a-ideia-central">A ideia central<a class="headerlink" href="#a-ideia-central" title="Permanent link">&para;</a></h2>
 <h3 id="principio-geral">Princípio geral<a class="headerlink" href="#principio-geral" title="Permanent link">&para;</a></h3>
 <p><strong>Os dados dentro da BD devem ser o mais próximo possível da fonte original.</strong> O nosso objetivo é
 simplificar o acesso, não incluir tratamentos: quem usa o dado entende melhor o contexto e sabe que
 informação quer tirar dele.</p>
 <h3 id="as-unicas-modificacoes-que-fazemos">As únicas modificações que fazemos<a class="headerlink" href="#as-unicas-modificacoes-que-fazemos" title="Permanent link">&para;</a></h3>
-<p>Toda modificação no dado da fonte cabe em um destes quatro tipos. Os detalhes de cada um estão no
-<a href="https://basedosdados.org/docs/style_data">Manual de estilo</a>.</p>
+<p>Toda modificação no dado da fonte cabe em um destes quatro tipos. Como aplicar cada um está nas
+<a href="../../referencia/praticas-de-tratamento/">práticas de tratamento</a>.</p>
 <ol>
 <li><strong>Padronização para cruzar bases.</strong> Colunas como <code>id_municipio</code>, <code>cnae</code> e <code>cep</code> seguem o mesmo
-   formato em todo o datalake. Isso inclui:<ul>
-<li>adicionar a chave principal da entidade (por exemplo, <code>id_municipio</code> numa tabela que só tem
-  <code>id_municipio_tse</code>);</li>
-<li>tirar os zeros à esquerda de códigos que são só uma lista de categorias (<code>01</code> vira <code>1</code>) e
-  mantê-los quando os dígitos têm significado (CBO, CEP);</li>
-<li>remover colunas com o nome de uma entidade que já tem diretório. Por exemplo, a tabela não
-  leva a coluna <code>municipio</code> quando já tem <code>id_municipio</code>: o nome vem do diretório de municípios
-  pelo <code>id_municipio</code> e fica escrito do mesmo jeito em todo o datalake.</li>
-</ul>
-</li>
-<li><strong>Correção de tipo e formato.</strong> Cada valor é guardado com o tipo e o formato do que ele
-   representa, iguais em todo o datalake. Isso inclui:<ul>
-<li>guardar códigos como texto (<code>STRING</code>), e não como número. Ao ler o arquivo da fonte, um código
-  como o de município (<code>3304557</code>) pode ser interpretado como número decimal e virar
-  <code>3304557.0</code>. Como não se faz conta com um código, tiramos o <code>.0</code> e o guardamos como texto:
-  <code>3304557.0</code> vira <code>"3304557"</code>;</li>
-<li>escrever números, datas e horas num formato único: decimal com ponto (<code>1234,56</code> vira
-  <code>1234.56</code>), data <code>YYYY-MM-DD</code> (<code>31/12/2025</code> vira <code>2025-12-31</code>), hora <code>HH:MM:SS</code> e data com
-  hora no padrão ISO-8601. Valor ausente fica nulo;</li>
-<li>escrever categorias com inicial maiúscula e o resto minúsculo (<code>ENSINO MÉDIO</code> vira
-  <code>Ensino médio</code>) e tirar espaços extras dos valores de dicionário. Isso deixa o dado mais
-  fácil de usar sem alterar nada essencial. Texto livre (nomes, endereços, descrições) fica
-  igual ao original, salvo exceção documentada (ver abaixo).</li>
-</ul>
-</li>
-<li><strong>Padronização de unidades.</strong> Valores na mesma unidade em todo o datalake. Isso inclui:<ul>
-<li>moedas antigas convertidas para a atual (por exemplo, Cruzeiro para Real);</li>
-<li>unidades com base 1 (<code>BRL</code> em vez de <code>1000 BRL</code>);</li>
-<li>proporções entre 0 e 100.</li>
-</ul>
-</li>
-<li><strong>Nomes de coluna e estrutura da tabela.</strong> Renomeamos e organizamos as colunas para que todo o
-   datalake seja consistente entre si, seguindo estas seções do
-   <a href="https://basedosdados.org/docs/style_data">Manual de estilo</a>:<ul>
-<li>"Nomeação de variáveis": nomes em minúsculas, sem acentos, com os prefixos permitidos;</li>
-<li>"Ordenamento de variáveis": chaves à esquerda, valores quantitativos à direita;</li>
-<li>"Formatos de tabelas": a prioridade é manter a tabela no formato da fonte. A passagem de
-  <code>wide</code> para <code>long</code> é exceção, usada só quando simplifica muito o uso da tabela. Exemplo: uma
-  tabela com uma coluna para cada ano vira uma tabela com as colunas <code>ano</code> e <code>valor</code>;</li>
-<li>"Quais variáveis manter, quais adicionar e quais remover": inclui retirar chaves que podem ser
-  obtidas a partir de outra chave da tabela. Por exemplo, <code>regiao</code> sai quando a tabela tem
-  <code>sigla_uf</code>, porque a região vem do diretório de UFs;</li>
-<li>"Particionamento de tabelas": colunas usadas como partição (<code>ano</code>, <code>sigla_uf</code>) saem da tabela
-  e viram partição, sem perda de informação.</li>
-</ul>
-</li>
+   formato em todo o datalake, para que duas tabelas sobre a mesma entidade se cruzem.</li>
+<li><strong>Correção de tipo e formato.</strong> Cada valor é guardado com o tipo e o formato do que ele representa,
+   para ser usado do mesmo jeito em qualquer tabela. Texto livre (nomes, endereços, descrições) fica
+   igual ao original.</li>
+<li><strong>Padronização de unidades.</strong> Valores na mesma unidade podem ser comparados entre tabelas e ao longo
+   do tempo.</li>
+<li><strong>Nomes de coluna e estrutura da tabela.</strong> Nomes e organização consistentes permitem que quem conhece
+   uma tabela entenda as outras. O formato da tabela continua, sempre que possível, o da fonte.</li>
 </ol>
 <p>Uma transformação que não cabe em nenhum dos quatro tipos (por exemplo, limpar caracteres de texto
-livre ou anular um valor malformado) só entra no dado publicado como <strong>exceção documentada</strong>: o
-README do conjunto registra o que foi feito, o motivo e a partir de quando vale.</p>
+livre ou anular um valor malformado) só entra no dado publicado como <strong>exceção documentada</strong>, decidida
+com muita atenção e reflexão.</p>
 <h3 id="compromissos-com-o-dado-publicado">Compromissos com o dado publicado<a class="headerlink" href="#compromissos-com-o-dado-publicado" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Compromisso</th>
-<th>O que significa na prática</th>
+<th>O que prometemos</th>
 <th>Exemplo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Fidelidade à fonte</td>
-<td>Toda transformação que muda um valor publicado (preencher zeros, anular valor malformado, limpar caracteres) é documentada no README do conjunto. Nada muda em silêncio.</td>
-<td>Um CEP que perdeu o zero à esquerda na leitura do arquivo e é completado no modelo</td>
+<td>Nada muda em silêncio: toda transformação que muda um valor publicado é documentada.</td>
+<td>A fonte publica o CEP sem o zero à esquerda, nós completamos, e quem usa o dado consegue saber disso</td>
 </tr>
 <tr>
 <td>Nenhuma linha da fonte se perde</td>
-<td>Toda linha lida da fonte chega à tabela publicada. Um descarte só é aceito se for uma regra documentada. Isso inclui as duplicatas da fonte: elas ficam na tabela e são descritas no guia de uso. Duplicata criada pelo nosso tratamento é bug e é corrigida. Conferir as linhas também ajuda a encontrar erros de tratamento: uma diferença entre linhas lidas e gravadas aponta um filtro, um join ou uma partição errada. Quando a tabela muda de formato (de <code>wide</code> para <code>long</code>), a conferência compara com o número de linhas esperado depois da transformação.</td>
-<td>Linhas com uma UF fora da lista esperada que não entram em nenhuma partição, ou um <code>select distinct</code> que apaga duplicatas da fonte</td>
+<td>Toda linha da fonte chega à tabela publicada, inclusive as repetidas. Descartar linha é exceção, decidida com muita atenção e documentada. As únicas já previstas são as <a href="../../referencia/praticas-de-tratamento/#copias-exatas-da-fonte">cópias exatas da fonte</a> e as repetições que o órgão confirmou serem erro.</td>
+<td>Um <code>select distinct</code> que apaga linhas repetidas da fonte quebra este compromisso</td>
 </tr>
 <tr>
 <td>Cobertura temporal igual à da fonte original</td>
-<td>A tabela cobre o mesmo período que a fonte original. Exceção: quando o formato do dado muda muito, o que exigiria muito tratamento, e os dados mais antigos não são tão relevantes para o interesse público.</td>
-<td><code>br_ms_sih.aihs_reduzidas</code>: a fonte tem dados desde 2008, a tabela só desde 2009</td>
-</tr>
-<tr>
-<td>Série sem buracos</td>
-<td>Um período faltando no meio da série é falha. Se a própria fonte não publicou, isso fica documentado no README do conjunto e na descrição da tabela ou no guia de uso.</td>
-<td>Issue <a href="https://github.com/basedosdados/pipelines/issues/2322">#2322</a>: teste de buracos temporais</td>
+<td>A tabela cobre o mesmo período que a fonte original, sem buracos no meio da série. Se a própria fonte não publicou um período, isso fica documentado. Exceção: quando o formato do dado muda muito, o que exigiria muito tratamento, e os dados mais antigos não são tão relevantes para o interesse público.</td>
+<td><code>br_ms_sih.aihs_reduzidas</code>: a fonte tem dados desde 2008, a tabela só desde 2009.<br><code>br_ans_beneficiario.informacao_consolidada</code>: maio de 2026 está na fonte, mas faltou na tabela (issue <a href="https://github.com/basedosdados/pipelines/issues/2352">#2352</a>)</td>
 </tr>
 <tr>
 <td>Histórico consistente</td>
 <td>Uma mudança de tratamento vale para a série inteira. Quando não dá para reprocessar, a documentação diz a partir de quando ela vale.</td>
-<td>Um modelo incremental que aplica uma limpeza nova só nas partições futuras</td>
+<td>Um modelo incremental que aplica uma limpeza nova só nas partições futuras quebra este compromisso</td>
 </tr>
 </tbody>
 </table>
@@ -4381,7 +4399,10 @@ README do conjunto registra o que foi feito, o motivo e a partir de quando vale.
 <li><strong>Tratar o dado para o usuário.</strong> Seria possível entregar tabelas "limpas": sem duplicatas, com
   texto corrigido, com valores suspeitos anulados. Descartamos porque cada limpeza é uma
   interpretação, e quem usa o dado conhece melhor o contexto para fazê-la. Uma limpeza nossa também
-  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado.</li>
+  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado. As
+  <a href="../../referencia/praticas-de-tratamento/#copias-exatas-da-fonte">cópias exatas da fonte</a> são
+  exceção porque não há interpretação: as linhas não podem ser registros diferentes, ou o próprio
+  órgão confirmou o erro.</li>
 <li><strong>Copiar a fonte sem nenhuma mudança.</strong> Também descartado: sem padronizar chaves, tipos e unidades,
   duas tabelas que descrevem o mesmo município no mesmo ano não se cruzam. As quatro categorias de
   modificação são o mínimo para o datalake funcionar como um conjunto.</li>

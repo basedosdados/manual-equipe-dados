@@ -3854,6 +3854,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3976,6 +3980,62 @@
     
   
     Código sem rótulo no dicionário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linhas repetidas da fonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../governanca/tratamento-de-dados/como-fazer/como-abrir-pedido-lai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pedido via LAI
   
 
     
@@ -4499,7 +4559,8 @@ apontando o item.</p>
 <li>[ ] A pipeline chama <code>check_rows_written</code> antes do upload, com as linhas <strong>lidas</strong> da fonte. Se a
   função de tratamento devolve as linhas gravadas, a checagem compara gravadas com gravadas e não
   pega nada.</li>
-<li>[ ] Não existe parâmetro de tolerância de perda de linhas.</li>
+<li>[ ] Não existe percentual de tolerância de perda de linhas. Um descarte é uma exceção documentada,
+  com o número exato de linhas.</li>
 <li>[ ] Checagens sobre o dado da fonte seguem o padrão de <code>pipelines/utils/data_tests/</code>: uma função
   que recebe os dados, com docstring (<code>Args</code>, <code>Raises</code>) e teste unitário, chamada como task no flow
   para aparecer na execução.</li>
@@ -4508,10 +4569,13 @@ apontando o item.</p>
 </ul>
 <h3 id="5-revisar-o-modelo-dbt">5. Revisar o modelo dbt<a class="headerlink" href="#5-revisar-o-modelo-dbt" title="Permanent link">&para;</a></h3>
 <ul>
-<li>[ ] Toda transformação no <code>.sql</code> cabe em um dos
+<li>[ ] Toda transformação, no <code>.sql</code> ou no tratamento em Python, cabe em um dos
   <a href="../../../governanca/tratamento-de-dados/explicacao/principios-de-tratamento/#as-unicas-modificacoes-que-fazemos">quatro tipos de modificação</a>
-  ou é uma exceção registrada no README do conjunto, com o motivo e o custo de processamento.</li>
-<li>[ ] Nenhum <code>select distinct</code> ou filtro remove linhas da fonte sem uma regra documentada.</li>
+  ou é uma exceção registrada no README do conjunto, com o motivo. O custo de
+  processamento está na descrição do PR.</li>
+<li>[ ] Nenhum <code>select distinct</code>, <code>drop_duplicates</code> ou filtro remove linhas da fonte sem uma regra
+  documentada. Descarte de linha repetida segue as condições de
+  <a href="../../../governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas/">Como tratar linhas repetidas da fonte</a>.</li>
 <li>[ ] As partições têm, em média, pelo menos 10 GB, como recomenda a
   <a href="https://cloud.google.com/bigquery/docs/partitioned-tables">documentação do BigQuery</a>.
   Abaixo disso a tabela não deve ser particionada: muitas partições pequenas aumentam os

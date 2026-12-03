@@ -3832,6 +3832,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3954,6 +3958,62 @@
     
   
     Código sem rótulo no dicionário
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linhas repetidas da fonte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../governanca/tratamento-de-dados/como-fazer/como-abrir-pedido-lai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pedido via LAI
   
 
     
@@ -4438,7 +4498,10 @@ para PRs novos: tabelas que já estão publicadas se adequam quando forem altera
 <li><strong>Partição nova em tabelas grandes.</strong> Uma tabela é grande quando é particionada ou tem tamanho
   total maior que 5 GB. O tamanho total aparece em "Detalhes" da tabela no console do BigQuery.
   Em tabelas grandes, todo teste usa <code>config: where:</code> com um dos placeholders de partição (tabela
-  abaixo). Tabelas menores podem rodar os testes na tabela toda.</li>
+  abaixo). Tabelas menores podem rodar os testes na tabela toda.
+  Por exemplo, numa tabela que cresce a cada carga, o teste de unicidade olha só a partição nova, e
+  não relê todas as cargas.</li>
+<li><strong>Custo medido.</strong> O custo de um teste novo é medido antes de aplicá-lo.</li>
 <li><strong>Severidade <code>error</code>, sem exceção.</strong> Um teste que falha bloqueia a publicação. Nenhum teste fica
   em <code>warn</code>: ninguém acompanha aviso de teste, então ele só gera custo de processamento. Se uma
   falha não deve bloquear a carga, o teste não deve existir; se a falha vem da fonte, o limiar é
@@ -4468,7 +4531,7 @@ para PRs novos: tabelas que já estão publicadas se adequam quando forem altera
 <td><code>dbt_utils.unique_combination_of_columns</code></td>
 <td>Toda tabela, com a chave única que representa a linha (<a href="#excecoes-a-chave-unica">exceções</a>)</td>
 <td><code>combination_of_columns</code></td>
-<td>Nenhuma linha da fonte se perde (duplicata criada pelo tratamento é bug); <a href="../../../governanca/tratamento-de-dados/referencia/praticas-de-tratamento/">entender antes de testar</a></td>
+<td>Nenhuma linha da fonte se perde (duplicata criada pelo tratamento é bug); <a href="#colunas-da-chave-unica">entender antes de testar</a></td>
 </tr>
 <tr>
 <td><code>not_null_proportion_multiple_columns</code></td>
@@ -4491,18 +4554,34 @@ para PRs novos: tabelas que já estão publicadas se adequam quando forem altera
 </tbody>
 </table>
 <h3 id="colunas-da-chave-unica">Colunas da chave única<a class="headerlink" href="#colunas-da-chave-unica" title="Permanent link">&para;</a></h3>
-<p>O <code>combination_of_columns</code> só tem colunas que identificam a unidade da informação: códigos, ids e
-o período de referência. Coluna de valor (valor, quantidade, medida), descrição e texto livre
-nunca entram: são características de um item, e dois itens diferentes podem ter o mesmo valor. Se
-os identificadores não bastam, a tabela cai em uma das <a href="#excecoes-a-chave-unica">exceções</a>
-abaixo (<a href="../../../governanca/tratamento-de-dados/referencia/praticas-de-tratamento/">prática</a>).</p>
+<p><strong>Entender antes de testar.</strong> A chave única vem do que cada linha representa e só depois é testada
+nos dados. Não se testam combinações até achar uma que passe. Se a chave que faz sentido não passa,
+isso é o problema a investigar.</p>
+<ul>
+<li><strong>Evitar:</strong> testar combinações de colunas até o teste passar.</li>
+<li><strong>Fazer:</strong> numa tabela em que cada linha é um sócio de uma empresa numa data de referência, a chave
+  é empresa, sócio e data. Se ela repetir, investigar por quê.</li>
+</ul>
+<p><strong>Só identificadores.</strong> O <code>combination_of_columns</code> só tem colunas que identificam a unidade da
+informação: códigos, ids e o período de referência. Coluna de valor (valor, quantidade, medida),
+descrição e texto livre nunca entram: são características de um item, e dois itens diferentes podem
+ter o mesmo valor. Se os identificadores não bastam, a tabela cai em uma das
+<a href="#excecoes-a-chave-unica">exceções</a> abaixo, e isso fica documentado no README. Não se completa a
+chave com valores para o teste passar.</p>
+<ul>
+<li><strong>Evitar:</strong> em <code>bens_candidato</code>, pôr <code>descricao_item</code> e <code>valor_item</code> na chave. Dois imóveis iguais
+  do mesmo candidato são dois bens, e o teste reprovaria.</li>
+<li><strong>Fazer:</strong> usar o número de ordem do bem na declaração, que é o que o identifica.</li>
+</ul>
 <h3 id="excecoes-a-chave-unica">Exceções à chave única<a class="headerlink" href="#excecoes-a-chave-unica" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Tabela sem chave única</strong> (por exemplo, <code>br_me_rais.microdados_vinculos</code>): não leva o teste, e a
   ausência de chave fica documentada no README do conjunto e na descrição da tabela.</li>
 <li><strong>Duplicatas ou chaves nulas que vêm da fonte</strong> (linhas repetidas, códigos faltantes preenchidos
   com nulo): use <code>custom_unique_combinations_of_columns</code>, com <code>combination_of_columns</code> e um
-  <code>proportion_allowed_failures</code> baixo, medido na fonte. Documente a tolerância no README.</li>
+  <code>proportion_allowed_failures</code> baixo, medido na fonte. Documente a tolerância no README. Se as
+  linhas são <a href="../../../governanca/tratamento-de-dados/referencia/praticas-de-tratamento/#copias-exatas-da-fonte">cópias exatas que podem ser descartadas</a>,
+  a tabela leva o <code>unique_combination_of_columns</code>, sem tolerância.</li>
 </ul>
 <blockquote>
 <p><strong>Atenção:</strong> o <code>custom_unique_combinations_of_columns</code> hoje calcula a proporção <strong>por grupo
@@ -4615,8 +4694,8 @@ os principais; a lista completa, com os placeholders específicos de alguns conj
 </thead>
 <tbody>
 <tr>
-<td>Série sem buracos</td>
-<td>Teste genérico <code>custom_temporal_gaps</code> proposto na issue <a href="https://github.com/basedosdados/pipelines/issues/2322">#2322</a></td>
+<td>Cobertura temporal igual à da fonte original: buracos no meio da série</td>
+<td>O teste genérico <code>custom_uf_month_completeness</code> já existe e acusa UF faltando ou incompleta num mês, em tabelas mensais com as 27 UFs. A aplicação nos 10 principais conjuntos está na issue <a href="https://github.com/basedosdados/pipelines/issues/2322">#2322</a>. Para as outras tabelas, ainda não há teste</td>
 </tr>
 <tr>
 <td>Fidelidade à fonte e histórico consistente</td>
