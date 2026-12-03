@@ -4433,9 +4433,17 @@ apontando o item.</p>
   <a href="../../../governanca/tratamento-de-dados/explicacao/principios-de-tratamento/#as-unicas-modificacoes-que-fazemos">quatro tipos de modificação</a>
   ou é uma exceção registrada no README do conjunto, com o motivo e o custo de processamento.</li>
 <li>[ ] Nenhum <code>select distinct</code> ou filtro remove linhas da fonte sem uma regra documentada.</li>
-<li>[ ] Cada partição (ou cluster) tem pelo menos 1 GB. Se não tiver, a tabela não deve ser
-  particionada. O tamanho de cada partição está em <code>INFORMATION_SCHEMA.PARTITIONS</code> (coluna
-  <code>total_logical_bytes</code>).</li>
+<li>[ ] As partições têm, em média, pelo menos 10 GB, como recomenda a
+  <a href="https://cloud.google.com/bigquery/docs/partitioned-tables">documentação do BigQuery</a>.
+  Abaixo disso a tabela não deve ser particionada: muitas partições pequenas aumentam os
+  metadados da tabela e deixam as consultas mais lentas. Nesse caso, use só o <code>cluster_by</code>, que
+  compensa a partir de 64 MB
+  (<a href="https://cloud.google.com/bigquery/docs/clustered-tables">clusterização no BigQuery</a>). O tamanho
+  de cada partição está em <code>INFORMATION_SCHEMA.PARTITIONS</code> (coluna <code>total_logical_bytes</code>).
+  Exceção: um modelo incremental com <code>insert_overwrite</code> pode ter partições menores, desde que a
+  tabela inteira passe de 10 GB. Nele, a partição segue a unidade que cada carga regrava (por
+  exemplo, o ano), e é ela que permite substituir só o período novo sem reconstruir a tabela.
+  O motivo fica registrado no README do conjunto.</li>
 <li>[ ] O <code>range</code> de <code>partition_by</code> cobre os próximos anos. Um <code>end</code> no passado faz as linhas novas
   irem para <code>__UNPARTITIONED__</code>, e as consultas filtradas por ano passam a ler a tabela inteira.</li>
 <li>[ ] Em modelo incremental:<ul>
