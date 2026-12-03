@@ -27,7 +27,7 @@ informação quer tirar dele.
 
 ### Os quatro tipos de modificação
 
-Toda modificação no dado da fonte cabe em um destes quatro tipos. Como aplicar cada um está nas
+Por padrão, só modificamos o dado da fonte de quatro formas. Como aplicar cada uma está nas
 [práticas de tratamento](../referencia/praticas-de-tratamento.md).
 
 1. **Padronização para cruzar bases.** Colunas como `id_municipio`, `cnae` e `cep` seguem o mesmo
@@ -40,9 +40,9 @@ Toda modificação no dado da fonte cabe em um destes quatro tipos. Como aplicar
 4. **Nomes de coluna e estrutura da tabela.** Nomes e organização consistentes permitem que quem conhece
    uma tabela entenda as outras. O formato da tabela continua, sempre que possível, o da fonte.
 
-Uma transformação que não cabe em nenhum dos quatro tipos (por exemplo, limpar caracteres de texto
-livre ou anular um valor malformado) só entra no dado publicado como **exceção documentada**, decidida
-com muita atenção e reflexão.
+Uma modificação fora desses quatro tipos (por exemplo, limpar caracteres de texto livre ou anular
+um valor malformado) é uma **exceção**: só entra no dado publicado se for decidida com muita atenção
+e reflexão, e documentada.
 
 ### Compromissos com o dado publicado
 
