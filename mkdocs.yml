@@ -59,6 +59,76 @@ markdown_extensions:
 plugins:
   - search:
       lang: pt
+  - redirects:
+      redirect_maps:
+        governanca/acessos-gcp/index.md: infraestrutura/index.md
+        governanca/custos/index.md: governanca/index.md
+        governanca/metadados/adr/0001-manter-tabelas-arquitetura-no-drive.md: tratamento/adr/0003-manter-tabelas-arquitetura-no-drive.md
+        governanca/metadados/adr/index.md: tratamento/adr/index.md
+        governanca/metadados/como-fazer/subir-metadados.md: tratamento/como-fazer/subir-metadados.md
+        governanca/metadados/explicacao-manual-de-estilo.md: tratamento/explicacao/manual-de-estilo.md
+        governanca/metadados/index.md: tratamento/index.md
+        governanca/qualidade/index.md: tratamento/index.md
+        governanca/qualidade/referencia/regras-metadados.md: tratamento/referencia/regras-metadados.md
+        governanca/tratamento-de-dados/como-fazer/como-abrir-pedido-lai.md: tratamento/como-fazer/abrir-pedido-lai.md
+        governanca/tratamento-de-dados/como-fazer/como-tratar-codigo-sem-rotulo.md: tratamento/como-fazer/tratar-codigo-sem-rotulo.md
+        governanca/tratamento-de-dados/como-fazer/como-tratar-inconsistencia-no-dado.md: tratamento/como-fazer/tratar-inconsistencia-no-dado.md
+        governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas.md: tratamento/como-fazer/tratar-linhas-repetidas.md
+        governanca/tratamento-de-dados/explicacao/principios-de-tratamento.md: tratamento/explicacao/principios-de-tratamento.md
+        governanca/tratamento-de-dados/index.md: tratamento/index.md
+        governanca/tratamento-de-dados/referencia/praticas-de-tratamento.md: tratamento/referencia/praticas-de-tratamento.md
+        infraestrutura/bigquery/index.md: infraestrutura/index.md
+        infraestrutura/kubernetes/index.md: infraestrutura/index.md
+        infraestrutura/kubernetes/referencia/comandos.md: infraestrutura/referencia/kubernetes-comandos.md
+        infraestrutura/kubernetes/referencia/helm.md: infraestrutura/referencia/kubernetes-helm.md
+        infraestrutura/prefect/como-fazer/ajustar-recursos-de-pod.md: infraestrutura/como-fazer/prefect-ajustar-recursos-de-pod.md
+        infraestrutura/prefect/como-fazer/configurar-workers.md: infraestrutura/como-fazer/prefect-configurar-workers.md
+        infraestrutura/prefect/como-fazer/fazer-deploy-de-flow.md: tratamento/como-fazer/fazer-deploy-de-flow.md
+        infraestrutura/prefect/como-fazer/flow-failed-webhook.md: infraestrutura/como-fazer/prefect-flow-failed-webhook.md
+        infraestrutura/prefect/como-fazer/instalar-servidor-prefect-3.md: infraestrutura/como-fazer/prefect-instalar-servidor.md
+        infraestrutura/prefect/como-fazer/registrar-metadados.md: tratamento/como-fazer/registrar-metadados.md
+        infraestrutura/prefect/explicacao/arquitetura-prefect-3.md: infraestrutura/explicacao/prefect-arquitetura.md
+        infraestrutura/prefect/explicacao/pools-e-pods.md: infraestrutura/explicacao/prefect-pools-e-pods.md
+        infraestrutura/prefect/explicacao/vm-proxy-ip-brasileiro.md: infraestrutura/explicacao/vm-proxy-ip-brasileiro.md
+        infraestrutura/prefect/explicacao/workers.md: infraestrutura/explicacao/prefect-workers.md
+        infraestrutura/prefect/index.md: infraestrutura/index.md
+        infraestrutura/prefect/referencia/gestao-de-schedules.md: infraestrutura/referencia/prefect-gestao-de-schedules.md
+        infraestrutura/prefect/referencia/recursos-pods.md: infraestrutura/referencia/prefect-recursos-pods.md
+        infraestrutura/prefect/referencia/service-accounts.md: infraestrutura/referencia/prefect-service-accounts.md
+        infraestrutura/prefect/runbooks/gestao-de-schedules.md: infraestrutura/runbooks/prefect-gestao-de-schedules.md
+        observabilidade/explicacao/calculo-status-atualizacao.md: governanca/explicacao/calculo-status-atualizacao.md
+        observabilidade/explicacao/dashboard-central-equipe-dados.md: governanca/explicacao/dashboard-central-equipe-dados.md
+        observabilidade/index.md: governanca/index.md
+        observabilidade/referencia/auditoria-consultas-bq.md: infraestrutura/referencia/bigquery-auditoria-de-consultas.md
+        observabilidade/referencia/metricas/atualizacao.md: governanca/referencia/metricas/atualizacao.md
+        observabilidade/referencia/metricas/custos.md: governanca/referencia/metricas/custos.md
+        observabilidade/referencia/metricas/index.md: governanca/referencia/metricas/index.md
+        observabilidade/referencia/metricas/panorama-de-dados.md: governanca/referencia/metricas/panorama-de-dados.md
+        observabilidade/referencia/metricas/prefect.md: governanca/referencia/metricas/prefect.md
+        onboarding/fluxo-de-dados-e-infraestrutura.md: tratamento/explicacao/caminho-do-dado-ate-prod.md
+        onboarding/index.md: index.md
+        onboarding/manual-de-estilo.md: tratamento/tutoriais/manual-de-estilo.md
+        onboarding/setup-pipelines.md: tratamento/tutoriais/setup-pipelines.md
+        pipelines/adr/0001-dividir-flows-em-estagios.md: tratamento/adr/0001-dividir-flows-em-estagios.md
+        pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md: tratamento/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md
+        pipelines/adr/index.md: tratamento/adr/index.md
+        pipelines/como-fazer/abrir-issue.md: governanca/como-fazer/abrir-issue.md
+        pipelines/como-fazer/abrir-pr.md: governanca/como-fazer/abrir-pr.md
+        pipelines/como-fazer/atualizar-dependencias.md: tratamento/como-fazer/atualizar-dependencias.md
+        pipelines/como-fazer/estruturar-um-flow-de-dataset.md: tratamento/como-fazer/estruturar-um-flow-de-dataset.md
+        pipelines/como-fazer/rodar-flow-localmente.md: tratamento/como-fazer/rodar-flow-localmente.md
+        pipelines/como-fazer/usar-proxy-ip-brasileiro.md: tratamento/como-fazer/usar-proxy-ip-brasileiro.md
+        pipelines/explicacao/pipeline-orientado-a-eventos.md: tratamento/explicacao/pipeline-orientado-a-eventos.md
+        pipelines/explicacao/table-approve.md: tratamento/explicacao/table-approve.md
+        pipelines/index.md: tratamento/index.md
+        pipelines/referencia/stage-dispatch.md: tratamento/referencia/stage-dispatch.md
+        pipelines/referencia/testes-dbt-obrigatorios.md: tratamento/referencia/testes-dbt-obrigatorios.md
+        processos/como-fazer/planejar-sprint.md: governanca/como-fazer/planejar-sprint.md
+        processos/como-fazer/revisar-pr.md: tratamento/como-fazer/revisar-pr.md
+        processos/index.md: governanca/index.md
+        processos/referencia/diagnostico-com-evidencia.md: tratamento/referencia/diagnostico-com-evidencia.md
+        processos/referencia/escala-de-pontuacao.md: governanca/referencia/escala-de-pontuacao.md
+        processos/referencia/respostas-padrao-suporte.md: governanca/referencia/respostas-padrao-suporte.md
 
 exclude_docs: |
   _templates/

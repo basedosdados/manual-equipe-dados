@@ -6,9 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Documentação como código da equipe dados da Base dos Dados, publicada em
 `basedosdados.github.io/manual-equipe-dados` via MkDocs Material. Organizada pelo
-framework **Diátaxis**: dentro de cada domínio (`processos`, `infraestrutura`,
-`pipelines`, `observabilidade`, `governanca`, `onboarding`), o conteúdo se divide por
-**modo** — explicação, como-fazer, referência, runbook, ADR — nunca misturando dois
+framework **Diátaxis**: dentro de cada domínio (`tratamento`, `infraestrutura`,
+`governanca`), o conteúdo se divide por **modo**, em `docs/<dominio>/<modo>/` —
+tutorial, explicação, como-fazer, referência, runbook, ADR — nunca misturando dois
 modos numa mesma página. "Domínio primeiro, modo depois": veja `README.md` e
 `CONTRIBUTING.md` para a árvore de decisão completa, naming convention e frontmatter
 obrigatório por modo — não repita essas regras de memória, releia os arquivos.

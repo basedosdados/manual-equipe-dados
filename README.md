@@ -1,6 +1,6 @@
 # manual-equipe-dados
 
-Documentação como código da equipe dados da Base dos Dados. Fonte oficial e centralizada de processos, infraestrutura, padrões de pipeline, observabilidade e governança.
+Documentação como código da equipe dados da Base dos Dados. Fonte oficial e centralizada de como tratamos os dados, de como a infraestrutura funciona e de como a equipe se organiza.
 
 ## Onde está o conteúdo
 
@@ -26,12 +26,23 @@ A estes quatro modos canônicos, o manual adiciona dois subtipos pragmáticos:
 
 A [documentação oficial do Diátaxis sobre hierarquias complexas](https://diataxis.fr/complex-hierarchies/) recomenda que, em projetos com múltiplos domínios, a estrutura de pastas seja organizada **primeiro por assunto** e só depois pelo modo Diátaxis. A razão: quem chega na doc não pensa "preciso de uma referência", pensa "preciso entender custos da GCP". Forçar o leitor a saber em qual modo sua dúvida cai sobrecarrega a navegação.
 
-Por isso a estrutura deste repositório é:
+São três domínios:
+
+| Domínio | Pasta | Pergunta que responde |
+|---|---|---|
+| Tratamento de dados | `tratamento/` | Como o dado da fonte vira tabela publicada: princípios, pipelines, dbt, metadados, revisão de PRs de dados |
+| Infraestrutura | `infraestrutura/` | Onde e como tudo roda: Prefect, Kubernetes, BigQuery, GCP |
+| Governança | `governanca/` | Como a equipe gere o próprio trabalho: issues, PRs, sprints, suporte, métricas e painéis |
+
+A estrutura deste repositório é:
 
 ```
 docs/
-  <dominio>/              # processos, infraestrutura, pipelines, ...
+  index.md                # página inicial, com a trilha "Comece aqui"
+  glossario.md
+  <dominio>/              # tratamento, infraestrutura, governanca
     index.md              # mapa do domínio
+    tutoriais/            # "como começo?"
     explicacao/           # "por quê?"
     como-fazer/           # "como faço X?"
     referencia/           # "o que é Y?"
@@ -39,14 +50,14 @@ docs/
     adr/                  # decisões arquiteturais
 ```
 
-Sub-pastas Diátaxis só existem nos domínios em que o volume justifica. Em domínios menores, os arquivos ficam soltos com prefixo no nome (`como-X.md`, `referencia-Y.md`, `explicacao-Z.md`).
+Dentro de um domínio só existem pastas de modo, sem subpasta de assunto. A pasta do modo só é criada quando o domínio tem uma página daquele modo. O assunto aparece no nome do arquivo quando ajuda a agrupar (`prefect-configurar-workers.md`, `kubernetes-helm.md`). A exceção é `governanca/referencia/metricas/`, que tem uma página por métrica.
 
 ### Convenções derivadas
 
-- **`index.md` em toda pasta** — funciona como mapa do domínio, não como README genérico.
+- **`index.md` em cada domínio** — funciona como mapa do domínio, não como README genérico.
 - **Frontmatter obrigatório** com `tipo:` em todo arquivo, permitindo linting e índices automáticos por modo.
 - **Uma página por unidade atômica** — uma métrica, uma decisão, um runbook. Não agrupar.
-- **Tutoriais só em `onboarding/`** — nos demais domínios eles raramente fazem sentido.
+- **Tutoriais são raros** — ficam em `<dominio>/tutoriais/` e entram na trilha "Comece aqui" da página inicial, que é o onboarding da equipe.
 
 ## Como contribuir
 
