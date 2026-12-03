@@ -128,14 +128,10 @@ em [Pipeline orientado a eventos](../../../pipelines/explicacao/pipeline-orienta
 
 ## Trade-offs e alternativas consideradas
 
-- **Pods separados por etapa:** cada etapa recebe só os recursos de que precisa, e uma falha na
-  promoção pode ser repetida sem baixar o dado de novo. O custo é o tempo de subir um pod a cada
-  etapa e mais runs para acompanhar na interface.
-- **`build_and_promote` sempre no pool de prod:** só esse pool tem credencial para escrever em
-  prod, e um deployment único evita ter 3 deployments por dataset. O efeito colateral é que um
-  teste em dev ocupa o pool de prod e roda o dbt de dev com as credenciais do pool de prod.
-- **Credencial como fronteira, e não o código:** mesmo que um dataset tente escrever em prod a
-  partir do pool de dev, a service account não deixa.
+A decisão de dividir os flows em estágios, as alternativas e as consequências estão no
+[ADR-0001 de pipelines](../../../pipelines/adr/0001-dividir-flows-em-estagios.md). Um efeito aparece
+nos diagramas acima: um teste em dev ocupa o pool de prod e roda o dbt de dev com as credenciais
+desse pool.
 
 ## Ver também
 
