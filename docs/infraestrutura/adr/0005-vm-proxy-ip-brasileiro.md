@@ -22,7 +22,7 @@ Usar uma **VM proxy** (`e2-small`, Squid, `southamerica-east1-a`) em vez de um c
 
 O Squid roda como forward proxy autenticado (usuário/senha), sem interceptação de TLS — pra HTTPS, ele só abre um túnel `CONNECT` e repassa bytes; o handshake TLS acontece direto entre o pod e o destino, o proxy nunca vê o conteúdo da requisição.
 
-A credencial (`BRASIL_PROXY_URL`) chega em todo pod do work pool via o secret `gcp-credentials`, já injetado globalmente — não é preciso configurar nada por flow. Cada dataset decide, no próprio código, se e onde usa o proxy (ver [Usar o proxy com IP brasileiro](../../pipelines/como-fazer/usar-proxy-ip-brasileiro.md)).
+A credencial (`BRASIL_PROXY_URL`) chega em todo pod do work pool via o secret `gcp-credentials`, já injetado globalmente — não é preciso configurar nada por flow. Cada dataset decide, no próprio código, se e onde usa o proxy (ver [Usar o proxy com IP brasileiro](../../tratamento/como-fazer/usar-proxy-ip-brasileiro.md)).
 
 ## Consequências
 

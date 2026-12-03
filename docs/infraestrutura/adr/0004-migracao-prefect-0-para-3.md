@@ -20,7 +20,7 @@ chart oficial. Era inviável migrar in-place sem downtime e risco de perder os f
 agendados em produção.
 
 A comparação detalhada entre os dois stacks está em
-[Arquitetura do Prefect 3](../prefect/explicacao/arquitetura-prefect-3.md).
+[Arquitetura do Prefect 3](../explicacao/prefect-arquitetura.md).
 
 ## Decisão
 

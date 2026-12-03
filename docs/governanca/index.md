@@ -1,11 +1,28 @@
 # Governança
 
-Regras e políticas sobre o dado e a plataforma: o que entra na Base dos Dados, o que fazemos e não fazemos com o dado, quem acessa e quanto custa. Governança diz **o que** precisa ser verdade; **como** cumprir no código fica em [Pipelines](../pipelines/index.md) e [Infraestrutura](../infraestrutura/index.md), e a rotina da equipe em [Processos](../processos/index.md).
+Como a equipe dados gere o próprio trabalho: como abrimos issues e PRs, planejamos sprints, pontuamos
+tarefas, respondemos ao suporte e acompanhamos a área pelas métricas e pelos painéis.
 
-## Sub-domínios
+> Em construção: custos com a GCP (séries históricas, migração da conta de billing de USD para BRL em
+> janeiro de 2025, o gap de fevereiro a setembro de 2025 e a revisão mensal de custos).
 
-- [Metadados](metadados/index.md) — regras de preenchimento e validação dos metadados de datasets/tabelas/colunas
-- [Tratamento de dados](tratamento-de-dados/index.md) — o que a BD faz e não faz com o dado da fonte
-- [Qualidade](qualidade/index.md) — regras de negócio que uma base cumpre antes de publicar
-- [Acessos GCP](acessos-gcp/index.md) — políticas de IAM, Row Access Policies, BD Pro
-- [Custos](custos/index.md) — billing GCP, séries históricas, contexto da migração USD→BRL
+## Explicação
+
+- [O dashboard Central da Equipe Dados](explicacao/dashboard-central-equipe-dados.md) — visão geral, seções e pontos ausentes.
+- [Cálculo do status de atualização](explicacao/calculo-status-atualizacao.md) — lógica do `status_atencao` (Atualizada / Em observação / Desatualizado).
+
+## Como fazer
+
+- [Abrir uma issue](como-fazer/abrir-issue.md) — vocabulário, formato do título, labels e templates.
+- [Abrir um PR](como-fazer/abrir-pr.md) — labels `[PR]` e convenções.
+- [Planejar e executar uma sprint](como-fazer/planejar-sprint.md)
+
+## Referência
+
+- [Escala de pontuação de tarefas](referencia/escala-de-pontuacao.md)
+- [Respostas-padrão para suporte (Discord / HubSpot)](referencia/respostas-padrao-suporte.md)
+- [Catálogo de métricas](referencia/metricas/index.md) — uma página por seção do painel Central da Equipe Dados: panorama, atualização, Prefect e custos.
+
+## Painéis
+
+- **Central da Equipe Dados** (Metabase) — panorama geral, atualização, custos, qualidade de metadados.
