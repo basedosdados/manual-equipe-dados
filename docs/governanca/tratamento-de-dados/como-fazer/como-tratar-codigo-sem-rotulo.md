@@ -13,8 +13,8 @@ nunca foi rotulado.
 - Acesso de leitura à staging do conjunto em `basedosdados-dev`.
 - Acesso ao CSV do dicionário do conjunto (staging) e, quando existir, ao script que o atualiza
   (por exemplo, `models/<conjunto>/code/update_dicionario.py`).
-- Conta no [Fala.BR](https://falabr.cgu.gov.br/), para o pedido via LAI.
-- Permissão para abrir issues no repositório `basedosdados/pipelines`.
+- Os pré-requisitos de [um pedido via LAI](como-abrir-pedido-lai.md#pre-requisitos), se o significado
+  não estiver em nenhuma fonte.
 
 ## Passos
 
@@ -36,21 +36,14 @@ nunca foi rotulado.
    conjuntos, para que uma busca por `sem significado nas fontes oficiais` encontre todos os
    casos. Não deixe o código de fora do dicionário, não coloque o código no `ignore_values` do
    teste e não mude o teste para `warn`.
-5. **Abra um pedido via LAI** ao órgão responsável pela base, no Fala.BR, pedindo o significado
-   do código e desde quando ele é usado. Um pedido pode cobrir vários códigos.
-6. **Abra uma issue para acompanhar o pedido** no repositório `pipelines`, uma por pedido, com o
-   rótulo `pedido-lai` e o título `[Pedido LAI] <conjunto>: <assunto>`. No corpo, coloque:
-    - o órgão e o número do protocolo no Fala.BR;
-    - a data do pedido e o prazo de resposta (20 dias, prorrogáveis por mais 10);
-    - o texto do que foi perguntado;
-    - os códigos cobertos, com `tabela.coluna` e chave, e o PR que os incluiu no dicionário.
-
-    A lista de issues abertas com o rótulo `pedido-lai` é onde a equipe vê o que está pendente.
-    Registre na issue toda movimentação do pedido: prorrogação, resposta, recurso.
-7. **Registre no README do conjunto**, na seção de mudanças do dicionário, uma linha por código:
+5. **Abra um pedido via LAI** ao órgão responsável pela base, pedindo o significado do código e desde
+   quando ele é usado, e acompanhe por uma issue com o rótulo `pedido-lai`
+   ([como abrir e acompanhar](como-abrir-pedido-lai.md)). Um pedido pode cobrir vários códigos. Na
+   issue, liste os códigos com `tabela.coluna` e chave, e o PR que os incluiu no dicionário.
+6. **Registre no README do conjunto**, na seção de mudanças do dicionário, uma linha por código:
    tabela e coluna, chave, rótulo, primeira competência, número de linhas, as fontes consultadas
    e, quando for o caso, o protocolo do pedido via LAI e o link da issue.
-8. **Quando a resposta chegar**, troque o rótulo pelo significado informado, cite a resposta (data
+7. **Quando a resposta chegar**, troque o rótulo pelo significado informado, cite a resposta (data
    e protocolo) no README e feche a issue com o link do PR que fez a troca. Se o órgão responder
    que não sabe o significado, mantenha o rótulo, registre a resposta no README e feche a issue.
 
@@ -69,17 +62,16 @@ nunca foi rotulado.
 - **O teste passou a ficar em `warn` para não bloquear a carga** — nenhum teste fica em `warn`
   (ver [Testes dbt obrigatórios](../../../pipelines/referencia/testes-dbt-obrigatorios.md#definicao)).
   Inclua o código com o rótulo de código sem significado e mantenha o teste em `error`.
-- **O prazo do pedido venceu sem resposta** — registre uma reclamação no Fala.BR, anote na issue
-  a data e o novo prazo, e mantenha a issue aberta.
-- **A resposta não diz o significado do código** (resposta genérica ou negativa) — entre com
-  recurso no Fala.BR dentro de 10 dias e registre na issue.
+- **O prazo do pedido venceu ou a resposta não diz o significado do código** — siga os
+  [problemas comuns do pedido via LAI](como-abrir-pedido-lai.md#problemas-comuns).
 - **O mesmo código tem significados diferentes ao longo do tempo** — registre os dois períodos no
   README e use o rótulo vigente na competência mais recente, citando a mudança.
 
 ## Ver também
 
-- [Práticas de tratamento](../referencia/praticas-de-tratamento.md) — a regra de que código novo
-  entra com proveniência.
+- [Como abrir e acompanhar um pedido via LAI](como-abrir-pedido-lai.md) — os passos do pedido.
+- [Práticas de tratamento](../referencia/praticas-de-tratamento.md) — a regra de que todo
+  código novo entra no dicionário com a origem do rótulo.
 - [Princípios de tratamento de dados](../explicacao/principios-de-tratamento.md) — por que o dado
   fica como a fonte publicou.
 - [Testes dbt obrigatórios](../../../pipelines/referencia/testes-dbt-obrigatorios.md) — o

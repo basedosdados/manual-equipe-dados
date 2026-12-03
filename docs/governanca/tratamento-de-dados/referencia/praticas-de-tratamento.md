@@ -8,34 +8,136 @@ titulo: Práticas de tratamento
 
 | Campo | Valor |
 |---|---|
-| O que é | Regras de engenharia que garantem os princípios de tratamento no pipeline, no dbt e na revisão de PR |
-| Fonte | [Princípios de tratamento de dados](../explicacao/principios-de-tratamento.md) |
+| O que é | O que fazer ao tratar uma base, da leitura da fonte ao registro das decisões |
+| Fonte | [Princípios de tratamento de dados](../explicacao/principios-de-tratamento.md) e [Manual de estilo](https://basedosdados.org/docs/style_data) |
 | Atualização | A cada decisão nova da equipe sobre tratamento |
 | Dono | Equipe dados |
 
 ## Definição
 
-Cada prática abaixo é verificada na [revisão de PR](../../../processos/como-fazer/revisar-pr.md).
-Um PR que descumpre uma delas não é aprovado até ser ajustado ou até a exceção ser registrada no
-README do conjunto.
+As práticas seguem a ordem do trabalho e são verificadas na
+[revisão de PR](../../../processos/como-fazer/revisar-pr.md). Descumprir uma delas é possível, mas pede
+muita atenção e reflexão: a exceção precisa de um motivo forte e é
+[registrada](#registrar-decisoes-e-excecoes).
+
+As regras de formato vêm do [Manual de estilo](https://basedosdados.org/docs/style_data).
 
 ## Schema / Parâmetros
 
-| Prática | Regra | Exemplo |
+### Ler a fonte
+
+- **Leia códigos como texto** (`dtype=str`). Não se faz conta com um código, e a leitura como número
+  estraga o valor: `3304557` vira `3304557.0` e o CEP `01310100` perde o zero.
+- **Se o valor se estragou na nossa leitura, corrija a leitura**, e não o modelo. Se a própria fonte
+  publica `3304557.0`, tire o `.0` no tratamento.
+
+### Padronizar valores
+
+| O que | Regra | Exemplo |
 |---|---|---|
-| Entender a chave única antes de testar | A chave única vem do que cada linha representa e só depois é testada nos dados. Não se testam combinações até achar uma que passe. Se a chave que faz sentido não passa, isso é o problema a investigar. | Uma tabela de sócios em que cada linha é um sócio de uma empresa numa data de referência: a chave sai dessa definição, não de tentativa e erro |
-| A chave única só tem identificadores | Na chave única entram só as colunas que identificam a unidade da informação: códigos, ids e o período de referência. Coluna de valor (valor, quantidade, medida) nunca entra, nem descrição ou texto livre: são características de um item, não o que o identifica. Se os identificadores não distinguem as linhas, a tabela não tem chave única ou a chave é aproximada, e isso fica documentado no README; não se completa a chave com valores para o teste passar. | Em `bens_candidato`, a chave com `descricao_item` e `valor_item` reprova dois imóveis iguais do mesmo candidato, que são dois bens diferentes. O que identifica o bem é o número de ordem dele na declaração |
-| Zero tolerância de perda de linhas | O pipeline chama `check_rows_written` (`pipelines/utils/data_tests/rows.py`) para conferir linhas lidas contra linhas gravadas e falha se diferirem. Não existe parâmetro de tolerância. | Uma checagem com um parâmetro que aceita perder uma fração das linhas |
-| Mudança no dado tem justificativa e custo medido | Toda transformação nova no `.sql` diz por que existe, em qual dos quatro tipos de modificação cabe (ou por que é uma exceção) e quanto processamento acrescenta. Em modelo incremental, o PR diz se precisa de `--full-refresh` e quanto ele custa. | Uma limpeza de texto aplicada a várias colunas de uma tabela grande sem justificativa no PR |
-| Corrigir a causa, na medida do problema | Quando algo aparece no dado, corrige-se a origem em vez de esconder o sintoma no modelo. Ocorrências raras que vêm da fonte e cuja origem não está na documentação da base são apenas documentadas, e enviamos um pedido de esclarecimento via LAI ao órgão responsável. O que é "raro" depende do contexto; como referência, menos de 0,1% das linhas. O pedido e a resposta ficam registrados no README do conjunto. | Algumas centenas de linhas repetidas em dezenas de milhões, vindas da fonte |
-| Testes baratos e sem repetição | Em [tabelas grandes](../../../pipelines/referencia/testes-dbt-obrigatorios.md#definicao), os testes rodam só na partição nova de cada carga, e o custo de um teste novo é medido antes de aplicá-lo. Tabelas menores podem rodar os testes na tabela toda. Em qualquer tabela, um mesmo tipo de checagem não roda duas vezes na mesma coluna. | Um teste de unicidade que relê todas as coletas de uma tabela que cresce a cada carga |
-| Decisões registradas no README do conjunto | O que foi decidido, as alternativas descartadas e o motivo ficam no README de `pipelines/datasets/<conjunto>/`, não só na descrição do PR. | Uma lista de decisões que só existe no texto de um PR já fechado |
-| Código novo da fonte entra com proveniência | Um código novo no dicionário cita, no README do conjunto, o documento oficial que o criou e quando ele aparece nos dados. Se o significado não está em nenhuma fonte, o código entra com o rótulo "Código <chave>: sem significado nas fontes oficiais (nota da BD)" e um pedido via LAI ao órgão, acompanhado por uma issue com o rótulo `pedido-lai` ([como fazer](../como-fazer/como-tratar-codigo-sem-rotulo.md)). | `tipo_equipe` 83 do CNES, criado pela Portaria SAES/MS nº 4.288/2026 e presente nos dados a partir de 2026-09 |
+| Código | `STRING` | `"3304557"` |
+| Zero à esquerda | Sai quando o código é só uma lista de categorias. Fica quando os dígitos têm significado (CBO, CEP); se a fonte publica sem ele, complete e registre no README | `01` vira `1`; CEP `1310100` vira `01310100` |
+| Decimal | Ponto | `1234,56` vira `1234.56` |
+| Data e hora | `YYYY-MM-DD`, `HH:MM:SS` e, para data com hora, ISO-8601 | `31/12/2025` vira `2025-12-31` |
+| Valor ausente | Nulo | |
+| Categoria | Inicial maiúscula e resto minúsculo, sem espaços extras | `ENSINO MÉDIO` vira `Ensino médio` |
+| Texto livre | Igual ao original, salvo exceção registrada | Nomes, endereços, descrições |
+| Moeda | Moeda antiga convertida para a atual | Cruzeiro vira Real |
+| Unidade | Base 1 | `BRL` em vez de `1000 BRL` |
+| Proporção | Entre 0 e 100 | `0.25` vira `25` |
+
+### Montar a tabela
+
+- **Formato.** Mantenha o formato da fonte. Passar de `wide` para `long` é exceção, só quando simplifica
+  muito o uso. Exemplo: uma coluna para cada ano vira as colunas `ano` e `valor`.
+- **Chaves.** Adicione a chave principal da entidade (`id_municipio` numa tabela que só tem
+  `id_municipio_tse`). Retire a que se obtém de outra (`regiao`, quando há `sigla_uf`).
+- **Nomes de entidade.** Remova a coluna de nome quando a entidade tem diretório (`municipio`, quando há
+  `id_municipio`): o nome vem do diretório.
+- **Nomes e ordem das colunas.** Minúsculas, sem acentos, com os prefixos permitidos; chaves à esquerda,
+  valores quantitativos à direita.
+- **Partição.** Só particione quando o tamanho das partições compensa: o mínimo está no
+  [roteiro de revisão](../../../processos/como-fazer/revisar-pr.md#5-revisar-o-modelo-dbt). As colunas de
+  partição (`ano`, `sigla_uf`) saem do arquivo e viram partição, sem perda de informação.
+
+### Conferir linhas e período
+
+- **Linhas.** O pipeline chama `check_rows_written` (`pipelines/utils/data_tests/rows.py`), que compara
+  as linhas lidas da fonte com as gravadas e falha se forem diferentes. Uma diferença aponta um filtro,
+  um join ou uma partição errada.
+- **Sem percentual de tolerância.** Não se aceita "perder até 1%". Uma exceção diz quais linhas saem e
+  quantas são. Exemplo: a fonte tem 1.000 linhas e 50 são cópias com descarte documentado, então a tabela
+  grava 950.
+- **`wide` para `long`.** Compare com o número de linhas esperado. Exemplo: 1.000 linhas com 5 colunas de
+  ano viram 5.000.
+- **Período.** A tabela começa quando a fonte começa e não tem buraco no meio. Se a fonte não publicou um
+  período, registre no README e na descrição da tabela ou no guia de uso.
+- **Duplicata criada pelo nosso tratamento** é bug: corrija a causa.
+
+#### Cópias exatas da fonte
+
+Linha repetida na fonte fica na tabela e é descrita no guia de uso. Ela só pode ser descartada em dois
+casos:
+
+- a cópia é exata em todas as colunas do arquivo original **e** não há como serem registros diferentes; ou
+- o órgão confirmou que as linhas são erro de processamento.
+
+Nos dois, o descarte é conferido e documentado. No primeiro, o órgão também é avisado. Na dúvida, as
+linhas ficam. Os passos estão em
+[Como tratar linhas repetidas da fonte](../como-fazer/como-tratar-linhas-repetidas.md).
+
+### Preencher o dicionário
+
+Todo código que aparece nos dados entra no dicionário, e o README do conjunto cita de onde veio o
+rótulo e quando o código aparece nos dados. Se o significado não está em nenhuma fonte oficial, o
+código entra com um rótulo padrão da BD e um pedido via LAI. O texto do rótulo e os passos estão em
+[Como tratar um código sem rótulo no dicionário](../como-fazer/como-tratar-codigo-sem-rotulo.md).
+
+**Com fonte:** o `tipo_equipe` 83 entra no dicionário do CNES, e o README cita a Portaria SAES/MS nº
+4.288/2026, que o criou, e 2026-09, quando ele aparece nos dados.<br>
+**Sem fonte:** o código 16 de `tipo_unidade` entra no dicionário do CNES com o rótulo padrão e um
+pedido via LAI.
+
+### Quando algo parece errado
+
+Um problema no dado é algo na tabela que parece errado: um valor impossível (texto `nan`, data no
+futuro), um valor vazio onde deveria haver um, ou linhas a mais ou a menos. Antes de corrigir,
+descubra de onde ele vem:
+
+1. **Vem do nosso tratamento:** corrija onde ele nasce (extração, limpeza), e não com um filtro ou
+   `case` no modelo. Exemplo: o texto `nan` criado por um `astype(str)` se corrige no Python, e não só
+   no `.sql`.
+2. **Vem da fonte e a documentação dela explica:** siga a documentação e registre no README do
+   conjunto.
+3. **Vem da fonte, é raro e a documentação não explica:** mantenha o dado como está, registre no
+   README e [abra um pedido via LAI](../como-fazer/como-abrir-pedido-lai.md) ao órgão. O pedido e a
+   resposta também ficam no README. Exemplo: 172 das 22.968.008 linhas de
+   `br_bcb_sicor.recurso_publico_complemento_operacao` têm `id_municipio` nulo na fonte.
+
+"Raro" depende do contexto; como referência, menos de 0,1% das linhas. Se não for raro, leve para a
+equipe antes de decidir. Para linhas repetidas, veja [cópias exatas da fonte](#copias-exatas-da-fonte).
+
+### Registrar decisões e exceções
+
+- **No README do conjunto** (`pipelines/datasets/<conjunto>/` ou, por enquanto, `models/<conjunto>/`, se o
+  conjunto não tem pipeline), para cada transformação nova, no `.sql` ou em Python:
+    - o que foi feito e por quê;
+    - em qual dos [quatro tipos de modificação](../explicacao/principios-de-tratamento.md#as-unicas-modificacoes-que-fazemos)
+      cabe, ou por que é uma exceção;
+    - as alternativas descartadas, com o motivo;
+    - a partir de quando vale, se não vale para a série inteira.
+- **Na descrição do PR:** quanto processamento a mudança acrescenta (GB a mais no BigQuery, ou tempo e
+  memória a mais no flow) e, em modelo incremental, se precisa de `--full-refresh` e quanto ele custa.
+
+A decisão não fica só no PR: depois de fechado, ninguém a procura lá.
 
 ## Ver também
 
 - [Princípios de tratamento de dados](../explicacao/principios-de-tratamento.md) — o porquê destas
   práticas.
+- [Como tratar linhas repetidas da fonte](../como-fazer/como-tratar-linhas-repetidas.md),
+  [Como tratar um código sem rótulo no dicionário](../como-fazer/como-tratar-codigo-sem-rotulo.md) e
+  [Como abrir e acompanhar um pedido via LAI](../como-fazer/como-abrir-pedido-lai.md) — os passos.
 - [Testes dbt obrigatórios](../../../pipelines/referencia/testes-dbt-obrigatorios.md) — os testes que
   aplicam estas práticas em toda tabela.
 - [Como revisar um PR de pipeline](../../../processos/como-fazer/revisar-pr.md) — o checklist de

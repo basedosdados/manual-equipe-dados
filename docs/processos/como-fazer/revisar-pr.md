@@ -62,7 +62,8 @@ Confira contra [como estruturar um flow de dataset](../../pipelines/como-fazer/e
 - [ ] A pipeline chama `check_rows_written` antes do upload, com as linhas **lidas** da fonte. Se a
   função de tratamento devolve as linhas gravadas, a checagem compara gravadas com gravadas e não
   pega nada.
-- [ ] Não existe parâmetro de tolerância de perda de linhas.
+- [ ] Não existe percentual de tolerância de perda de linhas. Um descarte é uma exceção documentada,
+  com o número exato de linhas.
 - [ ] Checagens sobre o dado da fonte seguem o padrão de `pipelines/utils/data_tests/`: uma função
   que recebe os dados, com docstring (`Args`, `Raises`) e teste unitário, chamada como task no flow
   para aparecer na execução.
@@ -71,10 +72,13 @@ Confira contra [como estruturar um flow de dataset](../../pipelines/como-fazer/e
 
 ### 5. Revisar o modelo dbt
 
-- [ ] Toda transformação no `.sql` cabe em um dos
+- [ ] Toda transformação, no `.sql` ou no tratamento em Python, cabe em um dos
   [quatro tipos de modificação](../../governanca/tratamento-de-dados/explicacao/principios-de-tratamento.md#as-unicas-modificacoes-que-fazemos)
-  ou é uma exceção registrada no README do conjunto, com o motivo e o custo de processamento.
-- [ ] Nenhum `select distinct` ou filtro remove linhas da fonte sem uma regra documentada.
+  ou é uma exceção registrada no README do conjunto, com o motivo. O custo de
+  processamento está na descrição do PR.
+- [ ] Nenhum `select distinct`, `drop_duplicates` ou filtro remove linhas da fonte sem uma regra
+  documentada. Descarte de linha repetida segue as condições de
+  [Como tratar linhas repetidas da fonte](../../governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas.md).
 - [ ] Cada partição (ou cluster) tem pelo menos 1 GB. Se não tiver, a tabela não deve ser
   particionada. O tamanho de cada partição está em `INFORMATION_SCHEMA.PARTITIONS` (coluna
   `total_logical_bytes`).
