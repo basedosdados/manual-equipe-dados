@@ -4407,14 +4407,45 @@ partir do <code>data_path</code> devolvido.</p>
 <a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="p">]</span>
 <a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
 <a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="nd">@flow</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">_pipeline</span><span class="o">.</span><span class="n">extract_and_load_flow_name</span><span class="p">,</span> <span class="n">log_prints</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">br_ibge_ipca_mes_brasil_download</span><span class="p">(</span><span class="n">download_params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="k">def</span><span class="w"> </span><span class="nf">br_ibge_ipca_mes_brasil_extract_and_load</span><span class="p">(</span><span class="n">download_params</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>    <span class="n">_pipeline</span><span class="o">.</span><span class="n">run_extract_and_load</span><span class="p">(</span><span class="n">download_params</span><span class="p">)</span>
 <a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">br_ibge_ipca_mes_brasil_download</span><span class="o">.</span><span class="n">deploy_tags</span> <span class="o">=</span> <span class="n">deploy_tags</span><span class="p">(</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="n">br_ibge_ipca_mes_brasil_extract_and_load</span><span class="o">.</span><span class="n">deploy_tags</span> <span class="o">=</span> <span class="n">deploy_tags</span><span class="p">(</span>
 <a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>    <span class="n">DATASET_ID</span><span class="p">,</span> <span class="n">Etapa</span><span class="o">.</span><span class="n">EXTRACT_AND_LOAD</span><span class="p">,</span> <span class="n">MES_BRASIL_TABLE_ID</span>
 <a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="p">)</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="n">_pipeline</span><span class="o">.</span><span class="n">extract_load_deployment</span> <span class="o">=</span> <span class="n">br_ibge_ipca_mes_brasil_download</span><span class="o">.</span><span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="n">_pipeline</span><span class="o">.</span><span class="n">extract_load_deployment</span> <span class="o">=</span> <span class="n">br_ibge_ipca_mes_brasil_extract_and_load</span><span class="o">.</span><span class="n">fn</span><span class="o">.</span><span class="vm">__name__</span>
 </code></pre></div>
+<p><strong>Nome das funções de flow.</strong> O nome da função vira o nome do deployment no
+Prefect (e o <code>flow_name</code> no backend, usado para ativar o schedule), então ele
+segue um padrão fixo:</p>
+<table>
+<thead>
+<tr>
+<th>Flow</th>
+<th>Nome da função (= deployment)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check_update</code></td>
+<td><code>&lt;dataset_id&gt;_&lt;table_id&gt;_check_update</code></td>
+</tr>
+<tr>
+<td><code>extract_and_load</code></td>
+<td><code>&lt;dataset_id&gt;_&lt;table_id&gt;_extract_and_load</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>O sufixo do segundo flow é <strong><code>_extract_and_load</code></strong>, igual ao nome da etapa.
+  Não use <code>_download</code>, mesmo que apareça em datasets mais antigos.</li>
+<li>Em dataset com mais de uma tabela, o <code>&lt;table_id&gt;</code> vai no nome de <strong>todos</strong>
+  os flows, inclusive os da primeira tabela migrada. Sem ele não dá para saber
+  pelo nome do deployment de qual tabela ele é.</li>
+<li>Nunca use um nome genérico como <code>check_update</code>/<code>extract_and_load</code>: o
+  deployment em prod leva só o nome da função, e vários datasets respondendo
+  pelo mesmo nome impedem ativar o schedule pelo admin.</li>
+</ul>
 <p>Pontos fixos, nessa ordem:</p>
 <ol>
 <li><code>_x_pipeline = make_pipeline(TABLE_ID)</code> (ou <code>CheckThenExtractLoadPipeline(...)</code>
