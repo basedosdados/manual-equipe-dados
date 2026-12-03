@@ -73,7 +73,7 @@ Confira contra [como estruturar um flow de dataset](../../pipelines/como-fazer/e
 ### 5. Revisar o modelo dbt
 
 - [ ] Toda transformação, no `.sql` ou no tratamento em Python, cabe em um dos
-  [quatro tipos de modificação](../../governanca/tratamento-de-dados/explicacao/principios-de-tratamento.md#as-unicas-modificacoes-que-fazemos)
+  [quatro tipos de modificação](../../governanca/tratamento-de-dados/explicacao/principios-de-tratamento.md#os-quatro-tipos-de-modificacao)
   ou é uma exceção registrada no README do conjunto, com o motivo. O custo de
   processamento está na descrição do PR.
 - [ ] Nenhum `select distinct`, `drop_duplicates` ou filtro remove linhas da fonte sem uma regra

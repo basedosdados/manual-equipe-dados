@@ -122,7 +122,7 @@ equipe antes de decidir. Para linhas repetidas, veja [cópias exatas da fonte](#
 - **No README do conjunto** (`pipelines/datasets/<conjunto>/` ou, por enquanto, `models/<conjunto>/`, se o
   conjunto não tem pipeline), para cada transformação nova, no `.sql` ou em Python:
     - o que foi feito e por quê;
-    - em qual dos [quatro tipos de modificação](../explicacao/principios-de-tratamento.md#as-unicas-modificacoes-que-fazemos)
+    - em qual dos [quatro tipos de modificação](../explicacao/principios-de-tratamento.md#os-quatro-tipos-de-modificacao)
       cabe, ou por que é uma exceção;
     - as alternativas descartadas, com o motivo;
     - a partir de quando vale, se não vale para a série inteira.

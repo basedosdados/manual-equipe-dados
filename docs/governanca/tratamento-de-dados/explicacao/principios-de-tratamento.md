@@ -25,7 +25,7 @@ dizem como aplicar cada princípio.
 simplificar o acesso, não incluir tratamentos: quem usa o dado entende melhor o contexto e sabe que
 informação quer tirar dele.
 
-### As únicas modificações que fazemos
+### Os quatro tipos de modificação
 
 Toda modificação no dado da fonte cabe em um destes quatro tipos. Como aplicar cada um está nas
 [práticas de tratamento](../referencia/praticas-de-tratamento.md).
