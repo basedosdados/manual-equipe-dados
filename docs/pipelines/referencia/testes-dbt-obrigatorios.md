@@ -25,6 +25,9 @@ Regras para todos os testes:
   total maior que 5 GB. O tamanho total aparece em "Detalhes" da tabela no console do BigQuery.
   Em tabelas grandes, todo teste usa `config: where:` com um dos placeholders de partição (tabela
   abaixo). Tabelas menores podem rodar os testes na tabela toda.
+  Por exemplo, numa tabela que cresce a cada carga, o teste de unicidade olha só a partição nova, e
+  não relê todas as cargas.
+- **Custo medido.** O custo de um teste novo é medido antes de aplicá-lo.
 - **Severidade `error`, sem exceção.** Um teste que falha bloqueia a publicação. Nenhum teste fica
   em `warn`: ninguém acompanha aviso de teste, então ele só gera custo de processamento. Se uma
   falha não deve bloquear a carga, o teste não deve existir; se a falha vem da fonte, o limiar é
@@ -44,18 +47,31 @@ Regras para todos os testes:
 
 | Teste | Aplica em | Parâmetros principais | Princípio que protege |
 |---|---|---|---|
-| `dbt_utils.unique_combination_of_columns` | Toda tabela, com a chave única que representa a linha ([exceções](#excecoes-a-chave-unica)) | `combination_of_columns` | Nenhuma linha da fonte se perde (duplicata criada pelo tratamento é bug); [entender antes de testar](../../governanca/tratamento-de-dados/referencia/praticas-de-tratamento.md) |
+| `dbt_utils.unique_combination_of_columns` | Toda tabela, com a chave única que representa a linha ([exceções](#excecoes-a-chave-unica)) | `combination_of_columns` | Nenhuma linha da fonte se perde (duplicata criada pelo tratamento é bug); [entender antes de testar](#colunas-da-chave-unica) |
 | `not_null_proportion_multiple_columns` | Toda tabela | `at_least: 0.99` (o padrão do teste é `0.05`, mas estamos alterando isso para `0.99`, por isso passe o valor ao incluir o teste; mudança do padrão na issue [#2323](https://github.com/basedosdados/pipelines/issues/2323)); abaixo de `0.90` só em casos excepcionais ([limiar](#limiar-do-not_null_proportion_multiple_columns)); `ignore_values`: incluir colunas com grande proporção de nulos por natureza, como colunas que só são preenchidas em uma parcela das linhas, com o motivo no README | Correção de tipo e formato: o teste valida que nenhum `safe_cast` incorreto virou nulo sem erro. Ele também captura mudança de layout na fonte, quando uma coluna é excluída |
 | `relationships` ou `custom_relationships` | Toda coluna padronizada para cruzar bases (`id_municipio`, `sigla_uf`, `cnae`, `cbo`…) contra o diretório | `to`, `field`, `ignore_values`, `proportion_allowed_failures` (padrão `0`) | Padronização para cruzar bases |
 | `custom_dictionary_coverage` | Toda tabela com colunas descritas no `dicionario` do conjunto | `dictionary_model`, `columns_covered_by_dictionary` | Padronização para cruzar bases: o dicionário cobre todas as chaves da tabela |
 
 ### Colunas da chave única
 
-O `combination_of_columns` só tem colunas que identificam a unidade da informação: códigos, ids e
-o período de referência. Coluna de valor (valor, quantidade, medida), descrição e texto livre
-nunca entram: são características de um item, e dois itens diferentes podem ter o mesmo valor. Se
-os identificadores não bastam, a tabela cai em uma das [exceções](#excecoes-a-chave-unica)
-abaixo ([prática](../../governanca/tratamento-de-dados/referencia/praticas-de-tratamento.md)).
+**Entender antes de testar.** A chave única vem do que cada linha representa e só depois é testada
+nos dados. Não se testam combinações até achar uma que passe. Se a chave que faz sentido não passa,
+isso é o problema a investigar.
+
+- **Evitar:** testar combinações de colunas até o teste passar.
+- **Fazer:** numa tabela em que cada linha é um sócio de uma empresa numa data de referência, a chave
+  é empresa, sócio e data. Se ela repetir, investigar por quê.
+
+**Só identificadores.** O `combination_of_columns` só tem colunas que identificam a unidade da
+informação: códigos, ids e o período de referência. Coluna de valor (valor, quantidade, medida),
+descrição e texto livre nunca entram: são características de um item, e dois itens diferentes podem
+ter o mesmo valor. Se os identificadores não bastam, a tabela cai em uma das
+[exceções](#excecoes-a-chave-unica) abaixo, e isso fica documentado no README. Não se completa a
+chave com valores para o teste passar.
+
+- **Evitar:** em `bens_candidato`, pôr `descricao_item` e `valor_item` na chave. Dois imóveis iguais
+  do mesmo candidato são dois bens, e o teste reprovaria.
+- **Fazer:** usar o número de ordem do bem na declaração, que é o que o identifica.
 
 ### Exceções à chave única
 
@@ -63,7 +79,9 @@ abaixo ([prática](../../governanca/tratamento-de-dados/referencia/praticas-de-t
   ausência de chave fica documentada no README do conjunto e na descrição da tabela.
 - **Duplicatas ou chaves nulas que vêm da fonte** (linhas repetidas, códigos faltantes preenchidos
   com nulo): use `custom_unique_combinations_of_columns`, com `combination_of_columns` e um
-  `proportion_allowed_failures` baixo, medido na fonte. Documente a tolerância no README.
+  `proportion_allowed_failures` baixo, medido na fonte. Documente a tolerância no README. Se as
+  linhas são [cópias exatas que podem ser descartadas](../../governanca/tratamento-de-dados/referencia/praticas-de-tratamento.md#copias-exatas-da-fonte),
+  a tabela leva o `unique_combination_of_columns`, sem tolerância.
 
 > **Atenção:** o `custom_unique_combinations_of_columns` hoje calcula a proporção **por grupo
 > repetido** (linhas de um mesmo valor de chave ÷ total de linhas), não pela soma de todas as
@@ -121,7 +139,7 @@ Não use `where` escrito à mão. Se a tabela é particionada por outra coluna (
 
 | Princípio | Situação |
 |---|---|
-| Série sem buracos | Teste genérico `custom_temporal_gaps` proposto na issue [#2322](https://github.com/basedosdados/pipelines/issues/2322) |
+| Cobertura temporal igual à da fonte original: buracos no meio da série | O teste genérico `custom_uf_month_completeness` já existe e acusa UF faltando ou incompleta num mês, em tabelas mensais com as 27 UFs. A aplicação nos 10 principais conjuntos está na issue [#2322](https://github.com/basedosdados/pipelines/issues/2322). Para as outras tabelas, ainda não há teste |
 | Fidelidade à fonte e histórico consistente | Verificados na revisão de PR, com a decisão registrada no README do conjunto |
 
 ## Exemplo

@@ -11,7 +11,9 @@ O que a BD faz e o que não faz com o dado da fonte, e como a equipe garante iss
 ### Como fazer
 
 - [Como tratar um código sem rótulo no dicionário](como-fazer/como-tratar-codigo-sem-rotulo.md) — o que fazer quando o `custom_dictionary_coverage` acusa um código que não tem rótulo: confirmar que vem da fonte, buscar o significado e, se não houver, incluir com o rótulo "Código <chave>: sem significado nas fontes oficiais (nota da BD)" e pedir via LAI, acompanhando o pedido numa issue com o rótulo `pedido-lai`.
+- [Como tratar linhas repetidas da fonte](como-fazer/como-tratar-linhas-repetidas.md) — como decidir se linhas repetidas ficam na tabela ou podem ser descartadas, e o que conferir e documentar.
+- [Como abrir e acompanhar um pedido via LAI](como-fazer/como-abrir-pedido-lai.md) — como pedir esclarecimento ao órgão no Fala.BR e acompanhar a resposta numa issue com o rótulo `pedido-lai`.
 
 ### Referências
 
-- [Práticas de tratamento](referencia/praticas-de-tratamento.md) — as regras de engenharia verificadas na revisão de PR.
+- [Práticas de tratamento](referencia/praticas-de-tratamento.md) — o que fazer ao tratar uma base, na ordem do trabalho: ler a fonte, padronizar valores, montar a tabela, conferir linhas e período, preencher o dicionário e registrar decisões.
