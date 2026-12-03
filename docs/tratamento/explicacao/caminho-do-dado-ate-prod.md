@@ -5,7 +5,7 @@ titulo: Caminho do dado até prod
 
 # Caminho do dado até prod
 
-Como o dado se move da fonte original até a publicação no projeto `basedosdados`, e sobre o que a infraestrutura faz em cada passo.
+Como o dado se move da fonte original até a publicação no projeto `basedosdados`, e o que a infraestrutura faz em cada passo.
 
 > Retrato da infraestrutura em novembro de 2026, já no Prefect 3. A [página de infraestrutura no site da BD](https://basedosdados.org/docs/colab_infrastructure#sistema-de-ingestão-de-dados) descreve a arquitetura antiga.
 
