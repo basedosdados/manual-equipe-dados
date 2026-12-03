@@ -58,10 +58,12 @@ com muita atenção e reflexão.
 - **Tratar o dado para o usuário.** Seria possível entregar tabelas "limpas": sem duplicatas, com
   texto corrigido, com valores suspeitos anulados. Descartamos porque cada limpeza é uma
   interpretação, e quem usa o dado conhece melhor o contexto para fazê-la. Uma limpeza nossa também
-  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado. As
-  [cópias exatas da fonte](../referencia/praticas-de-tratamento.md#copias-exatas-da-fonte) são
-  exceção porque não há interpretação: as linhas não podem ser registros diferentes, ou o próprio
-  órgão confirmou o erro.
+  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado. A exceção são
+  as [cópias exatas da fonte](../referencia/praticas-de-tratamento.md#copias-exatas-da-fonte):
+  linhas repetidas, iguais em todas as colunas, que só podem ser o mesmo registro publicado duas
+  vezes. Por exemplo, o resultado de uma escola num ano, que só existe uma vez. Também entram as
+  repetições que o próprio órgão confirmou serem erro. Tirar essas linhas não exige decidir nada
+  sobre o dado e não apaga nenhuma informação.
 - **Copiar a fonte sem nenhuma mudança.** Também descartado: sem padronizar chaves, tipos e unidades,
   duas tabelas que descrevem o mesmo município no mesmo ano não se cruzam. As quatro categorias de
   modificação são o mínimo para o datalake funcionar como um conjunto.
