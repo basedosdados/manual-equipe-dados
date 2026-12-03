@@ -140,7 +140,7 @@ Não use `where` escrito à mão. Se a tabela é particionada por outra coluna (
 | Princípio | Situação |
 |---|---|
 | Cobertura temporal igual à da fonte original: buracos no meio da série | O teste genérico `custom_uf_month_completeness` já existe e acusa UF faltando ou incompleta num mês, em tabelas mensais com as 27 UFs. A aplicação nos 10 principais conjuntos está na issue [#2322](https://github.com/basedosdados/pipelines/issues/2322). Para as outras tabelas, ainda não há teste |
-| Fidelidade à fonte e histórico consistente | Verificados na revisão de PR, com a decisão registrada no README do conjunto |
+| Nenhuma mudança em silêncio e histórico consistente | Verificados na revisão de PR, com a decisão registrada no README do conjunto |
 
 ## Exemplo
 

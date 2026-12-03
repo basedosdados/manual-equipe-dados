@@ -22,7 +22,7 @@ muita atenção e reflexão: a exceção precisa de um motivo forte e é
 
 As regras de formato vêm do [Manual de estilo](https://basedosdados.org/docs/style_data).
 
-## Schema / Parâmetros
+## As práticas
 
 ### Ler a fonte
 
@@ -51,11 +51,20 @@ As regras de formato vêm do [Manual de estilo](https://basedosdados.org/docs/st
 - **Formato.** Mantenha o formato da fonte. Passar de `wide` para `long` é exceção, só quando simplifica
   muito o uso. Exemplo: uma coluna para cada ano vira as colunas `ano` e `valor`.
 - **Chaves.** Adicione a chave principal da entidade (`id_municipio` numa tabela que só tem
-  `id_municipio_tse`). Retire a que se obtém de outra (`regiao`, quando há `sigla_uf`).
+  `id_municipio_tse`). Retire uma chave quando ela pode ser obtida a partir de outra da mesma tabela,
+  pelo diretório: `regiao` sai quando a tabela tem `sigla_uf`, porque o diretório de UFs diz a região
+  de cada UF.
 - **Nomes de entidade.** Remova a coluna de nome quando a entidade tem diretório (`municipio`, quando há
   `id_municipio`): o nome vem do diretório.
-- **Nomes e ordem das colunas.** Minúsculas, sem acentos, com os prefixos permitidos; chaves à esquerda,
-  valores quantitativos à direita.
+- **Nomes e ordem das colunas.** A mesma informação tem o mesmo nome e fica no mesmo lugar em todas
+  as tabelas, para que quem conhece uma tabela se encontre nas outras. As regras estão nas seções
+  "Nomeação de variáveis" e "Ordenamento de variáveis" do
+  [Manual de estilo](https://basedosdados.org/docs/style_data). Em resumo:
+    - nomes em minúsculas, sem acentos, com as palavras ligadas por `_` e com os prefixos da lista do
+      manual (`nome_`, `data_`, `quantidade_`, `tipo_`, entre outros);
+    - chaves à esquerda, da mais abrangente para a menos abrangente, colunas qualitativas no meio e
+      valores quantitativos no fim. Exemplo: `ano`, `sigla_uf`, `id_municipio`, `id_escola`, `rede`,
+      `nota_ideb`.
 - **Partição.** Só particione quando o tamanho das partições compensa: o mínimo está no
   [roteiro de revisão](../../../processos/como-fazer/revisar-pr.md#5-revisar-o-modelo-dbt). As colunas de
   partição (`ano`, `sigla_uf`) saem do arquivo e viram partição, sem perda de informação.
@@ -100,29 +109,17 @@ pedido via LAI.
 
 ### Quando algo parece errado
 
-Um problema no dado é algo na tabela que parece errado: um valor impossível (texto `nan`, data no
-futuro), um valor vazio onde deveria haver um, ou linhas a mais ou a menos. Antes de corrigir,
-descubra de onde ele vem:
-
-1. **Vem do nosso tratamento:** corrija onde ele nasce (extração, limpeza), e não com um filtro ou
-   `case` no modelo. Exemplo: o texto `nan` criado por um `astype(str)` se corrige no Python, e não só
-   no `.sql`.
-2. **Vem da fonte e a documentação dela explica:** siga a documentação e registre no README do
-   conjunto.
-3. **Vem da fonte, é raro e a documentação não explica:** mantenha o dado como está, registre no
-   README e [abra um pedido via LAI](../como-fazer/como-abrir-pedido-lai.md) ao órgão. O pedido e a
-   resposta também ficam no README. Exemplo: 172 das 22.968.008 linhas de
-   `br_bcb_sicor.recurso_publico_complemento_operacao` têm `id_municipio` nulo na fonte.
-
-"Raro" depende do contexto; como referência, menos de 0,1% das linhas. Se não for raro, leve para a
-equipe antes de decidir. Para linhas repetidas, veja [cópias exatas da fonte](#copias-exatas-da-fonte).
+Corrija o problema onde ele nasce. Se ele vem do nosso tratamento, a correção é no código que o criou,
+e não num filtro ou `case` no modelo. Se ele vem da fonte, o dado fica como a fonte publicou, e a
+ocorrência fica registrada no README do conjunto. Os passos estão em
+[Como tratar uma inconsistência no dado](../como-fazer/como-tratar-inconsistencia-no-dado.md).
 
 ### Registrar decisões e exceções
 
 - **No README do conjunto** (`pipelines/datasets/<conjunto>/` ou, por enquanto, `models/<conjunto>/`, se o
   conjunto não tem pipeline), para cada transformação nova, no `.sql` ou em Python:
     - o que foi feito e por quê;
-    - em qual dos [quatro tipos de modificação](../explicacao/principios-de-tratamento.md#as-unicas-modificacoes-que-fazemos)
+    - em qual dos [quatro tipos de modificação](../explicacao/principios-de-tratamento.md#os-quatro-tipos-de-modificacao)
       cabe, ou por que é uma exceção;
     - as alternativas descartadas, com o motivo;
     - a partir de quando vale, se não vale para a série inteira.
@@ -135,7 +132,8 @@ A decisão não fica só no PR: depois de fechado, ninguém a procura lá.
 
 - [Princípios de tratamento de dados](../explicacao/principios-de-tratamento.md) — o porquê destas
   práticas.
-- [Como tratar linhas repetidas da fonte](../como-fazer/como-tratar-linhas-repetidas.md),
+- [Como tratar uma inconsistência no dado](../como-fazer/como-tratar-inconsistencia-no-dado.md),
+  [Como tratar linhas repetidas da fonte](../como-fazer/como-tratar-linhas-repetidas.md),
   [Como tratar um código sem rótulo no dicionário](../como-fazer/como-tratar-codigo-sem-rotulo.md) e
   [Como abrir e acompanhar um pedido via LAI](../como-fazer/como-abrir-pedido-lai.md) — os passos.
 - [Testes dbt obrigatórios](../../../pipelines/referencia/testes-dbt-obrigatorios.md) — os testes que

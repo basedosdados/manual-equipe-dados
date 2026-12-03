@@ -49,7 +49,7 @@ que a documentação não explica.
 
 ## Ver também
 
-- [Práticas de tratamento](../referencia/praticas-de-tratamento.md#quando-algo-parece-errado)
+- [Como tratar uma inconsistência no dado](como-tratar-inconsistencia-no-dado.md)
   — quando uma ocorrência da fonte vira um pedido.
 - [Como tratar um código sem rótulo no dicionário](como-tratar-codigo-sem-rotulo.md) e
   [Como tratar linhas repetidas da fonte](como-tratar-linhas-repetidas.md) — os casos mais comuns.

@@ -25,9 +25,9 @@ dizem como aplicar cada princípio.
 simplificar o acesso, não incluir tratamentos: quem usa o dado entende melhor o contexto e sabe que
 informação quer tirar dele.
 
-### As únicas modificações que fazemos
+### Os quatro tipos de modificação
 
-Toda modificação no dado da fonte cabe em um destes quatro tipos. Como aplicar cada um está nas
+Por padrão, só modificamos o dado da fonte de quatro formas. Como aplicar cada uma está nas
 [práticas de tratamento](../referencia/praticas-de-tratamento.md).
 
 1. **Padronização para cruzar bases.** Colunas como `id_municipio`, `cnae` e `cep` seguem o mesmo
@@ -40,28 +40,30 @@ Toda modificação no dado da fonte cabe em um destes quatro tipos. Como aplicar
 4. **Nomes de coluna e estrutura da tabela.** Nomes e organização consistentes permitem que quem conhece
    uma tabela entenda as outras. O formato da tabela continua, sempre que possível, o da fonte.
 
-Uma transformação que não cabe em nenhum dos quatro tipos (por exemplo, limpar caracteres de texto
-livre ou anular um valor malformado) só entra no dado publicado como **exceção documentada**, decidida
-com muita atenção e reflexão.
+Uma modificação fora desses quatro tipos (por exemplo, limpar caracteres de texto livre ou anular
+um valor malformado) é uma **exceção**: só entra no dado publicado se for decidida com muita atenção
+e reflexão, e documentada.
 
 ### Compromissos com o dado publicado
 
 | Compromisso | O que prometemos | Exemplo |
 |---|---|---|
-| Fidelidade à fonte | Nada muda em silêncio: toda transformação que muda um valor publicado é documentada. | A fonte publica o CEP sem o zero à esquerda, nós completamos, e quem usa o dado consegue saber disso |
-| Nenhuma linha da fonte se perde | Toda linha da fonte chega à tabela publicada, inclusive as repetidas. Descartar linha é exceção, decidida com muita atenção e documentada. As únicas já previstas são as [cópias exatas da fonte](../referencia/praticas-de-tratamento.md#copias-exatas-da-fonte) e as repetições que o órgão confirmou serem erro. | Um `select distinct` que apaga linhas repetidas da fonte quebra este compromisso |
-| Cobertura temporal igual à da fonte original | A tabela cobre o mesmo período que a fonte original, sem buracos no meio da série. Se a própria fonte não publicou um período, isso fica documentado. Exceção: quando o formato do dado muda muito, o que exigiria muito tratamento, e os dados mais antigos não são tão relevantes para o interesse público. | `br_ms_sih.aihs_reduzidas`: a fonte tem dados desde 2008, a tabela só desde 2009.<br>`br_ans_beneficiario.informacao_consolidada`: maio de 2026 está na fonte, mas faltou na tabela (issue [#2352](https://github.com/basedosdados/pipelines/issues/2352)) |
-| Histórico consistente | Uma mudança de tratamento vale para a série inteira. Quando não dá para reprocessar, a documentação diz a partir de quando ela vale. | Um modelo incremental que aplica uma limpeza nova só nas partições futuras quebra este compromisso |
+| Nenhuma mudança em silêncio | Toda transformação que muda um valor publicado pela fonte é documentada. | A fonte publica o CEP `1310100`, sem o zero à esquerda. A tabela traz `01310100`, e o README do conjunto explica que o zero foi completado |
+| Nenhuma linha da fonte se perde | Toda linha da fonte chega à tabela publicada, inclusive as repetidas. Descartar linha é exceção, decidida com muita atenção e documentada. As únicas já previstas são as [cópias exatas da fonte](../referencia/praticas-de-tratamento.md#copias-exatas-da-fonte) e as repetições que o órgão confirmou serem erro. | A fonte publica 1.000 linhas, e 3 delas aparecem duas vezes. A tabela tem as 1.000 linhas, e o guia de uso avisa das repetidas |
+| Cobertura temporal igual à da fonte original | A tabela cobre todo o período que a fonte publica, do primeiro ao último ano ou mês, sem buracos no meio. Se a própria fonte não publicou algum período, isso fica documentado.<br>Exceção: os anos mais antigos podem ficar de fora quando a fonte os publica num formato muito diferente do atual, que daria muito trabalho para tratar, e eles têm pouca importância para o interesse público. O corte fica documentado. | A fonte publica de janeiro de 2010 a março de 2026, mas não publicou maio de 2015. A tabela vai de janeiro de 2010 a março de 2026, e a descrição avisa que maio de 2015 não existe na fonte |
+| Histórico consistente | Uma mudança de tratamento vale para a série inteira. Quando não dá para reprocessar, a documentação diz a partir de quando ela vale. | Uma limpeza nova nos nomes de municípios é aplicada em todos os anos da tabela. Se reprocessar os anos antigos for caro demais, o README diz que ela vale a partir de 2024 |
 
 ## Trade-offs e alternativas consideradas
 
 - **Tratar o dado para o usuário.** Seria possível entregar tabelas "limpas": sem duplicatas, com
   texto corrigido, com valores suspeitos anulados. Descartamos porque cada limpeza é uma
   interpretação, e quem usa o dado conhece melhor o contexto para fazê-la. Uma limpeza nossa também
-  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado. As
-  [cópias exatas da fonte](../referencia/praticas-de-tratamento.md#copias-exatas-da-fonte) são
-  exceção porque não há interpretação: as linhas não podem ser registros diferentes, ou o próprio
-  órgão confirmou o erro.
+  pode tirar alguma informação que não sabemos que é relevante para quem usa o dado. A exceção são
+  as [cópias exatas da fonte](../referencia/praticas-de-tratamento.md#copias-exatas-da-fonte):
+  linhas repetidas, iguais em todas as colunas, que só podem ser o mesmo registro publicado duas
+  vezes. Por exemplo, o resultado de uma escola num ano, que só existe uma vez. Também entram as
+  repetições que o próprio órgão confirmou serem erro. Tirar essas linhas não exige decidir nada
+  sobre o dado e não apaga nenhuma informação.
 - **Copiar a fonte sem nenhuma mudança.** Também descartado: sem padronizar chaves, tipos e unidades,
   duas tabelas que descrevem o mesmo município no mesmo ano não se cruzam. As quatro categorias de
   modificação são o mínimo para o datalake funcionar como um conjunto.
