@@ -56,8 +56,15 @@ As regras de formato vêm do [Manual de estilo](https://basedosdados.org/docs/st
   de cada UF.
 - **Nomes de entidade.** Remova a coluna de nome quando a entidade tem diretório (`municipio`, quando há
   `id_municipio`): o nome vem do diretório.
-- **Nomes e ordem das colunas.** Minúsculas, sem acentos, com os prefixos permitidos; chaves à esquerda,
-  valores quantitativos à direita.
+- **Nomes e ordem das colunas.** A mesma informação tem o mesmo nome e fica no mesmo lugar em todas
+  as tabelas, para que quem conhece uma tabela se encontre nas outras. As regras estão nas seções
+  "Nomeação de variáveis" e "Ordenamento de variáveis" do
+  [Manual de estilo](https://basedosdados.org/docs/style_data). Em resumo:
+    - nomes em minúsculas, sem acentos, com as palavras ligadas por `_` e com os prefixos da lista do
+      manual (`nome_`, `data_`, `quantidade_`, `tipo_`, entre outros);
+    - chaves à esquerda, da mais abrangente para a menos abrangente, colunas qualitativas no meio e
+      valores quantitativos no fim. Exemplo: `ano`, `sigla_uf`, `id_municipio`, `id_escola`, `rede`,
+      `nota_ideb`.
 - **Partição.** Só particione quando o tamanho das partições compensa: o mínimo está no
   [roteiro de revisão](../../../processos/como-fazer/revisar-pr.md#5-revisar-o-modelo-dbt). As colunas de
   partição (`ano`, `sigla_uf`) saem do arquivo e viram partição, sem perda de informação.
