@@ -29,7 +29,7 @@ conteúdo.
 
 Identifique **o que validar**:
 
-- Um caminho explícito (ex.: `docs/infraestrutura/referencia/prefect-recursos-pods.md`).
+- Um caminho explícito (ex.: `docs/dados/referencia/prefect-recursos-pods.md`).
 - Ou, se nada for dito, as páginas `.md` **alteradas/adicionadas** no diff atual
   (`git status --short` / `git diff --name-only`), ignorando `docs/index.md` e
   `docs/_templates/`.
@@ -45,10 +45,10 @@ trecho exato e **o que o padrão exige** — sem sugerir mudança de conteúdo.
 ### 1. Modo e localização
 
 - Determine o modo da página pelo `tipo:` do frontmatter e pela pasta em que está.
-- Confirme que o arquivo está em `docs/<dominio>/<modo>/`, com domínio `tratamento`,
-  `infraestrutura` ou `governanca` e modo `tutoriais`, `explicacao`, `como-fazer`,
+- Confirme que o arquivo está em `docs/<dominio>/<modo>/`, com domínio `dados`,
+  `plataforma` ou `gestao` e modo `tutoriais`, `explicacao`, `como-fazer`,
   `referencia`, `runbooks` ou `adr`. Subpasta de assunto é falha (exceção existente:
-  `governanca/referencia/metricas/`).
+  `gestao/referencia/metricas/`).
 - Confirme que o `tipo:` do frontmatter **bate** com a pasta/prefixo (ex.: um arquivo
   em `referencia/` deve ter `tipo: referencia`).
 
@@ -73,7 +73,7 @@ Valide o nome do arquivo contra o `CONTRIBUTING.md`:
 - Campos extras obrigatórios por modo:
   - **ADR**: `status:` (`proposto` | `aceito` | `substituído` | `descontinuado`) e
     `data:` em `AAAA-MM-DD`; `titulo` no formato `ADR-NNNN — <decisão>`.
-    ADR de **`tratamento`** sobre o repositório `pipelines` também leva `pr:` (confira `docs/tratamento/adr/0001-*.md`).
+    ADR de **`dados`** sobre o repositório `pipelines` também leva `pr:` (confira `docs/dados/adr/0001-*.md`).
   - **runbook**: `trigger:`.
 - Valide **presença e formato** dos campos, não o mérito do valor (não julgue se o
   título é "bom", só se existe e segue o formato).

@@ -1,6 +1,6 @@
 # manual-equipe-dados
 
-Documentação como código da equipe dados da Base dos Dados. Fonte oficial e centralizada de como tratamos os dados, de como a infraestrutura funciona e de como a equipe se organiza.
+Documentação como código da equipe dados da Base dos Dados. Fonte oficial e centralizada de como tratamos os dados, de como a plataforma funciona e de como a equipe se organiza.
 
 ## Onde está o conteúdo
 
@@ -28,11 +28,11 @@ A [documentação oficial do Diátaxis sobre hierarquias complexas](https://diat
 
 São três domínios:
 
-| Domínio | Pasta | Pergunta que responde |
-|---|---|---|
-| Tratamento de dados | `tratamento/` | Como o dado da fonte vira tabela publicada: princípios, pipelines, dbt, metadados, revisão de PRs de dados |
-| Infraestrutura | `infraestrutura/` | Onde e como tudo roda: Prefect, Kubernetes, BigQuery, GCP |
-| Governança | `governanca/` | Como a equipe gere o próprio trabalho: issues, PRs, sprints, suporte, métricas e painéis |
+| Domínio | Pasta | Para quem | Pergunta que responde |
+|---|---|---|---|
+| Dados | `dados/` | Quem trata dados e mantém pipelines | Como faço, publico e mantenho uma tabela? Princípios, padrões, flows, dbt, metadados, revisão de PRs, pools e pods, desativação de flows |
+| Plataforma | `plataforma/` | Quem cuida da infraestrutura | Como a infraestrutura funciona por dentro e como mexo nela? Servidor do Prefect, workers, Kubernetes, contas de serviço, GCP |
+| Gestão | `gestao/` | Quem acompanha e organiza a área | Como a área vai e como nos organizamos? Painel, métricas, custos, issues, sprints, suporte |
 
 A estrutura deste repositório é:
 
@@ -40,7 +40,7 @@ A estrutura deste repositório é:
 docs/
   index.md                # página inicial, com a trilha "Comece aqui"
   glossario.md
-  <dominio>/              # tratamento, infraestrutura, governanca
+  <dominio>/              # dados, plataforma, gestao
     index.md              # mapa do domínio
     tutoriais/            # "como começo?"
     explicacao/           # "por quê?"

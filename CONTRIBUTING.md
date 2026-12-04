@@ -32,7 +32,7 @@ Pergunte-se: **o que o leitor desta página vai fazer?**
 
 ## Fluxo para adicionar conteúdo
 
-1. Identifique o domínio (`tratamento/`, `infraestrutura/` ou `governanca/`; veja a tabela no [README](README.md)). Se não couber em nenhum, abra issue antes de criar pasta nova.
+1. Identifique o domínio (`dados/`, `plataforma/` ou `gestao/`; veja a tabela no [README](README.md)). Na dúvida entre Dados e Plataforma, pergunte: uma pessoa que só trata dados e mantém pipelines precisaria desta página? Se sim, é Dados. Se não couber em nenhum, abra issue antes de criar pasta nova.
 2. Identifique o modo usando a tabela acima.
 3. Copie o template de `docs/_templates/` para o lugar certo.
 4. Preencha o frontmatter, escreva o conteúdo, liste a nova página no `index.md` do domínio e no `nav:` do `mkdocs.yml`.

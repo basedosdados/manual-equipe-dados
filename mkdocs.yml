@@ -61,74 +61,82 @@ plugins:
       lang: pt
   - redirects:
       redirect_maps:
-        governanca/acessos-gcp/index.md: infraestrutura/index.md
-        governanca/custos/index.md: governanca/index.md
-        governanca/metadados/adr/0001-manter-tabelas-arquitetura-no-drive.md: tratamento/adr/0003-manter-tabelas-arquitetura-no-drive.md
-        governanca/metadados/adr/index.md: tratamento/adr/index.md
-        governanca/metadados/como-fazer/subir-metadados.md: tratamento/como-fazer/subir-metadados.md
-        governanca/metadados/explicacao-manual-de-estilo.md: tratamento/explicacao/manual-de-estilo.md
-        governanca/metadados/index.md: tratamento/index.md
-        governanca/qualidade/index.md: tratamento/index.md
-        governanca/qualidade/referencia/regras-metadados.md: tratamento/referencia/regras-metadados.md
-        governanca/tratamento-de-dados/como-fazer/como-abrir-pedido-lai.md: tratamento/como-fazer/abrir-pedido-lai.md
-        governanca/tratamento-de-dados/como-fazer/como-tratar-codigo-sem-rotulo.md: tratamento/como-fazer/tratar-codigo-sem-rotulo.md
-        governanca/tratamento-de-dados/como-fazer/como-tratar-inconsistencia-no-dado.md: tratamento/como-fazer/tratar-inconsistencia-no-dado.md
-        governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas.md: tratamento/como-fazer/tratar-linhas-repetidas.md
-        governanca/tratamento-de-dados/explicacao/principios-de-tratamento.md: tratamento/explicacao/principios-de-tratamento.md
-        governanca/tratamento-de-dados/index.md: tratamento/index.md
-        governanca/tratamento-de-dados/referencia/praticas-de-tratamento.md: tratamento/referencia/praticas-de-tratamento.md
-        infraestrutura/bigquery/index.md: infraestrutura/index.md
-        infraestrutura/kubernetes/index.md: infraestrutura/index.md
-        infraestrutura/kubernetes/referencia/comandos.md: infraestrutura/referencia/kubernetes-comandos.md
-        infraestrutura/kubernetes/referencia/helm.md: infraestrutura/referencia/kubernetes-helm.md
-        infraestrutura/prefect/como-fazer/ajustar-recursos-de-pod.md: infraestrutura/como-fazer/prefect-ajustar-recursos-de-pod.md
-        infraestrutura/prefect/como-fazer/configurar-workers.md: infraestrutura/como-fazer/prefect-configurar-workers.md
-        infraestrutura/prefect/como-fazer/fazer-deploy-de-flow.md: tratamento/como-fazer/fazer-deploy-de-flow.md
-        infraestrutura/prefect/como-fazer/flow-failed-webhook.md: infraestrutura/como-fazer/prefect-flow-failed-webhook.md
-        infraestrutura/prefect/como-fazer/instalar-servidor-prefect-3.md: infraestrutura/como-fazer/prefect-instalar-servidor.md
-        infraestrutura/prefect/como-fazer/registrar-metadados.md: tratamento/como-fazer/registrar-metadados.md
-        infraestrutura/prefect/explicacao/arquitetura-prefect-3.md: infraestrutura/explicacao/prefect-arquitetura.md
-        infraestrutura/prefect/explicacao/pools-e-pods.md: infraestrutura/explicacao/prefect-pools-e-pods.md
-        infraestrutura/prefect/explicacao/vm-proxy-ip-brasileiro.md: infraestrutura/explicacao/vm-proxy-ip-brasileiro.md
-        infraestrutura/prefect/explicacao/workers.md: infraestrutura/explicacao/prefect-workers.md
-        infraestrutura/prefect/index.md: infraestrutura/index.md
-        infraestrutura/prefect/referencia/gestao-de-schedules.md: infraestrutura/referencia/prefect-gestao-de-schedules.md
-        infraestrutura/prefect/referencia/recursos-pods.md: infraestrutura/referencia/prefect-recursos-pods.md
-        infraestrutura/prefect/referencia/service-accounts.md: infraestrutura/referencia/prefect-service-accounts.md
-        infraestrutura/prefect/runbooks/gestao-de-schedules.md: infraestrutura/runbooks/prefect-gestao-de-schedules.md
-        observabilidade/explicacao/calculo-status-atualizacao.md: governanca/explicacao/calculo-status-atualizacao.md
-        observabilidade/explicacao/dashboard-central-equipe-dados.md: governanca/explicacao/dashboard-central-equipe-dados.md
-        observabilidade/index.md: governanca/index.md
-        observabilidade/referencia/auditoria-consultas-bq.md: infraestrutura/referencia/bigquery-auditoria-de-consultas.md
-        observabilidade/referencia/metricas/atualizacao.md: governanca/referencia/metricas/atualizacao.md
-        observabilidade/referencia/metricas/custos.md: governanca/referencia/metricas/custos.md
-        observabilidade/referencia/metricas/index.md: governanca/referencia/metricas/index.md
-        observabilidade/referencia/metricas/panorama-de-dados.md: governanca/referencia/metricas/panorama-de-dados.md
-        observabilidade/referencia/metricas/prefect.md: governanca/referencia/metricas/prefect.md
-        onboarding/fluxo-de-dados-e-infraestrutura.md: tratamento/explicacao/caminho-do-dado-ate-prod.md
+        governanca/acessos-gcp/index.md: plataforma/index.md
+        governanca/custos/index.md: gestao/index.md
+        governanca/index.md: gestao/index.md
+        governanca/metadados/adr/0001-manter-tabelas-arquitetura-no-drive.md: dados/adr/0003-manter-tabelas-arquitetura-no-drive.md
+        governanca/metadados/adr/index.md: dados/adr/index.md
+        governanca/metadados/como-fazer/subir-metadados.md: dados/como-fazer/subir-metadados.md
+        governanca/metadados/explicacao-manual-de-estilo.md: dados/explicacao/manual-de-estilo.md
+        governanca/metadados/index.md: dados/index.md
+        governanca/qualidade/index.md: dados/index.md
+        governanca/qualidade/referencia/regras-metadados.md: dados/referencia/regras-metadados.md
+        governanca/tratamento-de-dados/como-fazer/como-abrir-pedido-lai.md: dados/como-fazer/abrir-pedido-lai.md
+        governanca/tratamento-de-dados/como-fazer/como-tratar-codigo-sem-rotulo.md: dados/como-fazer/tratar-codigo-sem-rotulo.md
+        governanca/tratamento-de-dados/como-fazer/como-tratar-inconsistencia-no-dado.md: dados/como-fazer/tratar-inconsistencia-no-dado.md
+        governanca/tratamento-de-dados/como-fazer/como-tratar-linhas-repetidas.md: dados/como-fazer/tratar-linhas-repetidas.md
+        governanca/tratamento-de-dados/explicacao/principios-de-tratamento.md: dados/explicacao/principios-de-tratamento.md
+        governanca/tratamento-de-dados/index.md: dados/index.md
+        governanca/tratamento-de-dados/referencia/praticas-de-tratamento.md: dados/referencia/praticas-de-tratamento.md
+        infraestrutura/adr/0001-migracao-dbt-rpc-para-cli.md: plataforma/adr/0001-migracao-dbt-rpc-para-cli.md
+        infraestrutura/adr/0002-pipeline-integrada-com-ambiente-dev.md: plataforma/adr/0002-pipeline-integrada-com-ambiente-dev.md
+        infraestrutura/adr/0003-manter-staging-no-processo-de-dados.md: plataforma/adr/0003-manter-staging-no-processo-de-dados.md
+        infraestrutura/adr/0004-migracao-prefect-0-para-3.md: plataforma/adr/0004-migracao-prefect-0-para-3.md
+        infraestrutura/adr/0005-vm-proxy-ip-brasileiro.md: plataforma/adr/0005-vm-proxy-ip-brasileiro.md
+        infraestrutura/adr/index.md: plataforma/adr/index.md
+        infraestrutura/bigquery/index.md: plataforma/index.md
+        infraestrutura/index.md: plataforma/index.md
+        infraestrutura/kubernetes/index.md: plataforma/index.md
+        infraestrutura/kubernetes/referencia/comandos.md: plataforma/referencia/kubernetes-comandos.md
+        infraestrutura/kubernetes/referencia/helm.md: plataforma/referencia/kubernetes-helm.md
+        infraestrutura/prefect/como-fazer/ajustar-recursos-de-pod.md: dados/como-fazer/prefect-ajustar-recursos-de-pod.md
+        infraestrutura/prefect/como-fazer/configurar-workers.md: plataforma/como-fazer/prefect-configurar-workers.md
+        infraestrutura/prefect/como-fazer/fazer-deploy-de-flow.md: dados/como-fazer/fazer-deploy-de-flow.md
+        infraestrutura/prefect/como-fazer/flow-failed-webhook.md: plataforma/como-fazer/prefect-flow-failed-webhook.md
+        infraestrutura/prefect/como-fazer/instalar-servidor-prefect-3.md: plataforma/como-fazer/prefect-instalar-servidor.md
+        infraestrutura/prefect/como-fazer/registrar-metadados.md: dados/como-fazer/registrar-metadados.md
+        infraestrutura/prefect/explicacao/arquitetura-prefect-3.md: plataforma/explicacao/prefect-arquitetura.md
+        infraestrutura/prefect/explicacao/pools-e-pods.md: dados/explicacao/prefect-pools-e-pods.md
+        infraestrutura/prefect/explicacao/vm-proxy-ip-brasileiro.md: plataforma/explicacao/vm-proxy-ip-brasileiro.md
+        infraestrutura/prefect/explicacao/workers.md: plataforma/explicacao/prefect-workers.md
+        infraestrutura/prefect/index.md: plataforma/index.md
+        infraestrutura/prefect/referencia/gestao-de-schedules.md: dados/referencia/prefect-gestao-de-schedules.md
+        infraestrutura/prefect/referencia/recursos-pods.md: dados/referencia/prefect-recursos-pods.md
+        infraestrutura/prefect/referencia/service-accounts.md: plataforma/referencia/prefect-service-accounts.md
+        infraestrutura/prefect/runbooks/gestao-de-schedules.md: plataforma/runbooks/prefect-gestao-de-schedules.md
+        observabilidade/explicacao/calculo-status-atualizacao.md: dados/explicacao/calculo-status-atualizacao.md
+        observabilidade/explicacao/dashboard-central-equipe-dados.md: gestao/explicacao/dashboard-central-equipe-dados.md
+        observabilidade/index.md: gestao/index.md
+        observabilidade/referencia/auditoria-consultas-bq.md: plataforma/referencia/bigquery-auditoria-de-consultas.md
+        observabilidade/referencia/metricas/atualizacao.md: gestao/referencia/metricas/atualizacao.md
+        observabilidade/referencia/metricas/custos.md: gestao/referencia/metricas/custos.md
+        observabilidade/referencia/metricas/index.md: gestao/referencia/metricas/index.md
+        observabilidade/referencia/metricas/panorama-de-dados.md: gestao/referencia/metricas/panorama-de-dados.md
+        observabilidade/referencia/metricas/prefect.md: gestao/referencia/metricas/prefect.md
+        onboarding/fluxo-de-dados-e-infraestrutura.md: dados/explicacao/caminho-do-dado-ate-prod.md
         onboarding/index.md: index.md
-        onboarding/manual-de-estilo.md: tratamento/tutoriais/manual-de-estilo.md
-        onboarding/setup-pipelines.md: tratamento/tutoriais/setup-pipelines.md
-        pipelines/adr/0001-dividir-flows-em-estagios.md: tratamento/adr/0001-dividir-flows-em-estagios.md
-        pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md: tratamento/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md
-        pipelines/adr/index.md: tratamento/adr/index.md
-        pipelines/como-fazer/abrir-issue.md: governanca/como-fazer/abrir-issue.md
-        pipelines/como-fazer/abrir-pr.md: governanca/como-fazer/abrir-pr.md
-        pipelines/como-fazer/atualizar-dependencias.md: tratamento/como-fazer/atualizar-dependencias.md
-        pipelines/como-fazer/estruturar-um-flow-de-dataset.md: tratamento/como-fazer/estruturar-um-flow-de-dataset.md
-        pipelines/como-fazer/rodar-flow-localmente.md: tratamento/como-fazer/rodar-flow-localmente.md
-        pipelines/como-fazer/usar-proxy-ip-brasileiro.md: tratamento/como-fazer/usar-proxy-ip-brasileiro.md
-        pipelines/explicacao/pipeline-orientado-a-eventos.md: tratamento/explicacao/pipeline-orientado-a-eventos.md
-        pipelines/explicacao/table-approve.md: tratamento/explicacao/table-approve.md
-        pipelines/index.md: tratamento/index.md
-        pipelines/referencia/stage-dispatch.md: tratamento/referencia/stage-dispatch.md
-        pipelines/referencia/testes-dbt-obrigatorios.md: tratamento/referencia/testes-dbt-obrigatorios.md
-        processos/como-fazer/planejar-sprint.md: governanca/como-fazer/planejar-sprint.md
-        processos/como-fazer/revisar-pr.md: tratamento/como-fazer/revisar-pr.md
-        processos/index.md: governanca/index.md
-        processos/referencia/diagnostico-com-evidencia.md: tratamento/referencia/diagnostico-com-evidencia.md
-        processos/referencia/escala-de-pontuacao.md: governanca/referencia/escala-de-pontuacao.md
-        processos/referencia/respostas-padrao-suporte.md: governanca/referencia/respostas-padrao-suporte.md
+        onboarding/manual-de-estilo.md: dados/tutoriais/manual-de-estilo.md
+        onboarding/setup-pipelines.md: dados/tutoriais/setup-pipelines.md
+        pipelines/adr/0001-dividir-flows-em-estagios.md: dados/adr/0001-dividir-flows-em-estagios.md
+        pipelines/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md: dados/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md
+        pipelines/adr/index.md: dados/adr/index.md
+        pipelines/como-fazer/abrir-issue.md: gestao/como-fazer/abrir-issue.md
+        pipelines/como-fazer/abrir-pr.md: dados/como-fazer/abrir-pr.md
+        pipelines/como-fazer/atualizar-dependencias.md: dados/como-fazer/atualizar-dependencias.md
+        pipelines/como-fazer/estruturar-um-flow-de-dataset.md: dados/como-fazer/estruturar-um-flow-de-dataset.md
+        pipelines/como-fazer/rodar-flow-localmente.md: dados/como-fazer/rodar-flow-localmente.md
+        pipelines/como-fazer/usar-proxy-ip-brasileiro.md: dados/como-fazer/usar-proxy-ip-brasileiro.md
+        pipelines/explicacao/pipeline-orientado-a-eventos.md: dados/explicacao/pipeline-orientado-a-eventos.md
+        pipelines/explicacao/table-approve.md: dados/explicacao/table-approve.md
+        pipelines/index.md: dados/index.md
+        pipelines/referencia/stage-dispatch.md: dados/referencia/stage-dispatch.md
+        pipelines/referencia/testes-dbt-obrigatorios.md: dados/referencia/testes-dbt-obrigatorios.md
+        processos/como-fazer/planejar-sprint.md: gestao/como-fazer/planejar-sprint.md
+        processos/como-fazer/revisar-pr.md: dados/como-fazer/revisar-pr.md
+        processos/index.md: gestao/index.md
+        processos/referencia/diagnostico-com-evidencia.md: dados/referencia/diagnostico-com-evidencia.md
+        processos/referencia/escala-de-pontuacao.md: gestao/referencia/escala-de-pontuacao.md
+        processos/referencia/respostas-padrao-suporte.md: gestao/referencia/respostas-padrao-suporte.md
 
 exclude_docs: |
   _templates/
@@ -140,84 +148,84 @@ validation:
 nav:
   - Início: index.md
   - Glossário: glossario.md
-  - Tratamento de dados:
-    - tratamento/index.md
+  - Dados:
+    - dados/index.md
     - Tutoriais:
-      - Setup do repositório de pipelines: tratamento/tutoriais/setup-pipelines.md
-      - Manual de estilo: tratamento/tutoriais/manual-de-estilo.md
+      - Setup do repositório de pipelines: dados/tutoriais/setup-pipelines.md
+      - Manual de estilo: dados/tutoriais/manual-de-estilo.md
     - Explicação:
-      - Princípios de tratamento: tratamento/explicacao/principios-de-tratamento.md
-      - Caminho do dado até prod: tratamento/explicacao/caminho-do-dado-ate-prod.md
-      - Manual de estilo: tratamento/explicacao/manual-de-estilo.md
-      - Pipeline orientado a eventos: tratamento/explicacao/pipeline-orientado-a-eventos.md
-      - Table-approve: tratamento/explicacao/table-approve.md
+      - Princípios de tratamento: dados/explicacao/principios-de-tratamento.md
+      - Caminho do dado até prod: dados/explicacao/caminho-do-dado-ate-prod.md
+      - Manual de estilo: dados/explicacao/manual-de-estilo.md
+      - Pipeline orientado a eventos: dados/explicacao/pipeline-orientado-a-eventos.md
+      - Table-approve: dados/explicacao/table-approve.md
+      - Pools e pods de uma execução: dados/explicacao/prefect-pools-e-pods.md
+      - Cálculo do status de atualização: dados/explicacao/calculo-status-atualizacao.md
     - Como fazer:
-      - Estruturar um flow de dataset: tratamento/como-fazer/estruturar-um-flow-de-dataset.md
-      - Rodar um flow localmente: tratamento/como-fazer/rodar-flow-localmente.md
-      - Usar o proxy com IP brasileiro: tratamento/como-fazer/usar-proxy-ip-brasileiro.md
-      - Fazer deploy de um flow: tratamento/como-fazer/fazer-deploy-de-flow.md
-      - Atualizar dependências: tratamento/como-fazer/atualizar-dependencias.md
-      - Revisar um PR: tratamento/como-fazer/revisar-pr.md
-      - Inconsistência no dado: tratamento/como-fazer/tratar-inconsistencia-no-dado.md
-      - Código sem rótulo no dicionário: tratamento/como-fazer/tratar-codigo-sem-rotulo.md
-      - Linhas repetidas da fonte: tratamento/como-fazer/tratar-linhas-repetidas.md
-      - Pedido via LAI: tratamento/como-fazer/abrir-pedido-lai.md
-      - Subir metadados: tratamento/como-fazer/subir-metadados.md
-      - Registrar metadados no backend: tratamento/como-fazer/registrar-metadados.md
+      - Estruturar um flow de dataset: dados/como-fazer/estruturar-um-flow-de-dataset.md
+      - Rodar um flow localmente: dados/como-fazer/rodar-flow-localmente.md
+      - Usar o proxy com IP brasileiro: dados/como-fazer/usar-proxy-ip-brasileiro.md
+      - Fazer deploy de um flow: dados/como-fazer/fazer-deploy-de-flow.md
+      - Atualizar dependências: dados/como-fazer/atualizar-dependencias.md
+      - Ajustar recursos de pod: dados/como-fazer/prefect-ajustar-recursos-de-pod.md
+      - Abrir um PR: dados/como-fazer/abrir-pr.md
+      - Revisar um PR: dados/como-fazer/revisar-pr.md
+      - Inconsistência no dado: dados/como-fazer/tratar-inconsistencia-no-dado.md
+      - Código sem rótulo no dicionário: dados/como-fazer/tratar-codigo-sem-rotulo.md
+      - Linhas repetidas da fonte: dados/como-fazer/tratar-linhas-repetidas.md
+      - Pedido via LAI: dados/como-fazer/abrir-pedido-lai.md
+      - Subir metadados: dados/como-fazer/subir-metadados.md
+      - Registrar metadados no backend: dados/como-fazer/registrar-metadados.md
     - Referência:
-      - Práticas de tratamento: tratamento/referencia/praticas-de-tratamento.md
-      - Testes dbt obrigatórios: tratamento/referencia/testes-dbt-obrigatorios.md
-      - Regras de metadados: tratamento/referencia/regras-metadados.md
-      - stage_dispatch.py: tratamento/referencia/stage-dispatch.md
-      - Diagnóstico com evidência: tratamento/referencia/diagnostico-com-evidencia.md
+      - Práticas de tratamento: dados/referencia/praticas-de-tratamento.md
+      - Testes dbt obrigatórios: dados/referencia/testes-dbt-obrigatorios.md
+      - Regras de metadados: dados/referencia/regras-metadados.md
+      - stage_dispatch.py: dados/referencia/stage-dispatch.md
+      - Diagnóstico com evidência: dados/referencia/diagnostico-com-evidencia.md
+      - Recursos dos pods: dados/referencia/prefect-recursos-pods.md
+      - Gestão de Schedules: dados/referencia/prefect-gestao-de-schedules.md
     - ADRs:
-      - tratamento/adr/index.md
-      - "ADR-0001 — Flows em estágios": tratamento/adr/0001-dividir-flows-em-estagios.md
-      - "ADR-0002 — Sem DROP de regras de acesso no pre_hook": tratamento/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md
-      - "ADR-0003 — Manter tabelas de arquitetura no Drive": tratamento/adr/0003-manter-tabelas-arquitetura-no-drive.md
-  - Infraestrutura:
-    - infraestrutura/index.md
+      - dados/adr/index.md
+      - "ADR-0001 — Flows em estágios": dados/adr/0001-dividir-flows-em-estagios.md
+      - "ADR-0002 — Sem DROP de regras de acesso no pre_hook": dados/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md
+      - "ADR-0003 — Manter tabelas de arquitetura no Drive": dados/adr/0003-manter-tabelas-arquitetura-no-drive.md
+  - Plataforma:
+    - plataforma/index.md
     - Explicação:
-      - Arquitetura do Prefect 3: infraestrutura/explicacao/prefect-arquitetura.md
-      - Workers do Prefect 3: infraestrutura/explicacao/prefect-workers.md
-      - Pools e pods de uma execução: infraestrutura/explicacao/prefect-pools-e-pods.md
-      - VM proxy com IP brasileiro: infraestrutura/explicacao/vm-proxy-ip-brasileiro.md
+      - Arquitetura do Prefect 3: plataforma/explicacao/prefect-arquitetura.md
+      - Workers do Prefect 3: plataforma/explicacao/prefect-workers.md
+      - VM proxy com IP brasileiro: plataforma/explicacao/vm-proxy-ip-brasileiro.md
     - Como fazer:
-      - Instalar o servidor Prefect 3: infraestrutura/como-fazer/prefect-instalar-servidor.md
-      - Configurar os workers: infraestrutura/como-fazer/prefect-configurar-workers.md
-      - Ajustar recursos de pod: infraestrutura/como-fazer/prefect-ajustar-recursos-de-pod.md
-      - Configurar automação Flow Failed Webhook: infraestrutura/como-fazer/prefect-flow-failed-webhook.md
+      - Instalar o servidor Prefect 3: plataforma/como-fazer/prefect-instalar-servidor.md
+      - Configurar os workers: plataforma/como-fazer/prefect-configurar-workers.md
+      - Configurar automação Flow Failed Webhook: plataforma/como-fazer/prefect-flow-failed-webhook.md
     - Referência:
-      - Recursos dos pods: infraestrutura/referencia/prefect-recursos-pods.md
-      - Gestão de Schedules: infraestrutura/referencia/prefect-gestao-de-schedules.md
-      - Service accounts: infraestrutura/referencia/prefect-service-accounts.md
-      - Comandos kubectl: infraestrutura/referencia/kubernetes-comandos.md
-      - Helm: infraestrutura/referencia/kubernetes-helm.md
-      - Auditoria de consultas no BigQuery: infraestrutura/referencia/bigquery-auditoria-de-consultas.md
+      - Service accounts: plataforma/referencia/prefect-service-accounts.md
+      - Comandos kubectl: plataforma/referencia/kubernetes-comandos.md
+      - Helm: plataforma/referencia/kubernetes-helm.md
+      - Auditoria de consultas no BigQuery: plataforma/referencia/bigquery-auditoria-de-consultas.md
     - Runbooks:
-      - Gestão de Schedules: infraestrutura/runbooks/prefect-gestao-de-schedules.md
+      - Gestão de Schedules: plataforma/runbooks/prefect-gestao-de-schedules.md
     - ADRs:
-      - infraestrutura/adr/index.md
-      - "ADR-0001 — DBT RPC → CLI": infraestrutura/adr/0001-migracao-dbt-rpc-para-cli.md
-      - "ADR-0002 — Pipeline integrada com dev": infraestrutura/adr/0002-pipeline-integrada-com-ambiente-dev.md
-      - "ADR-0003 — Manter staging no processo": infraestrutura/adr/0003-manter-staging-no-processo-de-dados.md
-      - "ADR-0004 — Migração Prefect 0 → 3": infraestrutura/adr/0004-migracao-prefect-0-para-3.md
-      - "ADR-0005 — VM proxy com IP brasileiro": infraestrutura/adr/0005-vm-proxy-ip-brasileiro.md
-  - Governança:
-    - governanca/index.md
+      - plataforma/adr/index.md
+      - "ADR-0001 — DBT RPC → CLI": plataforma/adr/0001-migracao-dbt-rpc-para-cli.md
+      - "ADR-0002 — Pipeline integrada com dev": plataforma/adr/0002-pipeline-integrada-com-ambiente-dev.md
+      - "ADR-0003 — Manter staging no processo": plataforma/adr/0003-manter-staging-no-processo-de-dados.md
+      - "ADR-0004 — Migração Prefect 0 → 3": plataforma/adr/0004-migracao-prefect-0-para-3.md
+      - "ADR-0005 — VM proxy com IP brasileiro": plataforma/adr/0005-vm-proxy-ip-brasileiro.md
+  - Gestão:
+    - gestao/index.md
     - Explicação:
-      - Dashboard Central da Equipe Dados: governanca/explicacao/dashboard-central-equipe-dados.md
-      - Cálculo do status de atualização: governanca/explicacao/calculo-status-atualizacao.md
+      - Dashboard Central da Equipe Dados: gestao/explicacao/dashboard-central-equipe-dados.md
     - Como fazer:
-      - Abrir uma issue: governanca/como-fazer/abrir-issue.md
-      - Abrir um PR: governanca/como-fazer/abrir-pr.md
-      - Planejar uma sprint: governanca/como-fazer/planejar-sprint.md
+      - Abrir uma issue: gestao/como-fazer/abrir-issue.md
+      - Planejar uma sprint: gestao/como-fazer/planejar-sprint.md
     - Referência:
-      - Escala de pontuação: governanca/referencia/escala-de-pontuacao.md
-      - Respostas-padrão de suporte: governanca/referencia/respostas-padrao-suporte.md
+      - Escala de pontuação: gestao/referencia/escala-de-pontuacao.md
+      - Respostas-padrão de suporte: gestao/referencia/respostas-padrao-suporte.md
       - Métricas:
-        - governanca/referencia/metricas/index.md
-        - Panorama de Dados: governanca/referencia/metricas/panorama-de-dados.md
-        - Atualização: governanca/referencia/metricas/atualizacao.md
-        - Prefect: governanca/referencia/metricas/prefect.md
-        - Custos: governanca/referencia/metricas/custos.md
+        - gestao/referencia/metricas/index.md
+        - Panorama de Dados: gestao/referencia/metricas/panorama-de-dados.md
+        - Atualização: gestao/referencia/metricas/atualizacao.md
+        - Prefect: gestao/referencia/metricas/prefect.md
+        - Custos: gestao/referencia/metricas/custos.md

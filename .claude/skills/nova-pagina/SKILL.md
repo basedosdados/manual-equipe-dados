@@ -24,7 +24,7 @@ podem ter mudado.
 ### 1. Domínio
 
 Identifique (perguntando ou inferindo do pedido) em qual domínio a página entra:
-`tratamento`, `infraestrutura` ou `governanca` (a tabela do `README.md` diz que pergunta
+`dados`, `plataforma` ou `gestao` (a tabela do `README.md` diz que pergunta
 cada um responde). Domínios **não têm subdomínios**: dentro deles só existem pastas de
 modo. Verifique a árvore real em `docs/` antes de assumir.
 
@@ -64,8 +64,8 @@ e os títulos são carga estrutural do padrão.
 ### 5. Onde colocar o arquivo
 
 - Sempre em `docs/<dominio>/<modo>/`. Crie a pasta do modo se o domínio ainda não a tiver.
-- Não crie subpasta de assunto (ex.: `infraestrutura/prefect/`). A única exceção existente
-  é `governanca/referencia/metricas/`, uma página por métrica.
+- Não crie subpasta de assunto (ex.: `plataforma/prefect/`). A única exceção existente
+  é `gestao/referencia/metricas/`, uma página por métrica.
 
 ### 6. Nome do arquivo
 
@@ -86,8 +86,8 @@ Todo arquivo começa com `---` contendo ao menos `tipo:` e `titulo:`. Por modo:
 - **como-fazer / referência / explicação**: `tipo`, `titulo`.
 - **ADR**: adicione `status:` (`proposto` | `aceito` | `substituído` | `descontinuado`)
   e `data:` no formato `AAAA-MM-DD` (use a data de hoje). O `titulo` segue
-  `ADR-NNNN — <decisão>`. **ADR de `tratamento` sobre o repositório `pipelines` também
-  leva `pr:`** — veja `docs/tratamento/adr/0001-*.md` para o formato.
+  `ADR-NNNN — <decisão>`. **ADR de `dados` sobre o repositório `pipelines` também
+  leva `pr:`** — veja `docs/dados/adr/0001-*.md` para o formato.
 - **runbook**: adicione `trigger:` (o sintoma/evento que dispara o runbook).
 
 ### 8. Conteúdo
@@ -108,10 +108,10 @@ Edite o `index.md` da pasta/domínio de destino (mostre o diff). Dois formatos:
 - **index de domínio**: adicione um bullet sob o cabeçalho do modo correto
   (`## Tutoriais`, `## Explicação`, `## Como fazer`, `## Referência`, `## Runbooks`,
   `## Decisões`), no formato `- [Título](caminho-relativo.md) — descrição curta`. Veja
-  `docs/infraestrutura/index.md` como modelo. Crie o cabeçalho do modo se
+  `docs/plataforma/index.md` como modelo. Crie o cabeçalho do modo se
   ainda não existir.
 - **index de ADR**: acrescente uma linha na tabela `| Nº | Título | Status | Data |`.
-  Veja `docs/infraestrutura/adr/index.md` como modelo.
+  Veja `docs/plataforma/adr/index.md` como modelo.
 
 ### 10. Atualizar o `nav:` do `mkdocs.yml`
 
