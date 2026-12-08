@@ -112,7 +112,6 @@ Pelo mesmo motivo, o `not_null` de `mes` usa `__most_recent_year__`, e não
 **Coluna central** é a medida de que quem usa a tabela precisa para tirar informação dela. Por
 exemplo:
 
-- `ideb` em `br_inep_ideb`;
 - `sigla_partido` em `br_tse_filiacao_partidaria.microdados`;
 - `valor_item` em `br_tse_eleicoes.bens_candidato`.
 

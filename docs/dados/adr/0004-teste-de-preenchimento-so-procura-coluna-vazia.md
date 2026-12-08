@@ -24,7 +24,7 @@ detectar erros e atrapalhava a manutenção das pipelines.
 Vamos separar o preenchimento em dois testes, cada um com uma função:
 
 - **`not_null`** nas colunas da chave única, nas colunas de partição e nas colunas centrais da tabela, as medidas de que quem
-  usa a tabela precisa para tirar informação dela (por exemplo, `ideb` em `br_inep_ideb`): a coluna
+  usa a tabela precisa para tirar informação dela (por exemplo, `sigla_partido` em `br_tse_filiacao_partidaria.microdados`): a coluna
   precisa estar 100% preenchida.
 - **`not_null_proportion_multiple_columns`** em todas as outras colunas, só para garantir que
   nenhuma coluna está inteira vazia. Por isso, o `at_least` pode ser bem baixo, sem medição nem
