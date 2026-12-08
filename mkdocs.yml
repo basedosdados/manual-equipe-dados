@@ -179,6 +179,7 @@ nav:
     - Referência:
       - Práticas de tratamento: dados/referencia/praticas-de-tratamento.md
       - Testes dbt obrigatórios: dados/referencia/testes-dbt-obrigatorios.md
+      - README do conjunto: dados/referencia/readme-do-conjunto.md
       - Regras de metadados: dados/referencia/regras-metadados.md
       - stage_dispatch.py: dados/referencia/stage-dispatch.md
       - Diagnóstico com evidência: dados/referencia/diagnostico-com-evidencia.md

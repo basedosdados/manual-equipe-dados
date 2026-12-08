@@ -136,6 +136,10 @@ BigQuery.
 
 ### 8. Revisar o README do conjunto
 
+Confira contra [README do conjunto](../referencia/readme-do-conjunto.md).
+
+- [ ] Está em `models/<conjunto>/README.md` e segue as seções do template. Em PR que cria um
+  conjunto ou muda o tratamento, o README é obrigatório.
 - [ ] Registra as decisões de tratamento, as exceções aos quatro tipos e as medições que
   justificam limiares de teste.
 - [ ] Cita o documento oficial de todo código novo no dicionário e quando ele aparece nos dados.
