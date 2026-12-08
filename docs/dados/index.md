@@ -17,6 +17,7 @@ atualiza.
 - [Manual de estilo](explicacao/manual-de-estilo.md) — o que é, o que cobre e qual seu papel na infraestrutura da BD.
 - [Pipeline orientado a eventos](explicacao/pipeline-orientado-a-eventos.md) — por que um flow de dataset é dividido em estágios encadeados e como eles se conectam.
 - [Table-approve](explicacao/table-approve.md) — como as tabelas alteradas em um PR são materializadas em prod.
+- [Checagem de schema no upload para o GCS](explicacao/checagem-de-schema-no-upload.md) — por que o `upload_to_gcs` compara o arquivo com a staging e por que as regras são as que são.
 - [Pools e pods de uma execução](explicacao/prefect-pools-e-pods.md) — em que pool cada etapa roda, quantos pods sobem, com que recursos e credenciais.
 - [Cálculo do status de atualização](explicacao/calculo-status-atualizacao.md) — lógica do `status_atencao` (Atualizada / Em observação / Desatualizado).
 
@@ -43,6 +44,7 @@ atualiza.
 - [Testes dbt obrigatórios](referencia/testes-dbt-obrigatorios.md) — o conjunto mínimo de testes de toda tabela e o princípio de tratamento que cada um protege.
 - [Regras de negócio do preenchimento de metadados](referencia/regras-metadados.md) — restrições que uma base deve satisfazer antes de publicar.
 - [`stage_dispatch.py`](referencia/stage-dispatch.md) — tipos e funções usados para encadear os estágios.
+- [`schema_check.py`](referencia/schema-check.md) — regras de classificação, módulo, fluxo na task e alertas da checagem de schema.
 - [Diagnóstico com evidência](referencia/diagnostico-com-evidencia.md) — o que conferir na fonte, no Prefect e no BigQuery antes de afirmar algo sobre os dados.
 - [Tabelas de arquitetura — Google Drive](https://drive.google.com/drive/u/1/folders/1OYYGPFPW6WuXNInxzitrX2iQuw2L_8xk) — pasta canônica onde vivem as planilhas de arquitetura das tabelas (ver [ADR-0003](adr/0003-manter-tabelas-arquitetura-no-drive.md) para o porquê).
 - [Recursos dos pods](referencia/prefect-recursos-pods.md) — limites de CPU e memória do pool e por flow.
@@ -50,4 +52,4 @@ atualiza.
 
 ## Decisões
 
-- [ADRs de tratamento de dados](adr/index.md) — arquitetura dos flows, convenções dos modelos dbt, metadados e deprecações.
+- [ADRs de tratamento de dados](adr/index.md) — arquitetura dos flows, convenções dos modelos dbt, metadados, checagem de schema do upload (0004 a 0012) e deprecações.
