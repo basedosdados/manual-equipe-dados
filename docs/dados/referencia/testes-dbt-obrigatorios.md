@@ -101,6 +101,13 @@ Dois testes conferem o preenchimento, cada um com uma função (o porquê está 
 | `not_null` | Colunas da chave única e colunas centrais da tabela | Que a coluna está 100% preenchida |
 | `not_null_proportion_multiple_columns` | Todas as outras | Apenas que nenhuma coluna está inteira vazia |
 
+A chave precisa do `not_null` porque o `unique_combination_of_columns` agrupa os nulos juntos:
+uma chave com nulo passa no teste de unicidade. Na coluna de partição, o `not_null` fica **sem
+`where`**: o placeholder vira `ano = <ano mais recente>`, que já exclui as linhas com `ano` nulo, e
+o teste com ele nunca falharia. Sem o `where`, a consulta `ano is null` lê só a partição de nulos.
+Pelo mesmo motivo, o `not_null` de `mes` usa `__most_recent_year__`, e não
+`__most_recent_year_month__`.
+
 **Coluna central** é a medida de que quem usa a tabela precisa para tirar informação dela. Por
 exemplo:
 
@@ -119,13 +126,22 @@ por quê.
   diretório que não casou.
 - **Por isso o `at_least` pode ser bem baixo.** O padrão do teste, `0.05`, serve. Se uma coluna tem
   menos que isso de valores preenchidos na partição testada, baixe o `at_least` até ela passar: a
-  mensagem de falha do teste mostra o valor máximo que faz a coluna passar. O valor não precisa de
-  medição nem de justificativa no README, porque não mede qualidade.
+  mensagem de falha do teste mostra a proporção preenchida da coluna, e o `at_least` precisa ficar
+  abaixo dela. O valor não precisa de medição nem de justificativa no README, porque não mede
+  qualidade.
+- **O `at_least` é sempre maior que `0`.** Com `at_least: 0`, nenhuma coluna falha, nem a que está
+  inteira vazia: o teste fica desligado.
 - **Todas as colunas entram no teste**: uma coluna inteira nula não faz sentido numa tabela. As
   colunas que têm `not_null` vão para o `ignore_values`, para não repetir a checagem.
 - **Por enquanto, a coluna 100% nula na partição testada vai para o `ignore_values`**, com o motivo
   no README. Por exemplo, uma coluna que a fonte só preencheu até 2015 fica vazia no ano mais
-  recente. Ela volta ao teste quando ele aceitar uma cobertura temporal (abaixo).
+  recente, e uma coluna que a fonte só preenche depois de consolidar o dado fica vazia em todo
+  período novo. Ela volta ao teste quando ele aceitar uma cobertura temporal (abaixo).
+- **Quando um teste de preenchimento falha**, siga
+  [Como tratar uma inconsistência no dado](../como-fazer/tratar-inconsistencia-no-dado.md). Se a
+  coluna esvaziou ou a coluna central passou a vir nula na fonte, ajuste o `schema.yml` como acima e
+  registre no README. Uma falha de teste em produção pausa o flow automaticamente; depois do ajuste,
+  reative-o como em [gestão de schedules do Prefect](prefect-gestao-de-schedules.md).
 
 ### Revisão do `not_null_proportion_multiple_columns`
 
@@ -205,14 +221,12 @@ models:
     columns:
       - name: ano
         tests:
-          - not_null:
-              config:
-                where: __most_recent_year_month__
+          - not_null  # coluna de partição: sem where
       - name: mes
         tests:
           - not_null:
               config:
-                where: __most_recent_year_month__
+                where: __most_recent_year__
       - name: id_municipio
         tests:
           - not_null:
