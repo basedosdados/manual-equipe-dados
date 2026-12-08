@@ -23,7 +23,7 @@ detectar erros e atrapalhava a manutenção das pipelines.
 
 Vamos separar o preenchimento em dois testes, cada um com uma função:
 
-- **`not_null`** nas colunas da chave única e nas colunas centrais da tabela, as medidas de que quem
+- **`not_null`** nas colunas da chave única, nas colunas de partição e nas colunas centrais da tabela, as medidas de que quem
   usa a tabela precisa para tirar informação dela (por exemplo, `ideb` em `br_inep_ideb`): a coluna
   precisa estar 100% preenchida.
 - **`not_null_proportion_multiple_columns`** em todas as outras colunas, só para garantir que
@@ -38,7 +38,7 @@ o `ignore_values`, com o motivo no README.
 ### Positivas
 - O teste deixa de falhar quando a proporção de nulos de uma coluna muda com a fonte.
 - Ninguém precisa medir e manter um limiar por tabela.
-- A chave e o dado central passam a ter garantia de 100% de preenchimento, o que o limiar único de
+- A chave, a partição e o dado central passam a ter garantia de 100% de preenchimento, o que o limiar único de
   `0.99` não dava.
 
 ### Negativas

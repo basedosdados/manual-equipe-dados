@@ -112,7 +112,7 @@ Confira o `schema.yml` contra os [testes dbt obrigatórios](../referencia/testes
   valor, descrição ou texto livre.
 - [ ] Os testes obrigatórios estão lá, sem a mesma checagem repetida na mesma coluna.
 - [ ] Em tabela grande, todo teste usa um placeholder de partição, nunca um `where` escrito à mão.
-- [ ] As colunas da chave única e as colunas centrais da tabela têm `not_null` e estão no
+- [ ] As colunas da chave única, as colunas de partição e as colunas centrais da tabela têm `not_null` e estão no
   `ignore_values` do `not_null_proportion_multiple_columns`. Todas as outras colunas estão nesse
   teste, com `at_least` baixo; só ficam de fora as que estão 100% nulas na partição testada, com o
   motivo no README

@@ -48,7 +48,7 @@ Regras para todos os testes:
 | Teste | Aplica em | Parâmetros principais | Princípio que protege |
 |---|---|---|---|
 | `dbt_utils.unique_combination_of_columns` | Toda tabela, com a chave única que representa a linha ([exceções](#excecoes-a-chave-unica)) | `combination_of_columns` | Nenhuma linha da fonte se perde (duplicata criada pelo tratamento é bug); [entender antes de testar](#colunas-da-chave-unica) |
-| `not_null` | Colunas da chave única e colunas centrais da tabela ([preenchimento das colunas](#preenchimento-das-colunas)) | — | Correção de tipo e formato: a chave e o dado central chegam 100% preenchidos |
+| `not_null` | Colunas da chave única, colunas de partição e colunas centrais da tabela ([preenchimento das colunas](#preenchimento-das-colunas)) | — | Correção de tipo e formato: a chave, a partição e o dado central chegam 100% preenchidos |
 | `not_null_proportion_multiple_columns` | Toda tabela, com todas as colunas que não têm `not_null` ([preenchimento das colunas](#preenchimento-das-colunas)) | `at_least` baixo (o padrão do teste, `0.05`, serve); `ignore_values`: as colunas que têm `not_null` e, por enquanto, as colunas 100% nulas na partição testada, com o motivo no README | Correção de tipo e formato: nenhuma coluna chega inteira vazia por um `safe_cast` que falhou em todas as linhas, uma coluna que mudou de nome ou saiu da fonte, ou um cruzamento com diretório que não casou |
 | `relationships` ou `custom_relationships` | Toda coluna padronizada para cruzar bases (`id_municipio`, `sigla_uf`, `cnae`, `cbo`…) contra o diretório | `to`, `field`, `ignore_values`, `proportion_allowed_failures` (padrão `0`) | Padronização para cruzar bases |
 | `custom_dictionary_coverage` | Toda tabela com colunas descritas no `dicionario` do conjunto | `dictionary_model`, `columns_covered_by_dictionary` | Padronização para cruzar bases: o dicionário cobre todas as chaves da tabela |
@@ -98,11 +98,12 @@ Dois testes conferem o preenchimento, cada um com uma função (o porquê está 
 
 | Teste | Em quais colunas | O que verifica |
 |---|---|---|
-| `not_null` | Colunas da chave única e colunas centrais da tabela | Que a coluna está 100% preenchida |
+| `not_null` | Colunas da chave única, colunas de partição e colunas centrais da tabela | Que a coluna está 100% preenchida |
 | `not_null_proportion_multiple_columns` | Todas as outras | Apenas que nenhuma coluna está inteira vazia |
 
 A chave precisa do `not_null` porque o `unique_combination_of_columns` agrupa os nulos juntos:
-uma chave com nulo passa no teste de unicidade. Na coluna de partição, o `not_null` fica **sem
+uma chave com nulo passa no teste de unicidade. A coluna de partição também tem `not_null`, mesmo
+quando não faz parte da chave: uma linha com partição nula fica fora de todo teste com `where`. Na coluna de partição, o `not_null` fica **sem
 `where`**: o placeholder vira `ano = <ano mais recente>`, que já exclui as linhas com `ano` nulo, e
 o teste com ele nunca falharia. Sem o `where`, a consulta `ano is null` lê só a partição de nulos.
 Pelo mesmo motivo, o `not_null` de `mes` usa `__most_recent_year__`, e não
@@ -126,8 +127,7 @@ por quê.
   diretório que não casou.
 - **Por isso o `at_least` pode ser bem baixo.** O padrão do teste, `0.05`, serve. Se uma coluna tem
   menos que isso de valores preenchidos na partição testada, baixe o `at_least` até ela passar: a
-  mensagem de falha do teste mostra a proporção preenchida da coluna, e o `at_least` precisa ficar
-  abaixo dela. O valor não precisa de medição nem de justificativa no README, porque não mede
+  mensagem de falha do teste sugere o maior valor que faz a coluna passar, arredondado para baixo. O valor não precisa de medição nem de justificativa no README, porque não mede
   qualidade.
 - **O `at_least` é sempre maior que `0`.** Com `at_least: 0`, nenhuma coluna falha, nem a que está
   inteira vazia: o teste fica desligado.
@@ -250,7 +250,8 @@ models:
 ```
 
 As colunas da chave (`ano`, `mes`, `id_municipio`, `id_estabelecimento`) e a coluna central
-(`valor`) têm `not_null` e, por isso, estão no `ignore_values`. As demais estão todas no
+(`valor`) têm `not_null` e, por isso, estão no `ignore_values`. Aqui as colunas de partição
+(`ano`, `mes`) já fazem parte da chave. As demais estão todas no
 `not_null_proportion_multiple_columns`.
 
 O exemplo é de uma tabela grande (particionada ou com mais de 5 GB). Numa tabela menor, os blocos
