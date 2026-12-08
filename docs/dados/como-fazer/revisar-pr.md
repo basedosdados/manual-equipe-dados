@@ -55,6 +55,13 @@ Confira contra [como estruturar um flow de dataset](estruturar-um-flow-de-datase
   flow os `if` de checagens que precisam aparecer como etapa da execução.
 - [ ] O `check_update` devolve a data de referência real da fonte. Se a fonte não publica data, a
   data de referência é o dia da coleta no fuso de São Paulo.
+- [ ] O `check_update` compara datas da mesma natureza: cobertura com cobertura ou atualização com
+  atualização. Uma competência ou a maior data do dado (pasta `YYYYMM`, ano mais recente no FTP) é
+  comparada com a cobertura, que é o padrão (`compare_against="coverage"`). Uma data de
+  publicação do arquivo (`Last-Modified`, `last_modified` de um recurso CKAN) é comparada com a
+  última atualização da tabela (`compare_against="table_update"`). Comparar a data do arquivo com
+  a cobertura parece funcionar enquanto a fonte regera o arquivo, mas, se ela parar, a pipeline
+  recarrega o mesmo dado para sempre e nunca registra "sem novidade".
 - [ ] A frequência do `Cron` combina com a frequência da fonte.
 
 ### 4. Revisar a extração em Python
@@ -131,6 +138,9 @@ BigQuery.
   da série.
 - [ ] Nenhuma coluna ficou inteira ou quase inteira nula por erro de leitura ou de cruzamento com
   diretório.
+- [ ] No log do `check_update` em dev, a linha `Comparando fonte em <data> contra <alvo> em <data>`
+  traz as datas esperadas dos dois lados, e o resultado bate com o estado da fonte: carrega quando
+  há dado novo, encerra com "Não há novas atualizações" quando não há.
 - [ ] Dados de execuções de teste não vão para prod. Se o PR tem `table-approve`, a staging de dev
   só tem as cargas que devem ser publicadas.
 
@@ -179,6 +189,9 @@ merge, confira:
   está no dicionário. Inclua o código com a proveniência, em vez de afrouxar o teste. Se o
   significado não está em nenhuma fonte, siga
   [Como tratar um código sem rótulo no dicionário](tratar-codigo-sem-rotulo.md).
+- **O flow carrega toda semana mesmo sem dado novo** — o `check_update` compara a data de
+  publicação do arquivo com a cobertura. Como a data do arquivo fica sempre à frente da maior data
+  do dado, a comparação sempre acusa novidade. Use `compare_against="table_update"`.
 - **Coletas de teste aparecem em prod** — a staging de dev tinha cargas de teste quando o PR com
   `table-approve` foi mergeado. Apague essas pastas da staging de dev antes do merge.
 
