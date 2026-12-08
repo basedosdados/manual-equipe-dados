@@ -21,7 +21,7 @@ conteúdo.
 **Fonte da verdade — releia no momento do uso (podem ter mudado):**
 
 - `CONTRIBUTING.md` — decisão de modo, naming, frontmatter, fluxo.
-- `README.md` — subpasta vs. arquivo plano; "domínio primeiro, modo depois".
+- `README.md` — os três domínios, a árvore `<dominio>/<modo>/`; "domínio primeiro, modo depois".
 - `docs/_templates/{adr,como-fazer,explicacao,referencia,runbook}.md` — esqueletos
   (as seções esperadas por modo).
 
@@ -29,7 +29,7 @@ conteúdo.
 
 Identifique **o que validar**:
 
-- Um caminho explícito (ex.: `docs/infraestrutura/prefect/referencia/recursos-pods.md`).
+- Um caminho explícito (ex.: `docs/dados/referencia/prefect-recursos-pods.md`).
 - Ou, se nada for dito, as páginas `.md` **alteradas/adicionadas** no diff atual
   (`git status --short` / `git diff --name-only`), ignorando `docs/index.md` e
   `docs/_templates/`.
@@ -45,9 +45,10 @@ trecho exato e **o que o padrão exige** — sem sugerir mudança de conteúdo.
 ### 1. Modo e localização
 
 - Determine o modo da página pelo `tipo:` do frontmatter e pela pasta em que está.
-- Confirme que a pasta corresponde ao modo, conforme a árvore real do domínio:
-  `explicacao/`, `como-fazer/`, `referencia/`, `runbooks/`, `adr/`, ou arquivo plano
-  com prefixo (`como-X.md`, `referencia-X.md`…) em domínios que seguem esse estilo.
+- Confirme que o arquivo está em `docs/<dominio>/<modo>/`, com domínio `dados`,
+  `plataforma` ou `gestao` e modo `tutoriais`, `explicacao`, `como-fazer`,
+  `referencia`, `runbooks` ou `adr`. Subpasta de assunto é falha (exceção existente:
+  `gestao/referencia/metricas/`).
 - Confirme que o `tipo:` do frontmatter **bate** com a pasta/prefixo (ex.: um arquivo
   em `referencia/` deve ter `tipo: referencia`).
 
@@ -55,10 +56,10 @@ trecho exato e **o que o padrão exige** — sem sugerir mudança de conteúdo.
 
 Valide o nome do arquivo contra o `CONTRIBUTING.md`:
 
-- como-fazer → `como-X.md` (verbo no infinitivo) **ou** dentro de `como-fazer/`.
-- referência → `referencia-X.md` **ou** dentro de `referencia/`.
-- explicação → `explicacao-X.md` **ou** dentro de `explicacao/`.
-- runbook → `runbook-X.md` **ou** dentro de `runbooks/`.
+- O nome não repete o modo (sem prefixo `como-`, `referencia-`, `explicacao-`, `runbook-`).
+- como-fazer → começa com verbo no infinitivo (`tratar-linhas-repetidas.md`).
+- Se as páginas vizinhas do mesmo assunto usam prefixo (`prefect-`, `kubernetes-`,
+  `bigquery-`), a nova também usa.
 - ADR → `NNNN-titulo-curto.md` com **4 dígitos** e numeração **sequencial sem buraco**
   dentro da pasta `adr/` do domínio (liste os `NNNN-*.md` existentes e confira que o
   novo é o próximo número).
@@ -72,7 +73,7 @@ Valide o nome do arquivo contra o `CONTRIBUTING.md`:
 - Campos extras obrigatórios por modo:
   - **ADR**: `status:` (`proposto` | `aceito` | `substituído` | `descontinuado`) e
     `data:` em `AAAA-MM-DD`; `titulo` no formato `ADR-NNNN — <decisão>`.
-    ADR do domínio **`pipelines`** também exige `pr:` (confira ADRs de pipelines).
+    ADR de **`dados`** sobre o repositório `pipelines` também leva `pr:` (confira `docs/dados/adr/0001-*.md`).
   - **runbook**: `trigger:`.
 - Valide **presença e formato** dos campos, não o mérito do valor (não julgue se o
   título é "bom", só se existe e segue o formato).
@@ -84,7 +85,7 @@ Valide o nome do arquivo contra o `CONTRIBUTING.md`:
   Sinalize seções do template ausentes ou fora de ordem. (Não valide o que está escrito
   dentro delas.)
 - Confirme que a linha `> **Use este template quando**: …` foi **removida**.
-- Modos sem template fixo (tutorial em `onboarding/`) pulam esta checagem (⚠️ n/a).
+- Modos sem template fixo (tutorial, em `<dominio>/tutoriais/`) pulam esta checagem (⚠️ n/a).
 
 ### 5. Seção `## Ver também`
 
