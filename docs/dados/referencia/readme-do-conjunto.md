@@ -9,7 +9,7 @@ titulo: README do conjunto
 | Campo | Valor |
 |---|---|
 | O que é | O padrão do README que todo conjunto tem no repositório `basedosdados/pipelines`: onde fica, quais seções tem e o que vai em cada uma |
-| Fonte | Template em [`docs/templates/README_conjunto.md`](https://github.com/basedosdados/pipelines/blob/main/docs/templates/README_conjunto.md), no repositório `basedosdados/pipelines` |
+| Fonte | Template em [`.claude/templates/README_conjunto.md`](https://github.com/basedosdados/pipelines/blob/main/.claude/templates/README_conjunto.md), no repositório `basedosdados/pipelines` |
 | Atualização | Quando uma seção nova for aprovada pela equipe |
 | Dono | Equipe dados |
 
@@ -61,7 +61,7 @@ O template traz, em comentários, o que responder em cada seção e exemplos de 
 Para começar um README novo, copie o template:
 
 ```bash
-cp docs/templates/README_conjunto.md models/<dataset_id>/README.md
+cp .claude/templates/README_conjunto.md models/<dataset_id>/README.md
 ```
 
 ## Ver também
