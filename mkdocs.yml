@@ -189,6 +189,7 @@ nav:
       - "ADR-0001 — Flows em estágios": dados/adr/0001-dividir-flows-em-estagios.md
       - "ADR-0002 — Sem DROP de regras de acesso no pre_hook": dados/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook.md
       - "ADR-0003 — Manter tabelas de arquitetura no Drive": dados/adr/0003-manter-tabelas-arquitetura-no-drive.md
+      - "ADR-0004 — Teste de preenchimento só procura coluna vazia": dados/adr/0004-teste-de-preenchimento-so-procura-coluna-vazia.md
   - Plataforma:
     - plataforma/index.md
     - Explicação:

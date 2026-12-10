@@ -112,13 +112,14 @@ Confira o `schema.yml` contra os [testes dbt obrigatórios](../referencia/testes
   valor, descrição ou texto livre.
 - [ ] Os testes obrigatórios estão lá, sem a mesma checagem repetida na mesma coluna.
 - [ ] Em tabela grande, todo teste usa um placeholder de partição, nunca um `where` escrito à mão.
-- [ ] `at_least` é `0.99` e as colunas de chave não estão no `ignore_values`. Qualquer limiar mais
-  tolerante tem a medição e o motivo no README, e um limiar abaixo de `0.90` é um caso excepcional com o motivo documentado. Coluna pouco
-  preenchida por natureza vai para o `ignore_values`, com o motivo no README, em vez de baixar o
-  limiar.
+- [ ] As colunas da chave única, as colunas de partição e as colunas centrais da tabela têm `not_null` e estão no
+  `ignore_values` do `not_null_proportion_multiple_columns`. Todas as outras colunas estão nesse
+  teste, com `at_least` baixo; só ficam de fora as que estão 100% nulas na partição testada, com o
+  motivo no README
+  ([preenchimento das colunas](../referencia/testes-dbt-obrigatorios.md#preenchimento-das-colunas)).
 - [ ] Nenhum teste está em `warn` (`severity: warn`, `warn_if`). Todo teste usa a severidade
   padrão, `error`.
-- [ ] Toda exceção nos testes (`ignore_values`, tolerâncias) está documentada e
+- [ ] Toda exceção nos testes (coluna 100% nula no `ignore_values`, tolerâncias) está documentada e
   justificada no README. Para cada uma, avalie se é um problema que podemos resolver no
   tratamento ou se é inerente à fonte e deve passar.
 
