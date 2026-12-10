@@ -1763,6 +1763,8 @@
       
         
       
+        
+      
     
     
     
@@ -1904,6 +1906,41 @@
     
   </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0004-teste-de-preenchimento-so-procura-coluna-vazia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004 — Teste de preenchimento só procura coluna vazia
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--aceito"></span>
+  
+
   
 
       </a>
@@ -3762,13 +3799,14 @@ apontando o item.</p>
   valor, descrição ou texto livre.</li>
 <li>[ ] Os testes obrigatórios estão lá, sem a mesma checagem repetida na mesma coluna.</li>
 <li>[ ] Em tabela grande, todo teste usa um placeholder de partição, nunca um <code>where</code> escrito à mão.</li>
-<li>[ ] <code>at_least</code> é <code>0.99</code> e as colunas de chave não estão no <code>ignore_values</code>. Qualquer limiar mais
-  tolerante tem a medição e o motivo no README, e um limiar abaixo de <code>0.90</code> é um caso excepcional com o motivo documentado. Coluna pouco
-  preenchida por natureza vai para o <code>ignore_values</code>, com o motivo no README, em vez de baixar o
-  limiar.</li>
+<li>[ ] As colunas da chave única, as colunas de partição e as colunas centrais da tabela têm <code>not_null</code> e estão no
+  <code>ignore_values</code> do <code>not_null_proportion_multiple_columns</code>. Todas as outras colunas estão nesse
+  teste, com <code>at_least</code> baixo; só ficam de fora as que estão 100% nulas na partição testada, com o
+  motivo no README
+  (<a href="../../referencia/testes-dbt-obrigatorios/#preenchimento-das-colunas">preenchimento das colunas</a>).</li>
 <li>[ ] Nenhum teste está em <code>warn</code> (<code>severity: warn</code>, <code>warn_if</code>). Todo teste usa a severidade
   padrão, <code>error</code>.</li>
-<li>[ ] Toda exceção nos testes (<code>ignore_values</code>, tolerâncias) está documentada e
+<li>[ ] Toda exceção nos testes (coluna 100% nula no <code>ignore_values</code>, tolerâncias) está documentada e
   justificada no README. Para cada uma, avalie se é um problema que podemos resolver no
   tratamento ou se é inerente à fonte e deve passar.</li>
 </ul>

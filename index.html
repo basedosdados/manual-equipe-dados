@@ -2265,6 +2265,8 @@
       
         
       
+        
+      
     
     
     
@@ -2406,6 +2408,41 @@
     
   </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="dados/adr/0004-teste-de-preenchimento-so-procura-coluna-vazia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004 — Teste de preenchimento só procura coluna vazia
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--aceito"></span>
+  
+
   
 
       </a>
@@ -4752,7 +4789,7 @@
 <h3 id="praticas-de-tratamento"><a href="dados/referencia/praticas-de-tratamento/">Práticas de tratamento</a><a class="headerlink" href="#praticas-de-tratamento" title="Permanent link">&para;</a></h3>
 <p><code>referência</code> · O que fazer ao tratar uma base, na ordem do trabalho: <strong>ler a fonte</strong> (códigos como texto), <strong>padronizar valores</strong> (tabela com a regra de cada formato e unidade), <strong>montar a tabela</strong> (formato da fonte, chaves, nomes, partição), <strong>conferir linhas e período</strong> (<code>check_rows_written</code>, sem percentual de tolerância, e a regra das <strong>cópias exatas da fonte</strong>), <strong>preencher o dicionário</strong>, o que fazer <strong>quando algo parece errado</strong> (corrigir a causa, documentar ou pedir esclarecimento via LAI) e <strong>registrar decisões e exceções</strong> no README, com o custo no PR. Descumprir uma prática é possível, mas pede muita atenção e reflexão.</p>
 <h3 id="testes-dbt-obrigatorios"><a href="dados/referencia/testes-dbt-obrigatorios/">Testes dbt obrigatórios</a><a class="headerlink" href="#testes-dbt-obrigatorios" title="Permanent link">&para;</a></h3>
-<p><code>referência</code> · O conjunto mínimo de testes dbt que toda tabela publicada deve ter no <code>schema.yml</code>, cada um ligado ao princípio de tratamento que protege: <code>unique_combination_of_columns</code> com a chave que representa a linha, só com colunas identificadoras e nunca com coluna de valor (com as exceções de tabela sem chave única e de duplicatas da fonte, via <code>custom_unique_combinations_of_columns</code>), <code>not_null_proportion_multiple_columns</code> com <code>at_least: 0.99</code> (abaixo de <code>0.90</code> só em casos excepcionais, documentados) e só colunas vazias por natureza no <code>ignore_values</code>, com o motivo no README, <code>relationships</code>/<code>custom_relationships</code> contra os diretórios e <code>custom_dictionary_coverage</code>. Traz como recomendados, não obrigatórios, <code>custom_row_count_variation</code> e <code>is_row_count_increasing</code>. Vale para PRs novos. Define as regras comuns (o que é tabela grande — particionada ou acima de 5 GB — e onde medir, placeholders de partição nessas tabelas, severidade <code>error</code>, sem repetir checagem na mesma coluna, limiares padrão e justificativa para valores mais tolerantes), lista os placeholders, as checagens fora do dbt (<code>check_rows_written</code> e a cobertura temporal no painel do Metabase) e os princípios ainda sem teste automático. Traz um <code>schema.yml</code> de exemplo.</p>
+<p><code>referência</code> · O conjunto mínimo de testes dbt que toda tabela publicada deve ter no <code>schema.yml</code>, cada um ligado ao princípio de tratamento que protege: <code>unique_combination_of_columns</code> com a chave que representa a linha, só com colunas identificadoras e nunca com coluna de valor (com as exceções de tabela sem chave única e de duplicatas da fonte, via <code>custom_unique_combinations_of_columns</code>), <code>not_null</code> nas colunas da chave, de partição e centrais, <code>not_null_proportion_multiple_columns</code> em todas as outras, só para garantir que nenhuma coluna está inteira vazia (por isso com <code>at_least</code> baixo), <code>relationships</code>/<code>custom_relationships</code> contra os diretórios e <code>custom_dictionary_coverage</code>. Traz como recomendados, não obrigatórios, <code>custom_row_count_variation</code> e <code>is_row_count_increasing</code>. Vale para PRs novos. Define as regras comuns (o que é tabela grande — particionada ou acima de 5 GB — e onde medir, placeholders de partição nessas tabelas, severidade <code>error</code>, sem repetir checagem na mesma coluna, tolerâncias medidas e justificadas), explica a função de cada teste de preenchimento e o que ainda vai mudar no <code>not_null_proportion_multiple_columns</code> (custo, cobertura temporal e nome), lista os placeholders, as checagens fora do dbt (<code>check_rows_written</code> e a cobertura temporal no painel do Metabase) e os princípios ainda sem teste automático. Traz um <code>schema.yml</code> de exemplo.</p>
 <h3 id="regras-de-negocio-do-preenchimento-de-metadados"><a href="dados/referencia/regras-metadados/">Regras de negócio do preenchimento de metadados</a><a class="headerlink" href="#regras-de-negocio-do-preenchimento-de-metadados" title="Permanent link">&para;</a></h3>
 <p><code>referência</code> · Catálogo das regras de negócio que governam a consistência dos metadados de <code>Dataset</code>, <code>Table</code>, <code>RawDataSource</code> e <code>Column</code> no backend — restrições que devem ser validadas antes de um conjunto ser considerado apto a publicar em produção; para o passo a passo de como popular cada entidade, remete à página de registrar metadados no backend. Cada regra vem com entidade, vínculo, severidade (todas bloqueiam publicação), o enunciado e o <strong>porquê</strong>. Em <strong>Tables</strong>: todo <code>ObservationLevel</code> deve estar ligado à <code>Column</code> que identifica a entidade (senão a granularidade fica não-auditável) e toda <code>Table</code> deve ter <code>last update</code> preenchido (o sinal de frescor exibido no site — automático em pipelines, manual em semi-automatizadas). Em <strong>RawDataSource</strong>: toda <code>Table</code> deve ter uma <code>RawDataSource</code> vinculada (o ponteiro auditável para a origem, o bloco "Fonte original" no site), toda fonte deve ter data de <code>poll</code> (última verificação, distinguindo "fonte parada" de "fonte não checada") e toda fonte deve ter <code>last update</code> (última atualização real da origem, distinta do poll). É a folha de regras que a página de registro de metadados pressupõe e que sustenta a rastreabilidade e o frescor exibidos ao usuário.</p>
 <h3 id="diagnostico-com-evidencia"><a href="dados/referencia/diagnostico-com-evidencia/">Diagnóstico com evidência</a><a class="headerlink" href="#diagnostico-com-evidencia" title="Permanent link">&para;</a></h3>

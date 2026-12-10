@@ -1484,10 +1484,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#limiar-do-not_null_proportion_multiple_columns" class="md-nav__link">
+  <a href="#preenchimento-das-colunas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limiar do not_null_proportion_multiple_columns
+        Preenchimento das colunas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revisao-do-not_null_proportion_multiple_columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisão do not_null_proportion_multiple_columns
       
     </span>
   </a>
@@ -1741,6 +1752,8 @@
       
         
       
+        
+      
     
     
     
@@ -1882,6 +1895,41 @@
     
   </span>
   
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adr/0004-teste-de-preenchimento-so-procura-coluna-vazia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ADR-0004 — Teste de preenchimento só procura coluna vazia
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--aceito"></span>
+  
+
   
 
       </a>
@@ -3507,10 +3555,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#limiar-do-not_null_proportion_multiple_columns" class="md-nav__link">
+  <a href="#preenchimento-das-colunas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Limiar do not_null_proportion_multiple_columns
+        Preenchimento das colunas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#revisao-do-not_null_proportion_multiple_columns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Revisão do not_null_proportion_multiple_columns
       
     </span>
   </a>
@@ -3659,13 +3718,13 @@ para PRs novos: tabelas que já estão publicadas se adequam quando forem altera
   falha não deve bloquear a carga, o teste não deve existir; se a falha vem da fonte, o limiar é
   ajustado com a medição registrada no README do conjunto. Código sem rótulo no dicionário segue
   <a href="../../como-fazer/tratar-codigo-sem-rotulo/">Como tratar um código sem rótulo no dicionário</a>.</li>
-<li><strong>Sem repetição.</strong> Uma coluna não passa duas vezes pelo mesmo tipo de checagem (por exemplo,
-  <code>not_null</code> e <code>not_null_proportion_multiple_columns</code> na mesma coluna).</li>
-<li><strong>Limiares medidos e justificados.</strong> Os valores padrão são <code>at_least: 0.99</code> e
-  <code>proportion_allowed_failures: 0</code>. Um valor mais tolerante só entra depois de medir a proporção
-  real, com a medição e o motivo pelo qual é aceitável tolerar aquelas falhas registrados no
-  README do conjunto. No <code>at_least</code>, um valor abaixo de <code>0.90</code> é exceção
-  (<a href="#limiar-do-not_null_proportion_multiple_columns">limiar do <code>not_null_proportion_multiple_columns</code></a>).</li>
+<li><strong>Sem repetição.</strong> Uma coluna não passa duas vezes pelo mesmo tipo de checagem. Por exemplo, a
+  coluna que tem <code>not_null</code> entra no <code>ignore_values</code> do <code>not_null_proportion_multiple_columns</code>.</li>
+<li><strong>Tolerâncias medidas e justificadas.</strong> O padrão é <code>proportion_allowed_failures: 0</code>. Um valor
+  mais tolerante só entra depois de medir a proporção real, com a medição e o motivo pelo qual é
+  aceitável tolerar aquelas falhas registrados no README do conjunto. O <code>at_least</code> do
+  <code>not_null_proportion_multiple_columns</code> não segue esta regra
+  (<a href="#preenchimento-das-colunas">preenchimento das colunas</a>).</li>
 </ul>
 <h2 id="schema-parametros">Schema / Parâmetros<a class="headerlink" href="#schema-parametros" title="Permanent link">&para;</a></h2>
 <h3 id="testes-obrigatorios">Testes obrigatórios<a class="headerlink" href="#testes-obrigatorios" title="Permanent link">&para;</a></h3>
@@ -3686,10 +3745,16 @@ para PRs novos: tabelas que já estão publicadas se adequam quando forem altera
 <td>Nenhuma linha da fonte se perde (duplicata criada pelo tratamento é bug); <a href="#colunas-da-chave-unica">entender antes de testar</a></td>
 </tr>
 <tr>
+<td><code>not_null</code></td>
+<td>Colunas da chave única, colunas de partição e colunas centrais da tabela (<a href="#preenchimento-das-colunas">preenchimento das colunas</a>)</td>
+<td>—</td>
+<td>Correção de tipo e formato: a chave, a partição e o dado central chegam 100% preenchidos</td>
+</tr>
+<tr>
 <td><code>not_null_proportion_multiple_columns</code></td>
-<td>Toda tabela</td>
-<td><code>at_least: 0.99</code> (o padrão do teste é <code>0.05</code>, mas estamos alterando isso para <code>0.99</code>, por isso passe o valor ao incluir o teste; mudança do padrão na issue <a href="https://github.com/basedosdados/pipelines/issues/2323">#2323</a>); abaixo de <code>0.90</code> só em casos excepcionais (<a href="#limiar-do-not_null_proportion_multiple_columns">limiar</a>); <code>ignore_values</code>: incluir colunas com grande proporção de nulos por natureza, como colunas que só são preenchidas em uma parcela das linhas, com o motivo no README</td>
-<td>Correção de tipo e formato: o teste valida que nenhum <code>safe_cast</code> incorreto virou nulo sem erro. Ele também captura mudança de layout na fonte, quando uma coluna é excluída</td>
+<td>Toda tabela, com todas as colunas que não têm <code>not_null</code> (<a href="#preenchimento-das-colunas">preenchimento das colunas</a>)</td>
+<td><code>at_least</code> baixo (o padrão do teste, <code>0.05</code>, serve); <code>ignore_values</code>: as colunas que têm <code>not_null</code> e, por enquanto, as colunas 100% nulas na partição testada, com o motivo no README</td>
+<td>Correção de tipo e formato: nenhuma coluna chega inteira vazia por um <code>safe_cast</code> que falhou em todas as linhas, uma coluna que mudou de nome ou saiu da fonte, ou um cruzamento com diretório que não casou</td>
 </tr>
 <tr>
 <td><code>relationships</code> ou <code>custom_relationships</code></td>
@@ -3743,21 +3808,87 @@ duplicatas, e por isso falha menos do que deveria. A correção está na issue
 quando necessário, com um <code>proportion_allowed_failures</code> bem baixo (o padrão de <code>0.05</code> é alto
 demais).</p>
 </blockquote>
-<h3 id="limiar-do-not_null_proportion_multiple_columns">Limiar do <code>not_null_proportion_multiple_columns</code><a class="headerlink" href="#limiar-do-not_null_proportion_multiple_columns" title="Permanent link">&para;</a></h3>
-<p>O <code>at_least</code> existe para validar que as colunas estão bem preenchidas, ou seja, que o tratamento
-não perdeu valores: um <code>safe_cast</code> que virou nulo, uma coluna que mudou de nome na fonte, um
-cruzamento que não casou. Um limiar baixo não testa nada: com <code>at_least: 0.05</code>, uma coluna com 95%
-de nulos passa.</p>
+<h3 id="preenchimento-das-colunas">Preenchimento das colunas<a class="headerlink" href="#preenchimento-das-colunas" title="Permanent link">&para;</a></h3>
+<p>Dois testes conferem o preenchimento, cada um com uma função (o porquê está no
+<a href="../../adr/0004-teste-de-preenchimento-so-procura-coluna-vazia/">ADR-0004</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Teste</th>
+<th>Em quais colunas</th>
+<th>O que verifica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>not_null</code></td>
+<td>Colunas da chave única, colunas de partição e colunas centrais da tabela</td>
+<td>Que a coluna está 100% preenchida</td>
+</tr>
+<tr>
+<td><code>not_null_proportion_multiple_columns</code></td>
+<td>Todas as outras</td>
+<td>Apenas que nenhuma coluna está inteira vazia</td>
+</tr>
+</tbody>
+</table>
+<p>A chave precisa do <code>not_null</code> porque o <code>unique_combination_of_columns</code> agrupa os nulos juntos:
+uma chave com nulo passa no teste de unicidade. A coluna de partição também tem <code>not_null</code>, mesmo
+quando não faz parte da chave: uma linha com partição nula fica fora de todo teste com <code>where</code>. Na coluna de partição, o <code>not_null</code> fica <strong>sem
+<code>where</code></strong>: o placeholder vira <code>ano = &lt;ano mais recente&gt;</code>, que já exclui as linhas com <code>ano</code> nulo, e
+o teste com ele nunca falharia. Sem o <code>where</code>, a consulta <code>ano is null</code> lê só a partição de nulos.
+Pelo mesmo motivo, o <code>not_null</code> de <code>mes</code> usa <code>__most_recent_year__</code>, e não
+<code>__most_recent_year_month__</code>.</p>
+<p><strong>Coluna central</strong> é a medida de que quem usa a tabela precisa para tirar informação dela. Por
+exemplo:</p>
 <ul>
-<li>O padrão é <code>0.99</code>.</li>
-<li>Entre <code>0.90</code> e <code>0.99</code>, só com a medição e o motivo no README do conjunto.</li>
-<li>Abaixo de <code>0.90</code>, só em casos excepcionais, com a medição e o motivo documentados no README. Por
-  exemplo, uma tabela que é inteira pouco preenchida por natureza, em que nenhuma coluna fora da
-  chave chega a <code>0.90</code>. Um valor baixo só porque o teste falhou não é motivo.</li>
-<li>O <code>at_least</code> vale para todas as colunas do teste. Uma coluna que tem motivo para ser pouco
-  preenchida (por exemplo, <code>id_municipio</code> em eleição geral, que não tem município) não baixa o
-  limiar das outras: ela vai para o <code>ignore_values</code>, com o motivo documentado no README.</li>
+<li><code>sigla_partido</code> em <code>br_tse_filiacao_partidaria.microdados</code>;</li>
+<li><code>valor_item</code> em <code>br_tse_eleicoes.bens_candidato</code>.</li>
 </ul>
+<p>Se uma coluna que parecia central pode vir nula da fonte, ela perde o <code>not_null</code> e volta ao
+<code>not_null_proportion_multiple_columns</code>. O README do conjunto registra que a coluna pode vir nula e
+por quê.</p>
+<ul>
+<li><strong>O <code>not_null_proportion_multiple_columns</code> não mede o preenchimento esperado da coluna.</strong> Muitas
+  colunas mudam a proporção de nulos ao longo do tempo, junto com a fonte, e um limiar alto falha
+  sem que haja erro. O teste só procura coluna vazia, que é o sinal de um <code>safe_cast</code> que falhou em
+  todas as linhas, de uma coluna que mudou de nome ou saiu da fonte, ou de um cruzamento com
+  diretório que não casou.</li>
+<li><strong>Por isso o <code>at_least</code> pode ser bem baixo.</strong> O padrão do teste, <code>0.05</code>, serve. Se uma coluna tem
+  menos que isso de valores preenchidos na partição testada, baixe o <code>at_least</code> até ela passar: a
+  mensagem de falha do teste sugere o maior valor que faz a coluna passar, arredondado para baixo. O valor não precisa de medição nem de justificativa no README, porque não mede
+  qualidade.</li>
+<li><strong>O <code>at_least</code> é sempre maior que <code>0</code>.</strong> Com <code>at_least: 0</code>, nenhuma coluna falha, nem a que está
+  inteira vazia: o teste fica desligado.</li>
+<li><strong>Todas as colunas entram no teste</strong>: uma coluna inteira nula não faz sentido numa tabela. As
+  colunas que têm <code>not_null</code> vão para o <code>ignore_values</code>, para não repetir a checagem.</li>
+<li><strong>Por enquanto, a coluna 100% nula na partição testada vai para o <code>ignore_values</code></strong>, com o motivo
+  no README. Por exemplo, uma coluna que a fonte só preencheu até 2015 fica vazia no ano mais
+  recente, e uma coluna que a fonte só preenche depois de consolidar o dado fica vazia em todo
+  período novo. Ela volta ao teste quando ele aceitar uma cobertura temporal (abaixo).</li>
+<li><strong>Quando um teste de preenchimento falha</strong>, siga
+  <a href="../../como-fazer/tratar-inconsistencia-no-dado/">Como tratar uma inconsistência no dado</a>. Se a
+  coluna esvaziou ou a coluna central passou a vir nula na fonte, ajuste o <code>schema.yml</code> como acima e
+  registre no README. Uma falha de teste em produção pausa o flow automaticamente; depois do ajuste,
+  reative-o como em <a href="../prefect-gestao-de-schedules/">gestão de schedules do Prefect</a>.</li>
+</ul>
+<h3 id="revisao-do-not_null_proportion_multiple_columns">Revisão do <code>not_null_proportion_multiple_columns</code><a class="headerlink" href="#revisao-do-not_null_proportion_multiple_columns" title="Permanent link">&para;</a></h3>
+<p>O teste já pode ser usado como descrito acima, mas vai ser reformulado (<a href="https://github.com/basedosdados/pipelines/issues/2412">#2412</a>):</p>
+<ul>
+<li><strong>Só coluna vazia:</strong> o <code>at_least</code> sai, e o teste passa a falhar apenas quando a coluna não tem
+  nenhum valor preenchido. Até lá, vale o "baixe até passar".</li>
+<li><strong>Custo:</strong> hoje ele conta os nulos de todas as colunas da tabela, ou da partição do <code>where</code>, a cada
+  execução. Vamos procurar um jeito de gastar menos processamento no BigQuery.</li>
+<li><strong>Cobertura temporal:</strong> o teste vai aceitar o período em que a coluna deve estar preenchida, para
+  que uma coluna que só existe em parte da série não precise ir para o <code>ignore_values</code>.</li>
+<li><strong>Colunas 100% preenchidas numa consulta só:</strong> hoje cada coluna da chave e cada coluna central tem
+  um <code>not_null</code> próprio, e cada um é uma consulta. O teste vai poder receber a lista dessas colunas e
+  conferi-las juntas.</li>
+<li><strong>Nome:</strong> o teste vai se chamar <code>custom_no_empty_columns</code>, que deixa claro que só verifica que
+  nenhuma coluna está inteira vazia.</li>
+</ul>
+<p>As tabelas já publicadas não passam por varredura: o <code>schema.yml</code> é ajustado quando o teste quebrar
+ou quando o conjunto for alterado.</p>
 <h3 id="testes-recomendados-nao-obrigatorios">Testes recomendados (não obrigatórios)<a class="headerlink" href="#testes-recomendados-nao-obrigatorios" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3864,8 +3995,8 @@ os principais; a lista completa, com os placeholders específicos de alguns conj
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">          </span><span class="nt">config</span><span class="p">:</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">            </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">not_null_proportion_multiple_columns</span><span class="p">:</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">          </span><span class="nt">at_least</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.99</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">          </span><span class="nt">ignore_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">complemento</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">          </span><span class="nt">at_least</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">          </span><span class="nt">ignore_values</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">ano</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">mes</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">id_municipio</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">id_estabelecimento</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">valor</span><span class="p p-Indicator">]</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">          </span><span class="nt">config</span><span class="p">:</span>
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">            </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">custom_dictionary_coverage</span><span class="p">:</span>
@@ -3874,14 +4005,39 @@ os principais; a lista completa, com os placeholders específicos de alguns conj
 <a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">          </span><span class="nt">config</span><span class="p">:</span>
 <a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">            </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
 <a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="nt">columns</span><span class="p">:</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id_municipio</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ano</span>
 <a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">        </span><span class="nt">tests</span><span class="p">:</span>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">relationships</span><span class="p">:</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">              </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ref(&#39;br_bd_diretorios_brasil__municipio&#39;)</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">              </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id_municipio</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">              </span><span class="nt">config</span><span class="p">:</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">                </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">not_null</span><span class="w">  </span><span class="c1"># coluna de partição: sem where</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mes</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">        </span><span class="nt">tests</span><span class="p">:</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">not_null</span><span class="p">:</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">              </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">                </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year__</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id_municipio</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a><span class="w">        </span><span class="nt">tests</span><span class="p">:</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">not_null</span><span class="p">:</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w">              </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w">                </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">relationships</span><span class="p">:</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w">              </span><span class="nt">to</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ref(&#39;br_bd_diretorios_brasil__municipio&#39;)</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w">              </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id_municipio</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w">              </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="w">                </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">id_estabelecimento</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w">        </span><span class="nt">tests</span><span class="p">:</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">not_null</span><span class="p">:</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w">              </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="w">                </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">valor</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w">        </span><span class="nt">tests</span><span class="p">:</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w">          </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">not_null</span><span class="p">:</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="w">              </span><span class="nt">config</span><span class="p">:</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="w">                </span><span class="nt">where</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">__most_recent_year_month__</span>
 </code></pre></div>
+<p>As colunas da chave (<code>ano</code>, <code>mes</code>, <code>id_municipio</code>, <code>id_estabelecimento</code>) e a coluna central
+(<code>valor</code>) têm <code>not_null</code> e, por isso, estão no <code>ignore_values</code>. Aqui as colunas de partição
+(<code>ano</code>, <code>mes</code>) já fazem parte da chave. As demais estão todas no
+<code>not_null_proportion_multiple_columns</code>.</p>
 <p>O exemplo é de uma tabela grande (particionada ou com mais de 5 GB). Numa tabela menor, os blocos
 <code>config: where:</code> podem sair.</p>
 <h2 id="ver-tambem">Ver também<a class="headerlink" href="#ver-tambem" title="Permanent link">&para;</a></h2>
