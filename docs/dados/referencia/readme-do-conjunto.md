@@ -40,19 +40,29 @@ quem vai mexer no conjunto, não para quem usa os dados.
 
 ## Seções
 
-| Seção | Obrigatória | O que contém |
+| Seção | Quando entra | O que contém |
 |---|---|---|
-| Título e ficha | Sim | Um parágrafo sobre o conjunto e uma tabela com fonte, calendário de publicação, se a fonte revisa dado já publicado, como a BD atualiza, BD Pro e onde está o código |
-| Tabelas | Sim | Uma linha por tabela: o que é uma linha, chave única, partição, desde quando há dado e como é atualizada |
-| Fonte | Sim | Formato e arquivos, como se descobre que há dado novo, calendário e revisões, restrições de acesso e documentos oficiais |
-| Como o pipeline funciona | Sim | O que o `check_update` lê na fonte e com o que compara no backend, e só o que foge do fluxo padrão, com o motivo (por exemplo, `dump_mode="overwrite"`, tabelas derivadas, modelo incremental). Também, quando existem: recursos do pod acima do padrão, o que acontece ao rodar de novo o mesmo período, dependências de outros conjuntos, tabelas fora do flow, checagens que fazem o flow falhar e acesso à fonte que exige proxy ou segredo. O fluxo padrão não é descrito. Subseções de agendamento e de parâmetros |
-| Tratamento | Sim | Cada transformação que muda o valor ou a forma do dado: o que é feito e onde, por quê, em qual dos [quatro tipos de modificação](../explicacao/principios-de-tratamento.md#os-quatro-tipos-de-modificacao) cabe, alternativas descartadas e a partir de quando vale |
-| Dicionário | Se há tabela `dicionario` | De onde vêm os rótulos e os códigos incluídos sem documento oficial |
-| Problemas conhecidos da fonte | Quase sempre | Cada problema com medição, o que foi feito e o pedido via LAI, com a issue `pedido-lai` |
-| Como ler as tabelas | Se há armadilha para quem usa | O que quem usa o dado precisa saber para não errar uma conta (dupla contagem, quebra de série, moeda nominal, nulos) |
-| Testes | Sim | Só o que foge dos [testes dbt obrigatórios](testes-dbt-obrigatorios.md), com a medição que justifica cada desvio |
-| Operação | Sim | Receitas com passos e comandos: testar em dev, reprocessar um período, `--full-refresh`, carga manual, o que olhar quando o flow falha |
-| Pendências | Se houver | Uma linha por item, cada uma com a issue |
+| Título e ficha | Sempre | Parágrafo de abertura; ficha com fonte, calendário, revisões da fonte, atualização na BD, BD Pro e código |
+| Tabelas | Sempre | Uma linha por tabela: unidade de observação, chave única, partição, início da série e atualização |
+| Fonte | Sempre | Formato e arquivos, detecção de dado novo, calendário e revisões, restrições de acesso, documentos oficiais |
+| Como o pipeline funciona | Sempre | O que o `check_update` compara e cada desvio do fluxo padrão, com o motivo (lista abaixo); subseções de agendamento e de parâmetros |
+| Tratamento | Sempre | Por transformação: o que é feito e onde, por quê, [tipo de modificação](../explicacao/principios-de-tratamento.md#os-quatro-tipos-de-modificacao), alternativas descartadas e desde quando vale |
+| Dicionário | Se há tabela `dicionario` | Origem dos rótulos e códigos incluídos sem documento oficial |
+| Problemas conhecidos da fonte | Se há problema na fonte | Por problema: medição, o que foi feito e o pedido via LAI (issue `pedido-lai`) |
+| Como ler as tabelas | Se há armadilha para quem usa | Por armadilha: o erro de conta que ela causa (dupla contagem, quebra de série, moeda nominal, nulos) e como evitar |
+| Testes | Sempre | Por desvio dos [testes dbt obrigatórios](testes-dbt-obrigatorios.md): o teste e a medição que o justifica |
+| Operação | Sempre | Receitas com passos e comandos: testar em dev, reprocessar um período, `--full-refresh`, carga manual, falha do flow |
+| Pendências | Se há pendência | Uma linha por item, com a issue |
+
+Em **Como o pipeline funciona**, o fluxo padrão não é descrito. Entra só o que foge dele, quando existe:
+
+- recursos do pod acima do padrão;
+- o que acontece ao rodar de novo o mesmo período;
+- dependências de outros conjuntos;
+- tabelas fora do flow;
+- checagens que fazem o flow falhar;
+- acesso à fonte que exige proxy ou segredo;
+- configurações fora do padrão, como `dump_mode="overwrite"`, tabelas derivadas ou modelo incremental.
 
 O template traz, em comentários, o que responder em cada seção e exemplos de tabela.
 
