@@ -189,9 +189,12 @@ merge, confira:
   está no dicionário. Inclua o código com a proveniência, em vez de afrouxar o teste. Se o
   significado não está em nenhuma fonte, siga
   [Como tratar um código sem rótulo no dicionário](tratar-codigo-sem-rotulo.md).
-- **O flow carrega toda semana mesmo sem dado novo** — o `check_update` compara a data de
-  publicação do arquivo com a cobertura. Como a data do arquivo fica sempre à frente da maior data
-  do dado, a comparação sempre acusa novidade. Use `compare_against="table_update"`.
+- **O `check_update` acusa novidade em toda execução, ou nunca acusa** — ele compara datas de
+  natureza diferente, em geral a data de publicação do arquivo (`Last-Modified`) com a cobertura
+  (`compare_against="coverage"`, o padrão). Se a publicação fica à frente da maior data do dado, o
+  flow carrega de novo a cada execução do cron; se a cobertura fica à frente da publicação (por
+  exemplo, por datas futuras no dado), nunca carrega. Compare datas da mesma natureza: a data de
+  publicação com `compare_against="table_update"`, ou a maior data do dado com a cobertura.
 - **Coletas de teste aparecem em prod** — a staging de dev tinha cargas de teste quando o PR com
   `table-approve` foi mergeado. Apague essas pastas da staging de dev antes do merge.
 
