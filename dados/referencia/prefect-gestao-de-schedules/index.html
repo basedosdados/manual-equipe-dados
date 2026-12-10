@@ -3707,18 +3707,23 @@
 <p>Sistema automático que monitora falhas de flows no Prefect 3 e desativa schedules de flows com problemas recorrentes.</p>
 <hr />
 <h2 id="visao-geral">Visão geral<a class="headerlink" href="#visao-geral" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>PR merged
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   └─ CI deploys flows com paused=True
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>         └─ CI chama POST /admin-tools/sync-deployments/
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>               └─ Backend ativa/pausa cada flow conforme o banco
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>Flow falha no Prefect 3
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   └─ Automação &quot;flow-failed-prod-webhook&quot; dispara
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>         └─ Chama POST /admin-tools/flow-failed/
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>               └─ Backend avalia se deve desativar
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>                     └─ Se sim: pausa no Prefect 3 + atualiza banco
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>PR com a label deploy-flow mergeado em main
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>   └─ CI acha o PR do commit, confirma a label
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>         └─ Deploy dos flows alterados no PR, sempre com paused=True
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>               └─ CI chama POST /admin-tools/sync-deployments/ com {&quot;activate&quot;: [...]}
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>                     └─ Backend FORÇA is_schedule_active=True nesses deployments
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>                           (mesmo que estivessem pausados por outro motivo)
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>PR sem a label deploy-flow
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>   └─ Nenhum deploy acontece
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>Flow falha no Prefect 3
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>   └─ Automação &quot;flow-failed-prod-webhook&quot; dispara
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>         └─ Chama POST /admin-tools/flow-failed/
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>               └─ Backend avalia se deve desativar
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>                     └─ Se sim: pausa no Prefect 3 + atualiza banco
 </code></pre></div>
-<p>O banco de dados é sempre a fonte de verdade. O Prefect 3 é ajustado para refletir o que está no banco.</p>
+<p>Fora do sync seletivo (chamada sem <code>activate</code> — sync completo manual), o banco de dados é a fonte de verdade e o Prefect 3 é ajustado para refletir o que está nele.</p>
 <hr />
 <h2 id="logica-de-desativacao">Lógica de desativação<a class="headerlink" href="#logica-de-desativacao" title="Permanent link">&para;</a></h2>
 <div class="admonition warning">
@@ -3752,33 +3757,43 @@ Basta uma ser verdadeira para o flow ser pausado no Prefect 3.</p>
 <p>A task de nome <code>run_dbt</code> terminou com <code>Failed</code> e o erro não está na lista de erros ignoráveis do backend (ex: erros de ambiente ou timeout de infraestrutura que não indicam problema no próprio flow).</p>
 <hr />
 <h2 id="fluxo-de-deploy">Fluxo de deploy<a class="headerlink" href="#fluxo-de-deploy" title="Permanent link">&para;</a></h2>
-<p>Quando um PR é mergeado no repositório <code>pipelines</code> e o CD (<code>cd-prefect3.yaml</code>) roda:</p>
+<p>Quando um PR com a label <strong><code>deploy-flow</code></strong> é mergeado no repositório <code>pipelines</code>, o CD (<code>cd-prefect3.yaml</code>) roda (sem a label, nenhum deploy acontece):</p>
 <ol>
 <li>
-<p><strong>Deploy dos flows</strong> — <code>deploy_flows.py</code> faz deploy de todos os flows com <code>paused=True</code>. Isso garante que flows novos nunca entrem ativos por padrão.</p>
+<p><strong>Deploy dos flows</strong> — <code>deploy_flows.py --changed</code> faz deploy só dos flows cujo arquivo mudou no PR, sempre com <code>paused=True</code>. A expansão é por dataset/arquivo: editar um flow num <code>flows.py</code> com várias tabelas redeploya (e, no passo seguinte, ativa) todas elas, não só a editada — ver aviso de risco abaixo.</p>
 </li>
 <li>
-<p><strong>Sync com o backend</strong> — o CI chama o endpoint de sync automaticamente.</p>
+<p><strong>Sync com o backend</strong> — o CI chama o endpoint de sync passando a lista dos deployments registrados com sucesso: <code>{"activate": ["br_x_y_check_update", ...]}</code>.</p>
 </li>
 <li>
-<p><strong>O sync aplica o estado do banco no Prefect 3:</strong></p>
+<p><strong>O sync força a ativação dos deployments da lista</strong>, independente do estado anterior no banco:</p>
 </li>
-<li>Flow já conhecido + ativo no banco → despausa no Prefect 3</li>
-<li>Flow já conhecido + pausado no banco → mantém pausado</li>
-<li>Flow novo (não existe no banco) → cria registro pausado, permanece pausado</li>
+<li>Deployment em <code>activate</code> → <code>is_schedule_active=True</code> + <code>reactivated_at=now()</code>, mesmo que estivesse pausado por outro motivo (inclusive auto-desativação por falha)</li>
+<li>Deployment fora de <code>activate</code> → não é tocado</li>
 </ol>
 <blockquote>
-<p>O sync <strong>nunca altera</strong> <code>is_schedule_active</code> no banco — só lê. Ele corrige o Prefect 3 para refletir o banco.</p>
+<p>Isso é o <strong>sync seletivo</strong> (body com <code>activate</code>). Uma chamada sem esse campo (ex. <code>workflow_dispatch</code> manual com <code>--all</code>, ou uma sincronização direta via curl) é o <strong>sync completo</strong>: aplica o estado já salvo no banco, sem forçar nada — aí sim vale "o banco é a fonte de verdade".</p>
+<p>Se a chamada de sync falhar, o job do CD falha — não é mais silencioso. Um flow corretamente redeployado nunca fica pausado sem que ninguém note.</p>
 </blockquote>
 <p><strong>Verificar no log do backend após deploy:</strong>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>Sync complete: {&#39;created&#39;: 0, &#39;updated&#39;: 0, &#39;activated&#39;: 141, &#39;paused&#39;: 53, &#39;errors&#39;: 0}
 </code></pre></div></p>
+<blockquote>
+<p>⚠️ <strong>Risco conhecido</strong>: um PR que edita <strong>qualquer</strong> flow de um <code>flows.py</code> com várias tabelas ativa todas elas no sync seguinte, não só a editada — inclusive uma que estivesse pausada por um motivo não relacionado ao PR.</p>
+</blockquote>
 <hr />
 <h2 id="endpoints">Endpoints<a class="headerlink" href="#endpoints" title="Permanent link">&para;</a></h2>
 <h3 id="post-admin-toolssync-deployments"><code>POST /admin-tools/sync-deployments/</code><a class="headerlink" href="#post-admin-toolssync-deployments" title="Permanent link">&para;</a></h3>
-<p>Sincroniza o Prefect 3 com o estado do banco. Chamado pelo CI após cada deploy.</p>
+<p>Sincroniza o Prefect 3 com o estado do banco (ou força ativação). Chamado pelo CI após cada deploy.</p>
+<p><strong>Body (opcional):</strong>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span><span class="nt">&quot;activate&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;br_x_y_check_update&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;br_x_y_download&quot;</span><span class="p">]}</span>
+</code></pre></div></p>
+<ul>
+<li><strong>Com <code>activate</code></strong> (sync seletivo — usado pelo CD de produção): busca só esses deployments no Prefect e força <code>is_schedule_active=True</code> neles, mesmo que já existissem e estivessem pausados. Não roda o cleanup de deployments "dangling" (que sumiram do Prefect) — não é seguro fazer isso com um subconjunto parcial.</li>
+<li><strong>Sem <code>activate</code></strong> (sync completo): aplica o estado já salvo no banco em todos os deployments do Prefect, sem forçar nada, e limpa dangling — comportamento de sempre.</li>
+</ul>
 <p><strong>Resposta:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span><span class="nt">&quot;created&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;updated&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;activated&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;paused&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">53</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span><span class="nt">&quot;created&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;updated&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;activated&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">141</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;paused&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">53</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;removed_no_schedule&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;removed_dangling&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tables_linked&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;errors&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">}</span>
 </code></pre></div></p>
 <table>
 <thead>
@@ -3790,7 +3805,7 @@ Basta uma ser verdadeira para o flow ser pausado no Prefect 3.</p>
 <tbody>
 <tr>
 <td><code>created</code></td>
-<td>Flows novos registrados no banco (ficam pausados)</td>
+<td>Flows novos registrados no banco</td>
 </tr>
 <tr>
 <td><code>updated</code></td>
@@ -3798,11 +3813,15 @@ Basta uma ser verdadeira para o flow ser pausado no Prefect 3.</p>
 </tr>
 <tr>
 <td><code>activated</code></td>
-<td>Flows que estavam pausados no Prefect 3 mas ativos no banco — despaused</td>
+<td>Flows ativados — já ativos no banco (sync completo) ou forçados por <code>activate</code> (sync seletivo)</td>
 </tr>
 <tr>
 <td><code>paused</code></td>
 <td>Flows pausados no banco, confirmados pausados no Prefect 3</td>
+</tr>
+<tr>
+<td><code>removed_no_schedule</code>/<code>removed_dangling</code>/<code>tables_linked</code></td>
+<td>Só aparecem num sync completo — omitidos no seletivo</td>
 </tr>
 <tr>
 <td><code>errors</code></td>
@@ -3938,29 +3957,29 @@ Basta uma ser verdadeira para o flow ser pausado no Prefect 3.</p>
 <h2 id="monitoramento">Monitoramento<a class="headerlink" href="#monitoramento" title="Permanent link">&para;</a></h2>
 <h3 id="grafana-logs-da-automacao">Grafana — Logs da automação<a class="headerlink" href="#grafana-logs-da-automacao" title="Permanent link">&para;</a></h3>
 <p><strong>Webhook recebido e ações:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>{app=&quot;$environment&quot;} |~ &quot;webhook received|Disabled.*after failure|Unknown deployment|already_paused&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>{app=&quot;$environment&quot;} |~ &quot;webhook received|Disabled.*after failure|Unknown deployment|already_paused&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
 </code></pre></div></p>
 <p><strong>Erros de autenticação no webhook:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>{app=&quot;$environment&quot;} |= &quot;Unauthorized&quot; |= &quot;flow-failed&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>{app=&quot;$environment&quot;} |= &quot;Unauthorized&quot; |= &quot;flow-failed&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
 </code></pre></div></p>
 <p><strong>Sync do CI após deploy:</strong>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>{app=&quot;$environment&quot;} |= &quot;Sync complete&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>{app=&quot;$environment&quot;} |= &quot;Sync complete&quot; | json | line_format &quot;[{{ .record_time_repr | trunc 16 }}] {{ .record_message }}&quot;
 </code></pre></div></p>
 <h3 id="verificar-sincronizacao-banco-prefect-3">Verificar sincronização banco ↔ Prefect 3<a class="headerlink" href="#verificar-sincronizacao-banco-prefect-3" title="Permanent link">&para;</a></h3>
 <p>Rodar no shell do pod para detectar divergências:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisabledFlowSchedule</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools._prefect3_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prefect3Client</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Prefect3Client</span><span class="p">()</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="k">for</span> <span class="n">dep</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">iter_deployments</span><span class="p">():</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>    <span class="k">try</span><span class="p">:</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>        <span class="n">record</span> <span class="o">=</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">deployment_id</span><span class="o">=</span><span class="n">dep</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">])</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>        <span class="n">prefect_paused</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;paused&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>        <span class="n">db_active</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">is_schedule_active</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a>        <span class="k">if</span> <span class="n">prefect_paused</span> <span class="o">==</span> <span class="n">db_active</span><span class="p">:</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;DIVERGÊNCIA: </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">flow_name</span><span class="si">}</span><span class="s1"> | DB active=</span><span class="si">{</span><span class="n">db_active</span><span class="si">}</span><span class="s1"> | Prefect paused=</span><span class="si">{</span><span class="n">prefect_paused</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a>    <span class="k">except</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;SEM REGISTRO: </span><span class="si">{</span><span class="n">dep</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisabledFlowSchedule</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">backend.apps.admin_data_tools._prefect3_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">Prefect3Client</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="n">client</span> <span class="o">=</span> <span class="n">Prefect3Client</span><span class="p">()</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">for</span> <span class="n">dep</span> <span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">iter_deployments</span><span class="p">():</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>    <span class="k">try</span><span class="p">:</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        <span class="n">record</span> <span class="o">=</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">deployment_id</span><span class="o">=</span><span class="n">dep</span><span class="p">[</span><span class="s1">&#39;id&#39;</span><span class="p">])</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        <span class="n">prefect_paused</span> <span class="o">=</span> <span class="n">dep</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;paused&#39;</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        <span class="n">db_active</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">is_schedule_active</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>        <span class="k">if</span> <span class="n">prefect_paused</span> <span class="o">==</span> <span class="n">db_active</span><span class="p">:</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;DIVERGÊNCIA: </span><span class="si">{</span><span class="n">record</span><span class="o">.</span><span class="n">flow_name</span><span class="si">}</span><span class="s1"> | DB active=</span><span class="si">{</span><span class="n">db_active</span><span class="si">}</span><span class="s1"> | Prefect paused=</span><span class="si">{</span><span class="n">prefect_paused</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>    <span class="k">except</span> <span class="n">DisabledFlowSchedule</span><span class="o">.</span><span class="n">DoesNotExist</span><span class="p">:</span>
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;SEM REGISTRO: </span><span class="si">{</span><span class="n">dep</span><span class="p">[</span><span class="s2">&quot;name&quot;</span><span class="p">]</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h2 id="referencia-rapida">Referência rápida<a class="headerlink" href="#referencia-rapida" title="Permanent link">&para;</a></h2>

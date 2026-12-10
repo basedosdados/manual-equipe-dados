@@ -2,266 +2,266 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/glossario/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/adr/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/adr/0001-dividir-flows-em-estagios/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/adr/0002-nao-apagar-regras-de-acesso-no-pre-hook/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/adr/0003-manter-tabelas-arquitetura-no-drive/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/abrir-pedido-lai/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/abrir-pr/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/atualizar-dependencias/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/estruturar-um-flow-de-dataset/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/fazer-deploy-de-flow/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/prefect-ajustar-recursos-de-pod/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/registrar-metadados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/revisar-pr/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/rodar-flow-localmente/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/subir-metadados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/tratar-codigo-sem-rotulo/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/tratar-inconsistencia-no-dado/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/tratar-linhas-repetidas/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/como-fazer/usar-proxy-ip-brasileiro/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/explicacao/calculo-status-atualizacao/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/explicacao/caminho-do-dado-ate-prod/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/explicacao/manual-de-estilo/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/explicacao/pipeline-orientado-a-eventos/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/explicacao/prefect-pools-e-pods/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/explicacao/principios-de-tratamento/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/explicacao/table-approve/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/referencia/diagnostico-com-evidencia/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/referencia/praticas-de-tratamento/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/referencia/prefect-gestao-de-schedules/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/referencia/prefect-recursos-pods/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/referencia/regras-metadados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/referencia/stage-dispatch/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/referencia/testes-dbt-obrigatorios/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/tutoriais/manual-de-estilo/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/dados/tutoriais/setup-pipelines/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/como-fazer/abrir-issue/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/como-fazer/planejar-sprint/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/explicacao/dashboard-central-equipe-dados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/referencia/escala-de-pontuacao/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/referencia/respostas-padrao-suporte/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/referencia/metricas/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/referencia/metricas/atualizacao/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/referencia/metricas/custos/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/referencia/metricas/panorama-de-dados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/gestao/referencia/metricas/prefect/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/adr/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/adr/0001-migracao-dbt-rpc-para-cli/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/adr/0002-pipeline-integrada-com-ambiente-dev/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/adr/0003-manter-staging-no-processo-de-dados/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/adr/0004-migracao-prefect-0-para-3/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/adr/0005-vm-proxy-ip-brasileiro/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/como-fazer/prefect-configurar-workers/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/como-fazer/prefect-flow-failed-webhook/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/como-fazer/prefect-instalar-servidor/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/explicacao/prefect-arquitetura/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/explicacao/prefect-workers/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/explicacao/vm-proxy-ip-brasileiro/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/referencia/bigquery-auditoria-de-consultas/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/referencia/kubernetes-comandos/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/referencia/kubernetes-helm/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/referencia/prefect-service-accounts/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
     <url>
          <loc>https://basedosdados.github.io/manual-equipe-dados/plataforma/runbooks/prefect-gestao-de-schedules/</loc>
-         <lastmod>2026-12-08</lastmod>
+         <lastmod>2026-12-10</lastmod>
     </url>
 </urlset>
