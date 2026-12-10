@@ -3741,6 +3741,13 @@ apontando o item.</p>
   flow os <code>if</code> de checagens que precisam aparecer como etapa da execução.</li>
 <li>[ ] O <code>check_update</code> devolve a data de referência real da fonte. Se a fonte não publica data, a
   data de referência é o dia da coleta no fuso de São Paulo.</li>
+<li>[ ] O <code>check_update</code> compara datas da mesma natureza: cobertura com cobertura ou atualização com
+  atualização. Uma competência ou a maior data do dado (pasta <code>YYYYMM</code>, ano mais recente no FTP) é
+  comparada com a cobertura, que é o padrão (<code>compare_against="coverage"</code>). Uma data de
+  publicação do arquivo (<code>Last-Modified</code>, <code>last_modified</code> de um recurso CKAN) é comparada com a
+  última atualização da tabela (<code>compare_against="table_update"</code>). Comparar a data do arquivo com
+  a cobertura parece funcionar enquanto a fonte regera o arquivo, mas, se ela parar, a pipeline
+  recarrega o mesmo dado para sempre e nunca registra "sem novidade".</li>
 <li>[ ] A frequência do <code>Cron</code> combina com a frequência da fonte.</li>
 </ul>
 <h3 id="4-revisar-a-extracao-em-python">4. Revisar a extração em Python<a class="headerlink" href="#4-revisar-a-extracao-em-python" title="Permanent link">&para;</a></h3>
@@ -3818,6 +3825,9 @@ BigQuery.</p>
   da série.</li>
 <li>[ ] Nenhuma coluna ficou inteira ou quase inteira nula por erro de leitura ou de cruzamento com
   diretório.</li>
+<li>[ ] No log do <code>check_update</code> em dev, a linha <code>Comparando fonte em &lt;data&gt; contra &lt;alvo&gt; em &lt;data&gt;</code>
+  traz as datas esperadas dos dois lados, e o resultado bate com o estado da fonte: carrega quando
+  há dado novo, encerra com "Não há novas atualizações" quando não há.</li>
 <li>[ ] Dados de execuções de teste não vão para prod. Se o PR tem <code>table-approve</code>, a staging de dev
   só tem as cargas que devem ser publicadas.</li>
 </ul>
@@ -3865,6 +3875,12 @@ merge, confira:</p>
   está no dicionário. Inclua o código com a proveniência, em vez de afrouxar o teste. Se o
   significado não está em nenhuma fonte, siga
   <a href="../tratar-codigo-sem-rotulo/">Como tratar um código sem rótulo no dicionário</a>.</li>
+<li><strong>O <code>check_update</code> acusa novidade em toda execução, ou nunca acusa</strong> — ele compara datas de
+  natureza diferente, em geral a data de publicação do arquivo (<code>Last-Modified</code>) com a cobertura
+  (<code>compare_against="coverage"</code>, o padrão). Se a publicação fica à frente da maior data do dado, o
+  flow carrega de novo a cada execução do cron; se a cobertura fica à frente da publicação (por
+  exemplo, por datas futuras no dado), nunca carrega. Compare datas da mesma natureza: a data de
+  publicação com <code>compare_against="table_update"</code>, ou a maior data do dado com a cobertura.</li>
 <li><strong>Coletas de teste aparecem em prod</strong> — a staging de dev tinha cargas de teste quando o PR com
   <code>table-approve</code> foi mergeado. Apague essas pastas da staging de dev antes do merge.</li>
 </ul>
