@@ -201,6 +201,7 @@ nav:
       - Instalar o servidor Prefect 3: plataforma/como-fazer/prefect-instalar-servidor.md
       - Configurar os workers: plataforma/como-fazer/prefect-configurar-workers.md
       - Configurar automação Flow Failed Webhook: plataforma/como-fazer/prefect-flow-failed-webhook.md
+      - Investigar traces usando o span-archiver: plataforma/como-fazer/span-archiver-investigar-traces.md
     - Referência:
       - Service accounts: plataforma/referencia/prefect-service-accounts.md
       - Comandos kubectl: plataforma/referencia/kubernetes-comandos.md
