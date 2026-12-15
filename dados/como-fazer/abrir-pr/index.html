@@ -3473,7 +3473,7 @@
 <tbody>
 <tr>
 <td><code>check-metadata</code></td>
-<td>Dispara validação de metadados entre BigQuery e API de produção</td>
+<td>Dispara validação de metadados entre BigQuery e API de produção. Roda também, automaticamente, em qualquer PR com a label <code>table-approve</code></td>
 <td>PRs que alteram colunas, descrições, tipos ou metadados expostos na API</td>
 </tr>
 <tr>
@@ -3483,12 +3483,12 @@
 </tr>
 <tr>
 <td><code>table-approve</code></td>
-<td>Dispara <code>Table.approve()</code> no merge, promovendo a tabela de staging para produção</td>
+<td>Dispara <code>Table.approve()</code> no merge, promovendo a tabela de staging para produção. Além disso, exige que <code>test-dev-model</code> e <code>check-metadata</code> passem antes do merge (gate <code>table-approve-checks</code>), mesmo sem as labels próprias</td>
 <td>PRs cujo merge deve publicar/atualizar tabelas no projeto <code>basedosdados</code></td>
 </tr>
 <tr>
 <td><code>test-dev-model</code></td>
-<td>Roda testes DBT nos models modificados em <code>basedosdados-dev</code></td>
+<td>Roda testes DBT nos models modificados em <code>basedosdados-dev</code>. Roda também, automaticamente, em qualquer PR com a label <code>table-approve</code></td>
 <td>PRs que tocam em <code>models/</code> e querem validar com dados reais antes do merge</td>
 </tr>
 <tr>
@@ -3508,6 +3508,7 @@
 <li>As labels <code>check-metadata</code>, <code>deploy-flow</code>, <code>table-approve</code> e <code>test-dev-model</code> são <strong>gatilhos</strong> — aplicá-las dispara workflows que custam tempo de CI e podem afetar ambientes (<code>basedosdados-dev</code>, <code>basedosdados</code>). Aplique apenas quando o PR estiver pronto para o efeito correspondente.</li>
 <li><code>conflict</code> é tipicamente gerenciada por automação. Se aplicada manualmente, sirva como sinal para o autor resolver o rebase/merge antes de seguir a revisão.</li>
 <li>Labels de <strong>tipo de issue</strong> (<code>bug</code>, <code>databug</code>, <code>data</code>, <code>update</code>, <code>feat</code>, <code>chore</code>, <code>documentation</code>) <strong>não se aplicam a PRs</strong> — a relação entre PR e issue é feita pelo texto da descrição (<code>closes #123</code>).</li>
+<li>Aplicou <code>test-dev-model</code>/<code>check-metadata</code> sem querer e a CI falhou? Tirar a label sozinha não resolve: a CI do GitHub não reavalia PRs quando uma label é <strong>removida</strong>, só quando é adicionada ou quando há um novo commit. Pra destravar, depois de remover a label, dê push de um commit novo (mesmo vazio) ou feche e reabra o PR.</li>
 </ul>
 <p>Para o vocabulário e regras aplicáveis a issues, ver <a href="../../../gestao/como-fazer/abrir-issue/">Abrir uma issue</a>.</p>
 
