@@ -42,6 +42,7 @@ atualiza.
 
 - [Práticas de tratamento](referencia/praticas-de-tratamento.md) — o que fazer ao tratar uma base, na ordem do trabalho: ler a fonte, padronizar valores, montar a tabela, conferir linhas e período, preencher o dicionário e registrar decisões.
 - [Testes dbt obrigatórios](referencia/testes-dbt-obrigatorios.md) — o conjunto mínimo de testes de toda tabela e o princípio de tratamento que cada um protege.
+- [README do conjunto](referencia/readme-do-conjunto.md) — onde fica o README de cada conjunto, quais seções tem e o que vai em cada uma.
 - [Regras de negócio do preenchimento de metadados](referencia/regras-metadados.md) — restrições que uma base deve satisfazer antes de publicar.
 - [`stage_dispatch.py`](referencia/stage-dispatch.md) — tipos e funções usados para encadear os estágios.
 - [`schema_check.py`](referencia/schema-check.md) — regras de classificação, módulo, fluxo na task e alertas da checagem de schema.

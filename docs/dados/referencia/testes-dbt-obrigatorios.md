@@ -33,13 +33,13 @@ Regras para todos os testes:
   falha não deve bloquear a carga, o teste não deve existir; se a falha vem da fonte, o limiar é
   ajustado com a medição registrada no README do conjunto. Código sem rótulo no dicionário segue
   [Como tratar um código sem rótulo no dicionário](../como-fazer/tratar-codigo-sem-rotulo.md).
-- **Sem repetição.** Uma coluna não passa duas vezes pelo mesmo tipo de checagem (por exemplo,
-  `not_null` e `not_null_proportion_multiple_columns` na mesma coluna).
-- **Limiares medidos e justificados.** Os valores padrão são `at_least: 0.99` e
-  `proportion_allowed_failures: 0`. Um valor mais tolerante só entra depois de medir a proporção
-  real, com a medição e o motivo pelo qual é aceitável tolerar aquelas falhas registrados no
-  README do conjunto. No `at_least`, um valor abaixo de `0.90` é exceção
-  ([limiar do `not_null_proportion_multiple_columns`](#limiar-do-not_null_proportion_multiple_columns)).
+- **Sem repetição.** Uma coluna não passa duas vezes pelo mesmo tipo de checagem. Por exemplo, a
+  coluna que tem `not_null` entra no `ignore_values` do `not_null_proportion_multiple_columns`.
+- **Tolerâncias medidas e justificadas.** O padrão é `proportion_allowed_failures: 0`. Um valor
+  mais tolerante só entra depois de medir a proporção real, com a medição e o motivo pelo qual é
+  aceitável tolerar aquelas falhas registrados no README do conjunto. O `at_least` do
+  `not_null_proportion_multiple_columns` não segue esta regra
+  ([preenchimento das colunas](#preenchimento-das-colunas)).
 
 ## Schema / Parâmetros
 
@@ -48,7 +48,8 @@ Regras para todos os testes:
 | Teste | Aplica em | Parâmetros principais | Princípio que protege |
 |---|---|---|---|
 | `dbt_utils.unique_combination_of_columns` | Toda tabela, com a chave única que representa a linha ([exceções](#excecoes-a-chave-unica)) | `combination_of_columns` | Nenhuma linha da fonte se perde (duplicata criada pelo tratamento é bug); [entender antes de testar](#colunas-da-chave-unica) |
-| `not_null_proportion_multiple_columns` | Toda tabela | `at_least: 0.99` (o padrão do teste é `0.05`, mas estamos alterando isso para `0.99`, por isso passe o valor ao incluir o teste; mudança do padrão na issue [#2323](https://github.com/basedosdados/pipelines/issues/2323)); abaixo de `0.90` só em casos excepcionais ([limiar](#limiar-do-not_null_proportion_multiple_columns)); `ignore_values`: incluir colunas com grande proporção de nulos por natureza, como colunas que só são preenchidas em uma parcela das linhas, com o motivo no README | Correção de tipo e formato: o teste valida que nenhum `safe_cast` incorreto virou nulo sem erro. Ele também captura mudança de layout na fonte, quando uma coluna é excluída |
+| `not_null` | Colunas da chave única, colunas de partição e colunas centrais da tabela ([preenchimento das colunas](#preenchimento-das-colunas)) | — | Correção de tipo e formato: a chave, a partição e o dado central chegam 100% preenchidos |
+| `not_null_proportion_multiple_columns` | Toda tabela, com todas as colunas que não têm `not_null` ([preenchimento das colunas](#preenchimento-das-colunas)) | `at_least` baixo (o padrão do teste, `0.05`, serve); `ignore_values`: as colunas que têm `not_null` e, por enquanto, as colunas 100% nulas na partição testada, com o motivo no README | Correção de tipo e formato: nenhuma coluna chega inteira vazia por um `safe_cast` que falhou em todas as linhas, uma coluna que mudou de nome ou saiu da fonte, ou um cruzamento com diretório que não casou |
 | `relationships` ou `custom_relationships` | Toda coluna padronizada para cruzar bases (`id_municipio`, `sigla_uf`, `cnae`, `cbo`…) contra o diretório | `to`, `field`, `ignore_values`, `proportion_allowed_failures` (padrão `0`) | Padronização para cruzar bases |
 | `custom_dictionary_coverage` | Toda tabela com colunas descritas no `dicionario` do conjunto | `dictionary_model`, `columns_covered_by_dictionary` | Padronização para cruzar bases: o dicionário cobre todas as chaves da tabela |
 
@@ -90,21 +91,75 @@ chave com valores para o teste passar.
 > quando necessário, com um `proportion_allowed_failures` bem baixo (o padrão de `0.05` é alto
 > demais).
 
-### Limiar do `not_null_proportion_multiple_columns`
+### Preenchimento das colunas
 
-O `at_least` existe para validar que as colunas estão bem preenchidas, ou seja, que o tratamento
-não perdeu valores: um `safe_cast` que virou nulo, uma coluna que mudou de nome na fonte, um
-cruzamento que não casou. Um limiar baixo não testa nada: com `at_least: 0.05`, uma coluna com 95%
-de nulos passa.
+Dois testes conferem o preenchimento, cada um com uma função (o porquê está no
+[ADR-0004](../adr/0004-teste-de-preenchimento-so-procura-coluna-vazia.md)):
 
-- O padrão é `0.99`.
-- Entre `0.90` e `0.99`, só com a medição e o motivo no README do conjunto.
-- Abaixo de `0.90`, só em casos excepcionais, com a medição e o motivo documentados no README. Por
-  exemplo, uma tabela que é inteira pouco preenchida por natureza, em que nenhuma coluna fora da
-  chave chega a `0.90`. Um valor baixo só porque o teste falhou não é motivo.
-- O `at_least` vale para todas as colunas do teste. Uma coluna que tem motivo para ser pouco
-  preenchida (por exemplo, `id_municipio` em eleição geral, que não tem município) não baixa o
-  limiar das outras: ela vai para o `ignore_values`, com o motivo documentado no README.
+| Teste | Em quais colunas | O que verifica |
+|---|---|---|
+| `not_null` | Colunas da chave única, colunas de partição e colunas centrais da tabela | Que a coluna está 100% preenchida |
+| `not_null_proportion_multiple_columns` | Todas as outras | Apenas que nenhuma coluna está inteira vazia |
+
+A chave precisa do `not_null` porque o `unique_combination_of_columns` agrupa os nulos juntos:
+uma chave com nulo passa no teste de unicidade. A coluna de partição também tem `not_null`, mesmo
+quando não faz parte da chave: uma linha com partição nula fica fora de todo teste com `where`. Na coluna de partição, o `not_null` fica **sem
+`where`**: o placeholder vira `ano = <ano mais recente>`, que já exclui as linhas com `ano` nulo, e
+o teste com ele nunca falharia. Sem o `where`, a consulta `ano is null` lê só a partição de nulos.
+Pelo mesmo motivo, o `not_null` de `mes` usa `__most_recent_year__`, e não
+`__most_recent_year_month__`.
+
+**Coluna central** é a medida de que quem usa a tabela precisa para tirar informação dela. Por
+exemplo:
+
+- `sigla_partido` em `br_tse_filiacao_partidaria.microdados`;
+- `valor_item` em `br_tse_eleicoes.bens_candidato`.
+
+Se uma coluna que parecia central pode vir nula da fonte, ela perde o `not_null` e volta ao
+`not_null_proportion_multiple_columns`. O README do conjunto registra que a coluna pode vir nula e
+por quê.
+
+- **O `not_null_proportion_multiple_columns` não mede o preenchimento esperado da coluna.** Muitas
+  colunas mudam a proporção de nulos ao longo do tempo, junto com a fonte, e um limiar alto falha
+  sem que haja erro. O teste só procura coluna vazia, que é o sinal de um `safe_cast` que falhou em
+  todas as linhas, de uma coluna que mudou de nome ou saiu da fonte, ou de um cruzamento com
+  diretório que não casou.
+- **Por isso o `at_least` pode ser bem baixo.** O padrão do teste, `0.05`, serve. Se uma coluna tem
+  menos que isso de valores preenchidos na partição testada, baixe o `at_least` até ela passar: a
+  mensagem de falha do teste sugere o maior valor que faz a coluna passar, arredondado para baixo. O valor não precisa de medição nem de justificativa no README, porque não mede
+  qualidade.
+- **O `at_least` é sempre maior que `0`.** Com `at_least: 0`, nenhuma coluna falha, nem a que está
+  inteira vazia: o teste fica desligado.
+- **Todas as colunas entram no teste**: uma coluna inteira nula não faz sentido numa tabela. As
+  colunas que têm `not_null` vão para o `ignore_values`, para não repetir a checagem.
+- **Por enquanto, a coluna 100% nula na partição testada vai para o `ignore_values`**, com o motivo
+  no README. Por exemplo, uma coluna que a fonte só preencheu até 2015 fica vazia no ano mais
+  recente, e uma coluna que a fonte só preenche depois de consolidar o dado fica vazia em todo
+  período novo. Ela volta ao teste quando ele aceitar uma cobertura temporal (abaixo).
+- **Quando um teste de preenchimento falha**, siga
+  [Como tratar uma inconsistência no dado](../como-fazer/tratar-inconsistencia-no-dado.md). Se a
+  coluna esvaziou ou a coluna central passou a vir nula na fonte, ajuste o `schema.yml` como acima e
+  registre no README. Uma falha de teste em produção pausa o flow automaticamente; depois do ajuste,
+  reative-o como em [gestão de schedules do Prefect](prefect-gestao-de-schedules.md).
+
+### Revisão do `not_null_proportion_multiple_columns`
+
+O teste já pode ser usado como descrito acima, mas vai ser reformulado ([#2412](https://github.com/basedosdados/pipelines/issues/2412)):
+
+- **Só coluna vazia:** o `at_least` sai, e o teste passa a falhar apenas quando a coluna não tem
+  nenhum valor preenchido. Até lá, vale o "baixe até passar".
+- **Custo:** hoje ele conta os nulos de todas as colunas da tabela, ou da partição do `where`, a cada
+  execução. Vamos procurar um jeito de gastar menos processamento no BigQuery.
+- **Cobertura temporal:** o teste vai aceitar o período em que a coluna deve estar preenchida, para
+  que uma coluna que só existe em parte da série não precise ir para o `ignore_values`.
+- **Colunas 100% preenchidas numa consulta só:** hoje cada coluna da chave e cada coluna central tem
+  um `not_null` próprio, e cada um é uma consulta. O teste vai poder receber a lista dessas colunas e
+  conferi-las juntas.
+- **Nome:** o teste vai se chamar `custom_no_empty_columns`, que deixa claro que só verifica que
+  nenhuma coluna está inteira vazia.
+
+As tabelas já publicadas não passam por varredura: o `schema.yml` é ajustado quando o teste quebrar
+ou quando o conjunto for alterado.
 
 ### Testes recomendados (não obrigatórios)
 
@@ -153,8 +208,8 @@ models:
           config:
             where: __most_recent_year_month__
       - not_null_proportion_multiple_columns:
-          at_least: 0.99
-          ignore_values: [complemento]
+          at_least: 0.05
+          ignore_values: [ano, mes, id_municipio, id_estabelecimento, valor]
           config:
             where: __most_recent_year_month__
       - custom_dictionary_coverage:
@@ -163,14 +218,40 @@ models:
           config:
             where: __most_recent_year_month__
     columns:
+      - name: ano
+        tests:
+          - not_null  # coluna de partição: sem where
+      - name: mes
+        tests:
+          - not_null:
+              config:
+                where: __most_recent_year__
       - name: id_municipio
         tests:
+          - not_null:
+              config:
+                where: __most_recent_year_month__
           - relationships:
               to: ref('br_bd_diretorios_brasil__municipio')
               field: id_municipio
               config:
                 where: __most_recent_year_month__
+      - name: id_estabelecimento
+        tests:
+          - not_null:
+              config:
+                where: __most_recent_year_month__
+      - name: valor
+        tests:
+          - not_null:
+              config:
+                where: __most_recent_year_month__
 ```
+
+As colunas da chave (`ano`, `mes`, `id_municipio`, `id_estabelecimento`) e a coluna central
+(`valor`) têm `not_null` e, por isso, estão no `ignore_values`. Aqui as colunas de partição
+(`ano`, `mes`) já fazem parte da chave. As demais estão todas no
+`not_null_proportion_multiple_columns`.
 
 O exemplo é de uma tabela grande (particionada ou com mais de 5 GB). Numa tabela menor, os blocos
 `config: where:` podem sair.

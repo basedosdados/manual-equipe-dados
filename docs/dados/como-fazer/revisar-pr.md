@@ -55,6 +55,13 @@ Confira contra [como estruturar um flow de dataset](estruturar-um-flow-de-datase
   flow os `if` de checagens que precisam aparecer como etapa da execução.
 - [ ] O `check_update` devolve a data de referência real da fonte. Se a fonte não publica data, a
   data de referência é o dia da coleta no fuso de São Paulo.
+- [ ] O `check_update` compara datas da mesma natureza: cobertura com cobertura ou atualização com
+  atualização. Uma competência ou a maior data do dado (pasta `YYYYMM`, ano mais recente no FTP) é
+  comparada com a cobertura, que é o padrão (`compare_against="coverage"`). Uma data de
+  publicação do arquivo (`Last-Modified`, `last_modified` de um recurso CKAN) é comparada com a
+  última atualização da tabela (`compare_against="table_update"`). Comparar a data do arquivo com
+  a cobertura parece funcionar enquanto a fonte regera o arquivo, mas, se ela parar, a pipeline
+  recarrega o mesmo dado para sempre e nunca registra "sem novidade".
 - [ ] A frequência do `Cron` combina com a frequência da fonte.
 
 ### 4. Revisar a extração em Python
@@ -112,13 +119,14 @@ Confira o `schema.yml` contra os [testes dbt obrigatórios](../referencia/testes
   valor, descrição ou texto livre.
 - [ ] Os testes obrigatórios estão lá, sem a mesma checagem repetida na mesma coluna.
 - [ ] Em tabela grande, todo teste usa um placeholder de partição, nunca um `where` escrito à mão.
-- [ ] `at_least` é `0.99` e as colunas de chave não estão no `ignore_values`. Qualquer limiar mais
-  tolerante tem a medição e o motivo no README, e um limiar abaixo de `0.90` é um caso excepcional com o motivo documentado. Coluna pouco
-  preenchida por natureza vai para o `ignore_values`, com o motivo no README, em vez de baixar o
-  limiar.
+- [ ] As colunas da chave única, as colunas de partição e as colunas centrais da tabela têm `not_null` e estão no
+  `ignore_values` do `not_null_proportion_multiple_columns`. Todas as outras colunas estão nesse
+  teste, com `at_least` baixo; só ficam de fora as que estão 100% nulas na partição testada, com o
+  motivo no README
+  ([preenchimento das colunas](../referencia/testes-dbt-obrigatorios.md#preenchimento-das-colunas)).
 - [ ] Nenhum teste está em `warn` (`severity: warn`, `warn_if`). Todo teste usa a severidade
   padrão, `error`.
-- [ ] Toda exceção nos testes (`ignore_values`, tolerâncias) está documentada e
+- [ ] Toda exceção nos testes (coluna 100% nula no `ignore_values`, tolerâncias) está documentada e
   justificada no README. Para cada uma, avalie se é um problema que podemos resolver no
   tratamento ou se é inerente à fonte e deve passar.
 
@@ -131,11 +139,18 @@ BigQuery.
   da série.
 - [ ] Nenhuma coluna ficou inteira ou quase inteira nula por erro de leitura ou de cruzamento com
   diretório.
+- [ ] No log do `check_update` em dev, a linha `Comparando fonte em <data> contra <alvo> em <data>`
+  traz as datas esperadas dos dois lados, e o resultado bate com o estado da fonte: carrega quando
+  há dado novo, encerra com "Não há novas atualizações" quando não há.
 - [ ] Dados de execuções de teste não vão para prod. Se o PR tem `table-approve`, a staging de dev
   só tem as cargas que devem ser publicadas.
 
 ### 8. Revisar o README do conjunto
 
+Confira contra [README do conjunto](../referencia/readme-do-conjunto.md).
+
+- [ ] Está em `models/<conjunto>/README.md` e segue as seções do template. Em PR que cria um
+  conjunto ou muda o tratamento, o README é obrigatório.
 - [ ] Registra as decisões de tratamento, as exceções aos quatro tipos e as medições que
   justificam limiares de teste.
 - [ ] Cita o documento oficial de todo código novo no dicionário e quando ele aparece nos dados.
@@ -179,6 +194,12 @@ merge, confira:
   está no dicionário. Inclua o código com a proveniência, em vez de afrouxar o teste. Se o
   significado não está em nenhuma fonte, siga
   [Como tratar um código sem rótulo no dicionário](tratar-codigo-sem-rotulo.md).
+- **O `check_update` acusa novidade em toda execução, ou nunca acusa** — ele compara datas de
+  natureza diferente, em geral a data de publicação do arquivo (`Last-Modified`) com a cobertura
+  (`compare_against="coverage"`, o padrão). Se a publicação fica à frente da maior data do dado, o
+  flow carrega de novo a cada execução do cron; se a cobertura fica à frente da publicação (por
+  exemplo, por datas futuras no dado), nunca carrega. Compare datas da mesma natureza: a data de
+  publicação com `compare_against="table_update"`, ou a maior data do dado com a cobertura.
 - **Coletas de teste aparecem em prod** — a staging de dev tinha cargas de teste quando o PR com
   `table-approve` foi mergeado. Apague essas pastas da staging de dev antes do merge.
 

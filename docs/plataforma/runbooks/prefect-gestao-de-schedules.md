@@ -29,7 +29,8 @@ pods e cota. Um flow que fica pausado por divergência deixa a tabela desatualiz
 2. Procure `Unauthorized` com `flow-failed` (consulta "Erros de autenticação"). Se aparecer, a
    chave do bloco está errada.
 3. Depois de um deploy, procure `Sync complete`. Sem registro, veja o log da action
-   `cd-prefect3.yaml` no GitHub: o passo de sync falha em silêncio (`|| echo`).
+   `cd-prefect3.yaml` no GitHub: se o sync falhou, o job do CD aparece vermelho. Se o CD ficou
+   verde sem nenhum flow alterado, o PR não tinha a label `deploy-flow`.
 4. Para achar divergências entre o banco e o Prefect 3, rode no shell do pod do backend:
 
     ```python

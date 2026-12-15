@@ -116,8 +116,8 @@ ocorrência fica registrada no README do conjunto. Os passos estão em
 
 ### Registrar decisões e exceções
 
-- **No README do conjunto** (`pipelines/datasets/<conjunto>/` ou, por enquanto, `models/<conjunto>/`, se o
-  conjunto não tem pipeline), para cada transformação nova, no `.sql` ou em Python:
+- **No README do conjunto** (`models/<conjunto>/README.md`, seção "Tratamento"; ver
+  [README do conjunto](readme-do-conjunto.md)), para cada transformação nova, no `.sql` ou em Python:
     - o que foi feito e por quê;
     - em qual dos [quatro tipos de modificação](../explicacao/principios-de-tratamento.md#os-quatro-tipos-de-modificacao)
       cabe, ou por que é uma exceção;
