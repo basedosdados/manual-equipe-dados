@@ -16,3 +16,4 @@ Cada ADR é numerado sequencialmente dentro deste domínio (`0001-titulo.md`, `0
 | [0002](0002-nao-apagar-regras-de-acesso-no-pre-hook.md) | Não apagar as regras de acesso no pre_hook dos modelos dbt | aceito | 2026-11-17 | [#2298](https://github.com/basedosdados/pipelines/pull/2298) |
 | [0003](0003-manter-tabelas-arquitetura-no-drive.md) | Manter tabelas de arquitetura no Google Drive | aceito | 2026-05-22 | — |
 | [0004](0004-teste-de-preenchimento-so-procura-coluna-vazia.md) | O teste de preenchimento só procura coluna vazia | aceito | 2026-12-08 | — |
+| [0005](0005-checar-schema-do-arquivo-antes-do-upload.md) | Checar o schema do arquivo antes do upload | aceito | 2026-11-24 | [#2228](https://github.com/basedosdados/pipelines/pull/2228) |

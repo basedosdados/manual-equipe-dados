@@ -159,11 +159,11 @@ Só `bd.Table`, `bd.Storage` e o client do BigQuery são falsos (`create_autospe
 
 | # | Garantia | Origem |
 |---|---|---|
-| 1 | `append` com erro de schema levanta `SchemaMismatchError` antes de `update_table`, `st.upload` e qualquer deleção | [ADR-0010](../adr/0010-erro-de-schema-fora-do-retry.md) |
+| 1 | `append` com erro de schema levanta `SchemaMismatchError` antes de `update_table`, `st.upload` e qualquer deleção | [ADR-0005](../adr/0005-checar-schema-do-arquivo-antes-do-upload.md) |
 | 2 | `append` com coluna nova: `update_table` roda antes de `st.upload`, com as colunas e tipos de `added_columns` | Fluxo na task |
 | 3 | `append` sem staging: cria a tabela e não chama `check` | Fluxo na task |
-| 4 | `overwrite`: o schema é lido antes de `st.delete_table` e `tb.delete`; divergência não bloqueia | [ADR-0009](../adr/0009-overwrite-so-avisa.md) |
-| 5 | Falha da checagem (erro de API) propaga e não é `SchemaMismatchError` | [ADR-0011](../adr/0011-falha-da-checagem-fail-closed.md) |
+| 4 | `overwrite`: o schema é lido antes de `st.delete_table` e `tb.delete`; divergência não bloqueia | [ADR-0005](../adr/0005-checar-schema-do-arquivo-antes-do-upload.md) |
+| 5 | Falha da checagem (erro de API) propaga e não é `SchemaMismatchError` | [ADR-0005](../adr/0005-checar-schema-do-arquivo-antes-do-upload.md) |
 | 6 | Staging some entre `table_exists` e `get_table`: `RuntimeError` | Fluxo na task |
 | 7 | `dump_mode` inválido: `ValueError`, sem efeito colateral | Fluxo na task |
 
@@ -174,4 +174,4 @@ Não há teste automatizado contra o BigQuery: o client é sempre mockado. Os co
 ## Ver também
 
 - [Explicação: checagem de schema no upload](../explicacao/checagem-de-schema-no-upload.md): por que as regras são assim.
-- [ADRs de Pipelines](../adr/index.md): as nove decisões que moldaram as regras.
+- [ADR-0005 — Checar o schema do arquivo antes do upload](../adr/0005-checar-schema-do-arquivo-antes-do-upload.md): as decisões que moldaram as regras.

@@ -57,19 +57,7 @@ Em tabelas particionadas (Hive), as chaves de partição existem só como nome d
 
 ## Trade-offs e alternativas consideradas
 
-Cada decisão está registrada em uma ADR própria:
-
-| Decisão | ADR |
-|---|---|
-| Módulo novo em vez de estender o validador existente | [ADR-0004](../adr/0004-regras-de-schema-em-modulo-novo.md) |
-| Ordem das colunas: erro em CSV, warning em Parquet | [ADR-0005](../adr/0005-ordem-das-colunas.md) |
-| Tipo: só Parquet, igualdade estrita | [ADR-0006](../adr/0006-tipo-das-colunas.md) |
-| Coluna a mais: acrescentar à staging e avisar | [ADR-0007](../adr/0007-coluna-a-mais.md) |
-| Coluna faltando: erro no `append` | [ADR-0008](../adr/0008-coluna-faltando.md) |
-| `overwrite`: só avisa | [ADR-0009](../adr/0009-overwrite-so-avisa.md) |
-| `SchemaMismatchError` fora do retry | [ADR-0010](../adr/0010-erro-de-schema-fora-do-retry.md) |
-| Falha da própria checagem: aborta (fail-closed) | [ADR-0011](../adr/0011-falha-da-checagem-fail-closed.md) |
-| Tabelas particionadas | [ADR-0012](../adr/0012-tabelas-particionadas.md) |
+As decisões e as alternativas descartadas estão registradas no [ADR-0005 — Checar o schema do arquivo antes do upload](../adr/0005-checar-schema-do-arquivo-antes-do-upload.md), com uma linha por regra.
 
 ## Limitações e pontos em aberto
 

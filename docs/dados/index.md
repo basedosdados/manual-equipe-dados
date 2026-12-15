@@ -53,4 +53,4 @@ atualiza.
 
 ## Decisões
 
-- [ADRs de tratamento de dados](adr/index.md) — arquitetura dos flows, convenções dos modelos dbt, metadados, checagem de schema do upload (0004 a 0012) e deprecações.
+- [ADRs de tratamento de dados](adr/index.md) — arquitetura dos flows, convenções dos modelos dbt, metadados, checagem de schema do upload e deprecações.
