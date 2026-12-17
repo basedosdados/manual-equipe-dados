@@ -202,6 +202,8 @@ nav:
       - Configurar os workers: plataforma/como-fazer/prefect-configurar-workers.md
       - Configurar automação Flow Failed Webhook: plataforma/como-fazer/prefect-flow-failed-webhook.md
       - Investigar traces usando o span-archiver: plataforma/como-fazer/span-archiver-investigar-traces.md
+      - Atualizar a versão do Metabase: plataforma/como-fazer/atualizar-metabase.md
+      - Conectar o Claude Code ao Metabase via MCP: plataforma/como-fazer/usar-mcp-metabase.md
     - Referência:
       - Service accounts: plataforma/referencia/prefect-service-accounts.md
       - Comandos kubectl: plataforma/referencia/kubernetes-comandos.md

@@ -24,6 +24,8 @@ clientes em [Python](https://basedosdados.org/docs/api_reference_python) e
 - [Instalar o servidor Prefect 3 no GKE](como-fazer/prefect-instalar-servidor.md) — Cloud SQL, namespace `prefect3`, sealed secret e chart Helm oficial.
 - [Configurar os workers](como-fazer/prefect-configurar-workers.md) — workers `basedosdados` e `basedosdados-dev`, RBAC, credenciais e work pools.
 - [Configurar a automação Flow Failed Webhook](como-fazer/prefect-flow-failed-webhook.md) — a automação que avisa o backend quando um flow falha.
+- [Atualizar a versão do Metabase](como-fazer/atualizar-metabase.md) — validar em ambiente isolado, trocar a secret de conexão e cortar produção com rollback seguro.
+- [Conectar o Claude Code ao Metabase via MCP](como-fazer/usar-mcp-metabase.md) — gerar a chave de API pessoal e registrar o servidor MCP.
 
 ## Referência
 
